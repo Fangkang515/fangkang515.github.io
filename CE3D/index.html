@@ -1,301 +1,184 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="description"
-        content="Chat-Edit-3D++: Interactive 3D and 4D Scene Editing via Large Language Models"
-  <meta name="keywords" content="Nerfies, D-NeRF, NeRF">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title> Chat-Edit-3D </title>
-
-  <style>
-    .video-container {
-      display: flex;
-      justify-content: center;
-      flex-direction: column;
-      align-items: center;
-    }
-    .subtitle {
-      text-align: center;
-    }
-  </style>
-
-  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <title>Chat-Edit-3D++ · TPAMI</title>
+  <meta name="description" content="Give an instruction, inspect the edit, then change it again. A language model coordinates visual tools to update both static scenes and moving subjects.">
+  <link rel="canonical" href="https://sk-fun.top/CE3D/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Chat-Edit-3D++: Interactive 3D and 4D Scene Editing via Large Language Models">
+  <meta property="og:description" content="TPAMI · Give an instruction, inspect the edit, then change it again. A language model coordinates visual tools to update both static scenes and moving subjects.">
+  <meta property="og:url" content="https://sk-fun.top/CE3D/">
+  <meta property="og:image" content="https://sk-fun.top/CE3D/static/previews/fuji-edited.webp">
+  <meta name="citation_title" content="Chat-Edit-3D++: Interactive 3D and 4D Scene Editing via Large Language Models">
+  <meta name="citation_author" content="Shuangkang Fang">
+  <meta name="citation_author" content="Yufeng Wang">
+  <meta name="citation_author" content="Yi-Hsuan Tsai">
+  <meta name="citation_author" content="Wenrui Ding">
+  <meta name="citation_author" content="Yi Yang">
+  <meta name="citation_author" content="Shuchang Zhou">
+  <meta name="citation_author" content="Ming-Hsuan Yang">
+  <meta name="citation_journal_title" content="IEEE Transactions on Pattern Analysis and Machine Intelligence">
+  <meta name="citation_arxiv_id" content="2608.29137">
+  <link rel="icon" href="../images/me_refine.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="../project.css">
+  <script src="../project.js" defer></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-
+    function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
-
     gtag('config', 'G-PYVRSFMDRL');
   </script>
-  
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
-        rel="stylesheet">
-        <!-- <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> -->
-  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet">
-  
-
-  <link rel="stylesheet" href="./static/css/bulma.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
-  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
-  <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="./static/css/index.css">
-  <link rel="icon" href="./static/images/icon.png">
-
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script defer src="./static/js/fontawesome.all.min.js"></script>
-  <script src="./static/js/bulma-carousel.min.js"></script>
-  <script src="./static/js/bulma-slider.min.js"></script>
-  <script src="./static/js/index.js"></script>
 </head>
-<body>
-<section class="hero publication-header">
-  <div class="hero-body">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered">
-        <div class="column has-text-centered">
-          <h1 class="title is-1 publication-title"><span class="icon-svg"></span><u>C</u>hat <u>E</u>dit  <u>3D</u>: Chat-Edit-3D++: Interactive 3D and 4D Scene Editing via Large Language Models</h1>
-          <!-- <h1 class="title is-1 publication-title">ECCV 2024</h1> -->
-          <div class="is-size-5 publication-authors">
-            <span class="author-block">
-              <a href="https://sk-fun.top/">Shuangkang Fang</a><sup>1</sup>,</span>
-            <span class="author-block">
-              <a href="https://shi.buaa.edu.cn/wangyufeng1/zh_CN/index.htm">Yufeng Wang</a><sup>1</sup>,</span>
-            <span class="author-block">
-              <a href="https://sites.google.com/site/yihsuantsai/">Yi-Hsuan Tsai</a><sup>2</sup>,
-            </span>
-            <span class="author-block">
-              <a href="https://scholar.google.com.hk/citations?hl=zh-CN&user=5u95wzMAAAAJ">Yi Yang</a><sup>3</sup>,
-            </span>
-            <span class="author-block">
-              <a href="https://shi.buaa.edu.cn/dingwenrui/zh_CN/index/127041/list/index.htm">Wenrui Ding</a><sup>1</sup>,
-            </span>
-            <span class="author-block">
-              <a href="https://scholar.google.com.hk/citations?user=zYI0rysAAAAJ&hl=fr&oi=ao">Shuchang Zhou</a><sup>3</sup>,
-            </span>
-            <span class="author-block">
-              <a href="https://scholar.google.com.hk/citations?user=p9-ohHsAAAAJ&hl=fr">Ming-Hsuan Yang</a><sup>2,4</sup>,
-            </span>
-          </div>
-
-          <div class="is-size-5 publication-authors">
-            <span class="author-block"><sup>1</sup>Beihang University;  </span>
-            <span class="author-block"><sup>2</sup>Google;  </span>
-            <span class="author-block"><sup>3</sup>Megvii;  </span>
-            <span class="author-block"><sup>4</sup>University of California, Merced</span>
-          </div>
-
-          <div class="column has-text-centered">
-            <div class="publication-links">
-              <!-- PDF Link. -->
-              <!-- <span class="link-block">
-                <a href="../papers/como.pdf"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fas fa-file-pdf"></i>
-                  </span>
-                  <span>Paper</span>
-                </a>
-              </span> -->
-              <span class="link-block">
-                <a href="https://arxiv.org/abs/2407.06842"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="ai ai-arxiv"></i>
-                  </span>
-                  <span>Paper</span>
-                </a>
-              </span>
-              <!-- Code Link. -->
-              <span class="link-block">
-                <a href="https://github.com/Fangkang515/CE3D/tree/main"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fab fa-github"></i>
-                  </span>
-                  <span>Code</span>
-                  </a>
-              </span>
-              <span class="link-block">
-                <a href="https://www.youtube.com/watch?v=btO1Ky9I21s"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                    <i class="fas fa-laptop-code"></i>
-                  </span>
-                  <span>Video</span>
-                  </a>
-              </span>
-              <!-- Email Link. 
-              <span class="link-block">
-                <a href="skfang@buaa.edu.cn"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fas fa-envelope"></i>
-                  </span>
-                  <span>Email</span>
-                  </a>
-              </span>
-              -->
-            </div>
-
+<body class="ce3d" id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="cover">
+    <div class="mast wrap">
+      <a class="brand" href="../" aria-label="Shuangkang Fang, home"><span class="mark" aria-hidden="true">fsk<b>.</b></span><span class="brand-name">Shuangkang Fang</span></a>
+      <nav aria-label="Research navigation">
+        <a href="#results">Results</a>
+        <a href="#method">Method</a>
+        <a href="#BibTeX">Cite</a>
+        <a href="../publications.html">Publications <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="cover">
+      <div class="hero wrap">
+        <div>
+          <p class="venue">TPAMI</p>
+          <h1>Chat-Edit-3D++</h1>
+          <p class="paper-title">Interactive 3D and 4D Scene Editing via Large Language Models</p>
+          <p class="standfirst">Give an instruction, inspect the edit, then change it again. A language model coordinates visual tools to update both static scenes and moving subjects.</p>
+          <div class="resources" aria-label="Paper resources">
+            <a href="https://arxiv.org/abs/2608.29137">Paper</a>
+            <a href="https://github.com/Fangkang515/CE3D">Code</a>
+            <a href="https://doi.org/10.1007/978-3-031-72946-1_12">ECCV 2024 paper</a>
+            <a href="https://www.youtube.com/watch?v=btO1Ky9I21s">Video</a>
           </div>
         </div>
+        <figure class="art" id="teaser">
+          <div class="art-surface compare">
+            <img src="static/previews/fuji-edited.webp" alt="Mount Fuji and the lake rendered in an ukiyo-e print style.">
+            <img class="original" src="static/previews/fuji-original.webp" alt="Original lake scene and Mount Fuji.">
+            <span class="seam" aria-hidden="true"><b>↔</b></span>
+            <input type="range" min="0" max="100" value="50" step="1" aria-label="Reveal the original view of Mount Fuji" hidden>
+          </div>
+          <figcaption><strong>Mount Fuji</strong><span>Original / ukiyo-e edit</span></figcaption>
+        </figure>
       </div>
     </div>
-  </div>
-</section>
-
-  
-  <section class="hero teaser">
-  <div class="container is-max-desktop">
-    <div class="hero-body">
-      <div class="video-container">
-          <video id="teaser" autoplay loop muted playsinline height="80%">
-              <source src="./static/videos/demo.mp4" type="video/mp4">
-            </video>
+    <div class="wrap">
+      <aside class="credits" aria-label="Paper credits">
+        <div><h2>Authors</h2>
+            <p class="byline">
+              <span class="person"><a href="https://sk-fun.top/">Shuangkang Fang</a><sup>1</sup></span>,
+              <span class="person"><a href="https://shi.buaa.edu.cn/wangyufeng1/zh_CN/index/191819/list/index.htm">Yufeng Wang</a><sup>1</sup></span>,
+              <span class="person"><a href="https://sites.google.com/site/yihsuantsai/">Yi-Hsuan Tsai</a><sup>2</sup></span>,
+              <span class="person"><a href="https://shi.buaa.edu.cn/dingwenrui/zh_CN/index/127041/list/">Wenrui Ding</a><sup>1</sup></span>,
+              <span class="person"><a href="https://scholar.google.com/citations?user=5u95wzMAAAAJ">Yi Yang</a><sup>3</sup></span>,
+              <span class="person"><a href="https://zsc.github.io/">Shuchang Zhou</a><sup>3</sup></span>,
+              <span class="person"><a href="https://scholar.google.com/citations?user=p9-ohHsAAAAJ">Ming-Hsuan Yang</a><sup>4</sup></span>
+            </p>
+          </div>
+        <div><h2>Affiliations</h2><p class="institutions"><span><sup>1</sup> Beihang University</span> <span><sup>2</sup> Atmanity Inc.</span> <span><sup>3</sup> Megvii Research</span> <span><sup>4</sup> University of California, Merced</span></p></div>
+      </aside>
+      <section class="block" id="editions" aria-labelledby="editions-title">
+        <h2 id="editions-title">Two editions of Chat-Edit-3D</h2>
+        <div class="editions">
+          <article class="edition" id="tpami">
+            <h3>Chat-Edit-3D++ · TPAMI</h3>
+            <p>Accepted for publication in IEEE Transactions on Pattern Analysis and Machine Intelligence. The journal extension adds monocular 4D editing and trains smaller language models to call visual tools.</p>
+            <a href="https://arxiv.org/abs/2608.29137">Journal manuscript</a>
+          </article>
+          <article class="edition" id="eccv-2024">
+            <h3>Chat-Edit-3D · ECCV 2024</h3>
+            <p><em>Chat-Edit-3D: Interactive 3D Scene Editing via Text Prompts</em> introduced multi-round editing of static 3D scenes with Hash-Atlas and a language model.</p>
+            <a href="https://doi.org/10.1007/978-3-031-72946-1_12">Conference paper</a> <a href="https://arxiv.org/abs/2407.06842">arXiv</a>
+          </article>
         </div>
-      </div>
-  </div>
- </section>
-
-  <section class="hero teaser">
-  <div class="container is-max-desktop">
-    <div class="hero-body">
-      <div class="video-container">
-         <iframe width="784" height="440" src="https://www.youtube.com/embed/btO1Ky9I21s?si=2vTgamL4NaYM5gWH" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>      <h2 class="subtitle has-text-centered">
-        <span class="dnerf">CE3D</span> is an interactive 3D scene editing framework that leverages an LLM to integrate dozens of different models.
-      </h2>
-    </div>
-  </div>
-</section>
-
-<!--
-<section class="section", id="method">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-five-fifths">
-        <h2 class="title is-3">LLM-Driven 3D Scene Editing</h2>
-        <div class="content has-text-justified">
-          <img id="teaser" height="80%" src="./static/images/chat.png">  
+      </section>
+      <section class="block" id="results" aria-labelledby="results-title">
+        <div class="intro-row">
+          <h2 id="results-title">Editing a scene in conversation</h2>
+          <p>Follow a complete editing session, compare methods or choose a particular edit. Each clip shows how the change looks as the viewpoint or scene moves.</p>
         </div>
-      </div>
-  </div>
-</section>
--->
-
-  
-  <section class="hero teaser">
-  <div class="container is-max-desktop">
-    <div class="hero-body">
-      <div class="video-container">
-          <video id="teaser" autoplay loop muted playsinline style="height: 250%; width: auto;">
-              <source src="./static/videos/multiround-onybyone-35s.mp4" type="video/mp4">
-            </video>
+        <div class="screening" id="replay-video">
+          <figure class="screen">
+            <video src="static/videos/demo.mp4" poster="static/previews/demo.webp" controls playsinline preload="none" aria-label="Editing interface"><a href="static/videos/demo.mp4">Open video</a></video>
+            <figcaption><span data-caption aria-live="polite">The interface takes a text instruction and shows the edited scene.</span> <a href="static/videos/demo.mp4" data-source>Open video</a></figcaption>
+          </figure>
+          <ul class="reel" aria-label="Choose an experiment video">
+            <li><a href="static/videos/demo.mp4" data-caption="The interface takes a text instruction and shows the edited scene." aria-current="true"><img src="static/previews/demo.webp" alt="" loading="lazy" decoding="async"><span>Editing interface</span></a></li>
+            <li><a href="static/videos/multiround-onybyone-35s.mp4" data-caption="Successive instructions build on the scene from the preceding turn."><img src="static/previews/conversation.webp" alt="" loading="lazy" decoding="async"><span>Multi-round dialogue</span></a></li>
+            <li><a href="static/videos/compare-1.mp4" data-caption="The same instruction and input scenes are shown across editing methods."><img src="static/previews/compare-single.webp" alt="" loading="lazy" decoding="async"><span>Comparing editing methods</span></a></li>
+            <li><a href="static/videos/compare-2.mp4" data-caption="The sequence compares the effect of successive editing instructions."><img src="static/previews/compare-multi.webp" alt="" loading="lazy" decoding="async"><span>Comparing multi-round edits</span></a></li>
+            <li><a href="static/videos/various_editing/editing-1.mp4" data-caption="The examples change color, season and rendering style across scene views."><img src="static/previews/edit-1.webp" alt="" loading="lazy" decoding="async"><span>Colors and rendering styles</span></a></li>
+            <li><a href="static/videos/various_editing/editing-2.mp4" data-caption="A selected object can be isolated, masked or edited against its background."><img src="static/previews/edit-2.webp" alt="" loading="lazy" decoding="async"><span>Masks and object extraction</span></a></li>
+            <li><a href="static/videos/various_editing/editing-3.mp4" data-caption="Instructions target individual objects in a bridge, a park scene and a street."><img src="static/previews/edit-3.webp" alt="" loading="lazy" decoding="async"><span>Local object edits</span></a></li>
+            <li><a href="static/videos/various_editing/editing-4.mp4" data-caption="Different instructions change the figure, umbrella and surroundings."><img src="static/previews/edit-4.webp" alt="" loading="lazy" decoding="async"><span>Umbrella sequence</span></a></li>
+            <li><a href="static/videos/various_editing/editing-5.mp4" data-caption="Several painting styles are applied to outdoor scenes."><img src="static/previews/edit-5.webp" alt="" loading="lazy" decoding="async"><span>Style transfer across views</span></a></li>
+          </ul>
         </div>
-      </div>
-  </div>
- </section>
-
-  <section class="hero teaser">
-  <div class="container is-max-desktop">
-    <div class="hero-body">
-      <div class="video-container">
-          <video id="teaser" autoplay loop muted playsinline style="height: 100%; width: auto;">
-              <source src="./static/videos/compare-1.mp4" type="video/mp4">
-          </video>
-          <video id="teaser" autoplay loop muted playsinline style="height: 100%; width: auto;">
-              <source src="./static/videos/compare-2.mp4" type="video/mp4">
-          </video>
-      </div>
-    </div>
-  </div>
- </section>
-  
-  
-<section class="section", id="method">
-  <div class="container is-max-desktop">
-    <!-- Method. -->
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-five-fifths">
-        <h2 class="title is-3">Various Editing Abilities</h2>
-        <div class="video-container">
-          <video id="teaser" autoplay loop muted playsinline style="height: 100%; width: auto;">
-              <source src="./static/videos/various_editing/editing-1.mp4" type="video/mp4">
-          </video>
-          <video id="teaser" autoplay loop muted playsinline style="height: 100%; width: auto;">
-              <source src="./static/videos/various_editing/editing-2.mp4" type="video/mp4">
-          </video>
-          <video id="teaser" autoplay loop muted playsinline style="height: 100%; width: auto;">
-              <source src="./static/videos/various_editing/editing-3.mp4" type="video/mp4">
-          </video>
-          <video id="teaser" autoplay loop muted playsinline style="height: 100%; width: auto;">
-              <source src="./static/videos/various_editing/editing-4.mp4" type="video/mp4">
-          </video>
-          <video id="teaser" autoplay loop muted playsinline style="height: 100%; width: auto;">
-              <source src="./static/videos/various_editing/editing-5.mp4" type="video/mp4">
-          </video>
+        <details class="extra">
+          <summary>Watch the narrated overview on YouTube</summary>
+          <iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/btO1Ky9I21s" title="Chat-Edit-3D video overview" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <a href="https://www.youtube.com/watch?v=btO1Ky9I21s">Open on YouTube</a>
+        </details>
+      </section>
+      <section class="block reading" id="method" aria-labelledby="method-title">
+        <div class="copy">
+          <h2 id="method-title">From dialogue to a scene atlas</h2>
+          <p>Hash-Atlas maps foreground and background into separate 2D atlases. A language model interprets the request, selects a visual tool and edits the atlas. Rendering that atlas back into the scene carries the edit across viewpoints.</p>
+          <p>The journal extension adds motion constraints for moving objects in monocular video. Training a smaller language model on tool-use trajectories also lets it plan multi-step edits.</p>
         </div>
-      </div>
-  </div>
-</section>
-
-
-
-
-
-
-
-<section class="section" id="BibTeX">
-  <div class="container is-max-desktop content">
-    <h2 class="title">BibTeX</h2>
-    <pre><code> @inproceedings{fang2024chat,
-      title={Chat-edit-3d: Interactive 3d scene editing via text prompts},
-      author={Fang, Shuangkang and Wang, Yufeng and Tsai, Yi-Hsuan and Yang, Yi and Ding, Wenrui and Zhou, Shuchang and Yang, Ming-Hsuan},
-      booktitle={European Conference on Computer Vision},
-      pages={199--216},
-      year={2024},
-      organization={Springer}
+        <div class="figure-stack">
+          <figure class="figure">
+            <a href="https://arxiv.org/html/2608.29137v1/overview_pipeline.png" aria-label="Open full-size figure: The language model selects tools to edit an atlas and project it back into scene views."><img src="static/previews/pipeline.webp" alt="The language model selects tools to edit an atlas and project it back into scene views." loading="lazy" decoding="async"></a>
+            <figcaption>Figure 3. How a text request reaches the visual tools and the scene renderer.</figcaption>
+          </figure>
+          <figure class="figure">
+            <a href="https://arxiv.org/html/2608.29137v1/motion_loss.png" aria-label="Open full-size figure: Tracked points on a walking person and foreground atlases with and without the pivot-motion loss."><img src="static/previews/motion.webp" alt="Tracked points on a walking person and foreground atlases with and without the pivot-motion loss." loading="lazy" decoding="async"></a>
+            <figcaption>Figure 7. Tracking relative to a pivot frame helps align a moving subject in the foreground atlas.</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="block" id="BibTeX" aria-labelledby="citation">
+        <h2 id="citation">Cite this work</h2>
+        <div class="cite-box">
+          <div class="cite-bar"><h3>TPAMI · Chat-Edit-3D++</h3><button type="button" aria-live="polite" hidden>Copy BibTeX</button></div>
+          <pre><code>@article{fang2026chatedit3dplus,
+  author = {Fang, Shuangkang and Wang, Yufeng and Tsai, Yi-Hsuan and Ding, Wenrui and Yang, Yi and Zhou, Shuchang and Yang, Ming-Hsuan},
+  title = {{Chat-Edit-3D++: Interactive 3D and 4D Scene Editing via Large Language Models}},
+  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  year = {2026},
+  note = {Accepted for publication},
+  eprint = {2608.29137},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2608.29137}
 }</code></pre>
-<!-- <pre><code>Coming Soon</code></pre> -->
-  </div>
-</section>
-
-
-<footer class="footer">
-  <div class="container">
-    <div class="content has-text-centered">
-      <a class="icon-link" href="https://arxiv.org/abs/2407.06842" class="external-link" disabled>
-        <i class="ai ai-arxiv"></i>
-      </a>
-      
-      <a class="icon-link" href="https://github.com/Fangkang515/CE3D/tree/main" class="external-link" disabled>
-        <i class="fab fa-github"></i>
-      </a>
-      
-      <a class="icon-link" href="mailto: skfang@buaa.edu.cn" class="external-link" disabled>
-        <i class="fas fa-envelope"></i>
-      </a>
-      
-    </div>
-    <div class="columns is-centered">
-      <div class="column is-8">
-        <div class="content", style="text-align: center;">
-          <p>
-            This website was developed referencing <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>.
-          </p>
         </div>
-      </div>
+        <div class="cite-box">
+          <div class="cite-bar"><h3>ECCV 2024 · Chat-Edit-3D</h3><button type="button" aria-live="polite" hidden>Copy BibTeX</button></div>
+          <pre><code>@inproceedings{fang2024chat,
+  author = {Fang, Shuangkang and Wang, Yufeng and Tsai, Yi-Hsuan and Yang, Yi and Ding, Wenrui and Zhou, Shuchang and Yang, Ming-Hsuan},
+  title = {{Chat-Edit-3D: Interactive 3D Scene Editing via Text Prompts}},
+  booktitle = {European Conference on Computer Vision},
+  year = {2024},
+  pages = {199--216},
+  doi = {10.1007/978-3-031-72946-1_12},
+  url = {https://doi.org/10.1007/978-3-031-72946-1_12}
+}</code></pre>
+        </div>
+      </section>
     </div>
-  </div>
-</footer>
-
+  </main>
+  <footer class="footer wrap">
+    <div><a href="../">Shuangkang Fang</a> <a href="mailto:skfang@buaa.edu.cn">Contact</a></div>
+    <div><a href="https://github.com/nerfies/nerfies.github.io">Original template credit</a> <a href="#top">Back to top ↑</a></div>
+  </footer>
 </body>
 </html>

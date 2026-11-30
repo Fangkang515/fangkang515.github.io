@@ -1,206 +1,134 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="description"
-        content="NeRF Is a Valuable Assistant for 3D Gaussian Splatting">
-  <meta name="keywords" content="NeRF, 3DGS">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title> NeRF-GS </title>
-
-  <style>
-    .video-container {
-      display: flex;
-      justify-content: center;
-      flex-direction: column;
-      align-items: center;
-    }
-    .subtitle {
-      text-align: center;
-    }
-  </style>
-
-  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <title>NeRF-GS · ICCV 2025</title>
+  <meta name="description" content="A continuous radiance field guides where Gaussians are placed and what they encode. In the kitchen scene, the change is visible in the reflections inside a metal bowl.">
+  <link rel="canonical" href="https://sk-fun.top/NeRF-GS/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="NeRF Is a Valuable Assistant for 3D Gaussian Splatting">
+  <meta property="og:description" content="ICCV 2025 · A continuous radiance field guides where Gaussians are placed and what they encode. In the kitchen scene, the change is visible in the reflections inside a metal bowl.">
+  <meta property="og:url" content="https://sk-fun.top/NeRF-GS/">
+  <meta property="og:image" content="https://sk-fun.top/NeRF-GS/static/previews/kitchen.webp">
+  <meta name="citation_title" content="NeRF Is a Valuable Assistant for 3D Gaussian Splatting">
+  <meta name="citation_author" content="Shuangkang Fang">
+  <meta name="citation_author" content="I-Chao Shen">
+  <meta name="citation_author" content="Takeo Igarashi">
+  <meta name="citation_author" content="Yufeng Wang">
+  <meta name="citation_author" content="ZeSheng Wang">
+  <meta name="citation_author" content="Yi Yang">
+  <meta name="citation_author" content="Wenrui Ding">
+  <meta name="citation_author" content="Shuchang Zhou">
+  <meta name="citation_publication_date" content="2025">
+  <meta name="citation_conference_title" content="Proceedings of the IEEE/CVF International Conference on Computer Vision">
+  <link rel="icon" href="../images/me_refine.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="../project.css">
+  <script src="../project.js" defer></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-
+    function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
-
     gtag('config', 'G-PYVRSFMDRL');
   </script>
-  
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
-        rel="stylesheet">
-        <!-- <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> -->
-  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet">
-  
-
-  <link rel="stylesheet" href="./static/css/bulma.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
-  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
-  <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="./static/css/index.css">
-  <link rel="icon" href="./static/images/icon.png">
-
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script defer src="./static/js/fontawesome.all.min.js"></script>
-  <script src="./static/js/bulma-carousel.min.js"></script>
-  <script src="./static/js/bulma-slider.min.js"></script>
-  <script src="./static/js/index.js"></script>
 </head>
-<body>
-<section class="hero publication-header">
-  <div class="hero-body">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered">
-        <div class="column has-text-centered">
-          <h1 class="title is-1 publication-title"><span class="icon-svg"></span> NeRF Is a Valuable Assistant for 3D Gaussian Splatting</h1>
-          <h1 class="title is-1 publication-title">【ICCV 2025】</h1>
-          <div class="is-size-5 publication-authors">
-            <span class="author-block"> <a href="https://sk-fun.top/">Shuangkang Fang</a><sup>1,3</sup>,</span>
-            <span class="author-block"> <a href="https://jdily.github.io/">I-Chao Shen</a><sup>2</sup>,</span>
-            <span class="author-block"> <a href="https://www-ui.is.s.u-tokyo.ac.jp/en/projects/">Takeo Igarashi</a><sup>2</sup>,</span>
-            <span class="author-block"> <a href="https://shi.buaa.edu.cn/wangyufeng1/zh_CN/index.htm">Yufeng Wang</a><sup>1</sup>,</span>
-            <span class="author-block"> <a href="https://xxxxxx">Zesheng Wang</a><sup>1</sup>, </span>
-            <span class="author-block"> <a href="https://scholar.google.com.hk/citations?hl=zh-CN&user=5u95wzMAAAAJ">Yi Yang</a><sup>3</sup>, </span>
-            <span class="author-block"> <a href="https://shi.buaa.edu.cn/dingwenrui/zh_CN/index/127041/list/index.htm">Wenrui Ding</a><sup>1</sup>, </span>
-            <span class="author-block"> <a href="https://scholar.google.com.hk/citations?user=zYI0rysAAAAJ&hl=fr&oi=ao">Shuchang Zhou</a><sup>3</sup>, </span>
-          </div>
-
-          <div class="is-size-5 publication-authors">
-            <span class="author-block"><sup>1</sup>Beihang University;  </span>
-            <span class="author-block"><sup>2</sup>The University of Tokyo;  </span>
-            <span class="author-block"><sup>3</sup>StepFun;  </span>
-          </div>
-
-          <div class="column has-text-centered">
-            <div class="publication-links">
-              <!-- PDF Link. -->
-              <!-- <span class="link-block">
-                <a href="../papers/como.pdf"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fas fa-file-pdf"></i>
-                  </span>
-                  <span>Paper</span>
-                </a>
-              </span> -->
-              <span class="link-block">
-                <a href="https://openaccess.thecvf.com/content/ICCV2025/html/Fang_NeRF_Is_a_Valuable_Assistant_for_3D_Gaussian_Splatting_ICCV_2025_paper.html"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="ai ai-arxiv"></i>
-                  </span>
-                  <span>Paper</span>
-                </a>
-              </span>
-              <!-- Code Link. -->
-              <span class="link-block">
-                <a href="https://github.com/Fangkang515/NeRF-GS/tree/main"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fab fa-github"></i>
-                  </span>
-                  <span>Code(WIP Coming Soon)</span>
-                  </a>
-              </span>
-              <!-- Email Link. 
-              <span class="link-block">
-                <a href="skfang@buaa.edu.cn"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fas fa-envelope"></i>
-                  </span>
-                  <span>Email</span>
-                  </a>
-              </span>
-              -->
-            </div>
-
+<body class="nerf" id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="cover">
+    <div class="mast wrap">
+      <a class="brand" href="../" aria-label="Shuangkang Fang, home"><span class="mark" aria-hidden="true">fsk<b>.</b></span><span class="brand-name">Shuangkang Fang</span></a>
+      <nav aria-label="Research navigation">
+        <a href="#results">Results</a>
+        <a href="#method">Method</a>
+        <a href="#BibTeX">Cite</a>
+        <a href="../publications.html">Publications <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="cover">
+      <div class="hero wrap">
+        <div>
+          <p class="venue">ICCV 2025</p>
+          <h1>NeRF-GS</h1>
+          <p class="paper-title">NeRF Is a Valuable Assistant for 3D Gaussian Splatting</p>
+          <p class="standfirst">A continuous radiance field guides where Gaussians are placed and what they encode. In the kitchen scene, the change is visible in the reflections inside a metal bowl.</p>
+          <div class="resources" aria-label="Paper resources">
+            <a href="https://openaccess.thecvf.com/content/ICCV2025/html/Fang_NeRF_Is_a_Valuable_Assistant_for_3D_Gaussian_Splatting_ICCV_2025_paper.html">Paper</a>
+            <a href="https://github.com/Fangkang515/NeRF-GS/tree/main">Code (coming soon)</a>
+            <a href="https://openaccess.thecvf.com/content/ICCV2025/supplemental/Fang_NeRF_Is_a_ICCV_2025_supplemental.pdf">Supplement</a>
+            <a href="https://arxiv.org/abs/2507.23374">arXiv</a>
           </div>
         </div>
+        <figure class="art" id="teaser">
+          <div class="art-surface kitchen"><img src="static/previews/kitchen.webp" alt="A metal mixing bowl in the kitchen scene, with the reflection detail outlined." loading="eager" decoding="async"></div>
+          <figcaption><strong>Kitchen scene</strong><span>Reflection detail · Figure 1</span></figcaption>
+        </figure>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="section", id="method">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-five-fifths">
-        <!-- <h2 class="title is-3">LLM-Driven 3D Scene Editing</h2> -->
-        <div class="content has-text-justified">
-          <img id="teaser" height="50%" src="./static/images/teaser.png">  
-          
+    <div class="wrap">
+      <aside class="credits" aria-label="Paper credits">
+        <div><h2>Authors</h2>
+            <p class="byline">
+              <span class="person"><a href="https://sk-fun.top/">Shuangkang Fang</a><sup>1</sup></span>,
+              <span class="person"><a href="https://jdily.github.io/">I-Chao Shen</a><sup>2</sup></span>,
+              <span class="person"><a href="https://www-ui.is.s.u-tokyo.ac.jp/en/projects/">Takeo Igarashi</a><sup>2</sup></span>,
+              <span class="person"><a href="https://shi.buaa.edu.cn/wangyufeng1/zh_CN/index/191819/list/index.htm">Yufeng Wang</a><sup>1</sup></span>,
+              <span class="person">ZeSheng Wang<sup>1</sup></span>,
+              <span class="person"><a href="https://scholar.google.com/citations?user=5u95wzMAAAAJ">Yi Yang</a><sup>3</sup></span>,
+              <span class="person"><a href="https://shi.buaa.edu.cn/dingwenrui/zh_CN/index/127041/list/">Wenrui Ding</a><sup>1</sup></span>,
+              <span class="person"><a href="https://zsc.github.io/">Shuchang Zhou</a><sup>3</sup></span>
+            </p>
+          </div>
+        <div><h2>Affiliations</h2><p class="institutions"><span><sup>1</sup> Beihang University</span> <span><sup>2</sup> The University of Tokyo</span> <span><sup>3</sup> StepFun</span></p></div>
+      </aside>
+      <section class="block" id="results" aria-labelledby="results-title">
+        <div class="intro-row">
+          <h2 id="results-title">Reflections in the mixing bowl</h2>
+          <p>Figure 1 compares the reference view, 3DGS and NeRF-GS. The image reports 28.7 dB for 3DGS and 30.5 dB for NeRF-GS in this example.</p>
         </div>
-      </div>
-  </div>
-</section>
-
-
-<section class="section", id="method">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-five-fifths">
-        <!-- <h2 class="title is-3">LLM-Driven 3D Scene Editing</h2> -->
-        <div class="content has-text-justified">
-          <img id="teaser" height="100%" src="./static/images/method.png">  
+        <figure class="figure">
+          <a href="static/images/teaser.png" aria-label="Open full-size figure: Ground truth, 3DGS and NeRF-GS close-ups of the reflections inside the mixing bowl."><img src="static/previews/result.webp" alt="Ground truth, 3DGS and NeRF-GS close-ups of the reflections inside the mixing bowl." loading="lazy" decoding="async"></a>
+          <figcaption>Figure 1. The highlighted region is shown at the same viewpoint for all three images.</figcaption>
+        </figure>
+        <details class="extra">
+          <summary>Play a closer look at the reflection</summary>
+          <figure class="screen"><video class="single-film" src="../images/portfolio/nerf-gs-kitchen.mp4" poster="../images/portfolio/nerf-gs-kitchen.webp" controls playsinline preload="none" aria-label="Kitchen reflection comparison"><a href="../images/portfolio/nerf-gs-kitchen.mp4">Open video</a></video><figcaption>A guided enlargement of the published figure.</figcaption></figure>
+        </details>
+      </section>
+      <section class="block reading" id="method" aria-labelledby="method-title">
+        <div class="copy">
+          <h2 id="method-title">Two scene representations, trained together</h2>
+          <p>A pretrained hash-based NeRF supplies continuous spatial features and helps initialize the Gaussians. The two representations then exchange spatial information during joint optimization.</p>
+          <p>Learned residuals let Gaussian positions and appearance features retain their own details. The resulting Gaussian representation can still be rendered by splatting.</p>
         </div>
-      </div>
-  </div>
-</section>
-
-<section class="section" id="BibTeX">
-  <div class="container is-max-desktop content">
-    <h2 class="title">BibTeX</h2>
-    <pre><code> @inproceedings{fang2025nerf,
-  title={NeRF Is a Valuable Assistant for 3D Gaussian Splatting},
-  author={Fang, Shuangkang and Shen, I and Igarashi, Takeo and Wang, Yufeng and Wang, ZeSheng and Yang, Yi and Ding, Wenrui and Zhou, Shuchang and others},
-  booktitle={Proceedings of the IEEE/CVF International Conference on Computer Vision},
-  pages={26230--26240},
-  year={2025}
-}
+        <div class="figure-stack">
+          <figure class="figure">
+            <a href="static/images/method.png" aria-label="Open full-size figure: Shared spatial features and residuals connect a hash-based NeRF with Gaussian splatting."><img src="static/previews/method.webp" alt="Shared spatial features and residuals connect a hash-based NeRF with Gaussian splatting." loading="lazy" decoding="async"></a>
+            <figcaption>A continuous field guides Gaussian initialization and participates in joint optimization.</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="block" id="BibTeX" aria-labelledby="citation">
+        <h2 id="citation">Cite this work</h2>
+        <div class="cite-box">
+          <div class="cite-bar"><h3>ICCV 2025</h3><button type="button" aria-live="polite" hidden>Copy BibTeX</button></div>
+          <pre><code>@inproceedings{fang2025nerf,
+  author = {Fang, Shuangkang and Shen, I-Chao and Igarashi, Takeo and Wang, Yufeng and Wang, ZeSheng and Yang, Yi and Ding, Wenrui and Zhou, Shuchang},
+  title = {{NeRF Is a Valuable Assistant for 3D Gaussian Splatting}},
+  booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision},
+  year = {2025},
+  pages = {26230--26240},
+  url = {https://openaccess.thecvf.com/content/ICCV2025/html/Fang_NeRF_Is_a_Valuable_Assistant_for_3D_Gaussian_Splatting_ICCV_2025_paper.html}
 }</code></pre>
-<!-- <pre><code>Coming Soon</code></pre> -->
-  </div>
-</section>
-
-
-<footer class="footer">
-  <div class="container">
-    <div class="content has-text-centered">
-      <a class="icon-link" href="https://openaccess.thecvf.com/content/ICCV2025/html/Fang_NeRF_Is_a_Valuable_Assistant_for_3D_Gaussian_Splatting_ICCV_2025_paper.html" class="external-link" disabled>
-        <i class="ai ai-arxiv"></i>
-      </a>
-      
-      <a class="icon-link" href="https://github.com/Fangkang515/NeRF-GS/tree/main" class="external-link" disabled>
-        <i class="fab fa-github"></i>
-      </a>
-      
-      <a class="icon-link" href="mailto: skfang@buaa.edu.cn" class="external-link" disabled>
-        <i class="fas fa-envelope"></i>
-      </a>
-      
-    </div>
-    <div class="columns is-centered">
-      <div class="column is-8">
-        <div class="content", style="text-align: center;">
-          <p>
-            This website was developed referencing <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>.
-          </p>
         </div>
-      </div>
+      </section>
     </div>
-  </div>
-</footer>
-
+  </main>
+  <footer class="footer wrap">
+    <div><a href="../">Shuangkang Fang</a> <a href="mailto:skfang@buaa.edu.cn">Contact</a></div>
+    <div><a href="https://github.com/nerfies/nerfies.github.io">Original template credit</a> <a href="#top">Back to top ↑</a></div>
+  </footer>
 </body>
 </html>

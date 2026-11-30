@@ -1,241 +1,138 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="description"
-        content="Editing 3D Scenes via Text Prompts without Retraining">
-  <meta name="keywords" content="Nerfies, D-NeRF, NeRF, 3D Scene Editing">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title> DN2N </title>
-
-  <style>
-    .video-container {
-      display: flex;
-      justify-content: center;
-      flex-direction: column;
-      align-items: center;
-    }
-    .subtitle {
-      text-align: center;
-    }
-  </style>
-  
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
-        rel="stylesheet">
-        <!-- <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> -->
-  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet">
-  
-
-  <link rel="stylesheet" href="./static/css/bulma.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
-  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
-  <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="./static/css/index.css">
-  <link rel="icon" href="./static/images/icon.png">
-
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script defer src="./static/js/fontawesome.all.min.js"></script>
-  <script src="./static/js/bulma-carousel.min.js"></script>
-  <script src="./static/js/bulma-slider.min.js"></script>
-  <!-- <script src="./static/js/index.js"></script> -->
+  <title>DN2N · TVCG 2026</title>
+  <meta name="description" content="Change the color of a flower or the weather in a street scene. One trained model turns edited photographs into consistent new views.">
+  <link rel="canonical" href="https://sk-fun.top/DN2N/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Editing 3D Scenes via Text Prompts Without Retraining">
+  <meta property="og:description" content="TVCG 2026 · Change the color of a flower or the weather in a street scene. One trained model turns edited photographs into consistent new views.">
+  <meta property="og:url" content="https://sk-fun.top/DN2N/">
+  <meta property="og:image" content="https://sk-fun.top/images/portfolio/flower-poster.webp">
+  <meta name="citation_title" content="Editing 3D Scenes via Text Prompts Without Retraining">
+  <meta name="citation_author" content="Shuangkang Fang">
+  <meta name="citation_author" content="Yufeng Wang">
+  <meta name="citation_author" content="Yi-Hsuan Tsai">
+  <meta name="citation_author" content="Wenrui Ding">
+  <meta name="citation_author" content="Yi Yang">
+  <meta name="citation_author" content="Shuchang Zhou">
+  <meta name="citation_author" content="Ming-Hsuan Yang">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_journal_title" content="IEEE Transactions on Visualization and Computer Graphics">
+  <meta name="citation_doi" content="10.1109/TVCG.2026.3668359">
+  <link rel="icon" href="../images/me_refine.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="../project.css">
+  <script src="../project.js" defer></script>
 </head>
-<body>
-<section class="hero publication-header">
-  <div class="hero-body">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered">
-        <div class="column has-text-centered">
-          <h1 class="title is-1 publication-title">Editing 3D Scenes via Text Prompts without Retraining</h1>
-          <h2 class="title is-1 publication-title">【TVCG】</h2>
-          <div class="is-size-5 publication-authors">
-            <span class="author-block">
-              <a href="https://sk-fun.top/">Shuangkang Fang</a><sup>1,3</sup>,</span>
-            <span class="author-block">
-              <a href="https://shi.buaa.edu.cn/wangyufeng1/zh_CN/index.htm">Yufeng Wang</a><sup>1</sup>,</span>
-            <span class="author-block">
-              <a href="https://sites.google.com/site/yihsuantsai/">Yi-Hsuan Tsai</a><sup>2</sup>,
-            </span>
-            <span class="author-block">
-              <a href="https://scholar.google.com.hk/citations?hl=zh-CN&user=5u95wzMAAAAJ">Yi Yang</a><sup>3</sup>,
-            </span>
-            <span class="author-block">
-              <a href="https://shi.buaa.edu.cn/dingwenrui/zh_CN/index/127041/list/index.htm">Wenrui Ding</a><sup>1</sup>,
-            </span>
-            <span class="author-block">
-              <a href="https://zsc.github.io/">Shuchang Zhou</a><sup>3</sup>,
-            </span>
-            <span class="author-block">
-              <a href="http://faculty.ucmerced.edu/mhyang/">Ming-Hsuan Yang</a><sup>2,4</sup>,
-            </span>
+<body class="dn2n" id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="cover">
+    <div class="mast wrap">
+      <a class="brand" href="../" aria-label="Shuangkang Fang, home"><span class="mark" aria-hidden="true">fsk<b>.</b></span><span class="brand-name">Shuangkang Fang</span></a>
+      <nav aria-label="Research navigation">
+        <a href="#results">Results</a>
+        <a href="#method">Method</a>
+        <a href="#BibTeX">Cite</a>
+        <a href="../publications.html">Publications <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="cover">
+      <div class="hero wrap">
+        <div>
+          <p class="venue">TVCG 2026</p>
+          <h1>DN2N</h1>
+          <p class="paper-title">Editing 3D Scenes via Text Prompts Without Retraining</p>
+          <p class="standfirst">Change the color of a flower or the weather in a street scene. One trained model turns edited photographs into consistent new views.</p>
+          <div class="resources" aria-label="Paper resources">
+            <a href="https://doi.org/10.1109/TVCG.2026.3668359">Paper</a>
+            <a href="https://arxiv.org/abs/2309.04917">arXiv</a>
+            <span class="availability">Code currently unavailable</span>
           </div>
-
-          <div class="is-size-5 publication-authors">
-            <span class="author-block"><sup>1</sup>Beihang University;  </span>
-            <span class="author-block"><sup>2</sup>Google;  </span>
-            <span class="author-block"><sup>3</sup>Megvii;  </span>
-            <span class="author-block"><sup>4</sup>University of California, Merced</span>
+        </div>
+        <figure class="art" id="teaser">
+          <div class="art-surface flower">
+            <img src="static/previews/flower-input.webp" alt="Original red flowers with green leaves." loading="eager" decoding="async">
+            <img src="static/previews/flower-blue.webp" alt="The same flowers edited to pale blue." loading="eager" decoding="async">
+            <img src="static/previews/flower-yellow.webp" alt="The flowers edited to yellow." loading="eager" decoding="async">
           </div>
-   
-          <div class="column has-text-centered">
-            <div class="publication-links">
-              <span class="link-block">
-                <a href="https://www.computer.org/csdl/journal/tg/5555/01/11417406/2es6RUY5EDm"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="ai ai-arxiv"></i>
-                  </span>
-                  <span>Paper</span>
-                </a>
-              </span>
-        
-              <span class="link-block">
-                <a href="https://github.com/Fangkang515/DN2N/tree/main"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fab fa-github"></i>
-                  </span>
-                  <span>Code</span>
-                  </a>
-              </span>
-              
-               <!--
-              <span class="link-block">
-                <a href="https://www.youtube.com/watch?v=btO1Ky9I21s"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                    <i class="fas fa-laptop-code"></i>
-                  </span>
-                  <span>Video</span>
-                  </a>
-              </span>
-            </div>
+          <figcaption><strong>One flower, three appearances</strong><span>Input and two text edits</span></figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="wrap">
+      <aside class="credits" aria-label="Paper credits">
+        <div><h2>Authors</h2>
+            <p class="byline">
+              <span class="person"><a href="https://sk-fun.top/">Shuangkang Fang</a><sup>1</sup></span>,
+              <span class="person"><a href="https://shi.buaa.edu.cn/wangyufeng1/zh_CN/index/191819/list/index.htm">Yufeng Wang</a><sup>1</sup></span>,
+              <span class="person"><a href="https://sites.google.com/site/yihsuantsai/">Yi-Hsuan Tsai</a><sup>2</sup></span>,
+              <span class="person"><a href="https://shi.buaa.edu.cn/dingwenrui/zh_CN/index/127041/list/">Wenrui Ding</a><sup>1</sup></span>,
+              <span class="person"><a href="https://scholar.google.com/citations?user=5u95wzMAAAAJ">Yi Yang</a><sup>3</sup></span>,
+              <span class="person"><a href="https://zsc.github.io/">Shuchang Zhou</a><sup>3</sup></span>,
+              <span class="person"><a href="https://scholar.google.com/citations?user=p9-ohHsAAAAJ">Ming-Hsuan Yang</a><sup>4</sup></span>
+            </p>
           </div>
-      -->
+        <div><h2>Affiliations</h2><p class="institutions"><span><sup>1</sup> Beihang University</span> <span><sup>2</sup> Atmanity Inc.</span> <span><sup>3</sup> StepFun</span> <span><sup>4</sup> University of California, Merced</span></p></div>
+      </aside>
+      <section class="block" id="results" aria-labelledby="results-title">
+        <div class="intro-row">
+          <h2 id="results-title">One model, multiple edits</h2>
+          <p>With 100 scenes and 100 instructions, fitting a model for every pair would take 10,000 training runs. DN2N uses one trained model across scenes and edits. Explore changes to color, materials, weather and style below.</p>
         </div>
-      </div>
+        <div class="screening" id="replay-video">
+          <figure class="screen">
+            <video src="static/videos/demo.mp4" poster="static/previews/demo.webp" controls playsinline preload="none" aria-label="Editing overview"><a href="static/videos/demo.mp4">Open video</a></video>
+            <figcaption><span data-caption aria-live="polite">A text prompt changes the appearance of a scene across viewpoints.</span> <a href="static/videos/demo.mp4" data-source>Open video</a></figcaption>
+          </figure>
+          <ul class="reel" aria-label="Choose an experiment video">
+            <li><a href="static/videos/demo.mp4" data-caption="A text prompt changes the appearance of a scene across viewpoints." aria-current="true"><img src="static/previews/demo.webp" alt="" loading="lazy" decoding="async"><span>Editing overview</span></a></li>
+            <li><a href="static/videos/flower.mp4" data-caption="Prompted color changes are carried across views of a flower."><img src="static/previews/flower.webp" alt="" loading="lazy" decoding="async"><span>Flower recoloring</span></a></li>
+            <li><a href="static/videos/fang.mp4" data-caption="Several instructions are applied to the same portrait capture."><img src="static/previews/faces.webp" alt="" loading="lazy" decoding="async"><span>Portrait edits</span></a></li>
+            <li><a href="static/videos/others.mp4" data-caption="Text prompts change the appearance of objects and outdoor environments."><img src="static/previews/scenes.webp" alt="" loading="lazy" decoding="async"><span>Objects and outdoor scenes</span></a></li>
+            <li><a href="static/videos/syn_kitti.mp4" data-caption="The examples include rendered objects and images from a driving sequence."><img src="static/previews/synthetic-driving.webp" alt="" loading="lazy" decoding="async"><span>Synthetic and driving scenes</span></a></li>
+            <li><a href="static/videos/demo1.mp4" data-caption="The original demonstration from the first project page."><img src="static/previews/early-demo.webp" alt="" loading="lazy" decoding="async"><span>Earlier demonstration</span></a></li>
+          </ul>
+        </div>
+      </section>
+      <section class="block reading" id="method" aria-labelledby="method-title">
+        <div class="copy">
+          <h2 id="method-title">Learning from imperfect edits</h2>
+          <p>A 2D editor applies the prompt independently to the input views. A content filter removes poorly edited views, but small disagreements remain between otherwise useful images.</p>
+          <p>During training, two source views must agree on the appearance of the same target view, and neighboring views must agree where they overlap. These constraints help a generalizable NeRF learn from perturbed views and apply an edit to a new scene without retraining.</p>
+        </div>
+        <div class="figure-stack">
+          <figure class="figure">
+            <a href="static/images/pipeline.png" aria-label="Open full-size figure: Pipeline from prompted input views through filtering and cross-view training to edited novel views."><img src="static/previews/pipeline.webp" alt="Pipeline from prompted input views through filtering and cross-view training to edited novel views." loading="lazy" decoding="async"></a>
+            <figcaption>The training pipeline uses inconsistent edited observations to learn a consistent 3D scene.</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="block" id="BibTeX" aria-labelledby="citation">
+        <h2 id="citation">Cite this work</h2>
+        <div class="cite-box">
+          <div class="cite-bar"><h3>TVCG 2026</h3><button type="button" aria-live="polite" hidden>Copy BibTeX</button></div>
+          <pre><code>@article{fang2026editing,
+  author = {Fang, Shuangkang and Wang, Yufeng and Tsai, Yi-Hsuan and Ding, Wenrui and Yang, Yi and Zhou, Shuchang and Yang, Ming-Hsuan},
+  title = {{Editing 3D Scenes via Text Prompts Without Retraining}},
+  journal = {IEEE Transactions on Visualization and Computer Graphics},
+  year = {2026},
+  volume = {32},
+  number = {7},
+  pages = {5386--5400},
+  doi = {10.1109/TVCG.2026.3668359},
+  url = {https://doi.org/10.1109/TVCG.2026.3668359}
+}</code></pre>
+        </div>
+      </section>
     </div>
-  </div>
-</section>
-
-  
-  <section class="hero teaser">
-  <div class="container is-max-desktop">
-    <div class="hero-body">
-      <div class="video-container">
-          <video id="teaser" autoplay loop muted playsinline height="80%">
-              <source src="./static/videos/demo.mp4" type="video/mp4">
-          </video>
-      <!-- DN2N is a generalizable 3D scene editing framework that does not require training models for different scenes and editing types.-->
-      </div>
-    </div>
-  </div>
- </section>
-    
-  
-<section class="section is-light is-small abs">
-  <div class="container is-max-desktop">
-    <!-- Abstract. -->
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-five-fifths">
-        <h2 class="title is-3">What are the advantages of DN2N?</h2>
-        <div class="content has-text-justified">
-          <p>
-              State-of-the-art methods are not versatile since they require training 10,000 models for 100 types of editing on 100 scenes. 
-              In contrast, our research aims to accomplish these edits with a single model.          
-          </p>
-        </div>
-      </div>
-    </div>
-    <!--/ Abstract. -->
-  </div>
-</section>
-<section class="section", id="method">
-  <div class="container is-max-desktop">
-    <!-- Method. -->
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-five-fifths">
-        <h2 class="title is-3">Method</h2>
-        <div class="content has-text-justified">
-          <p>
-            We initially utilized a 2D editing model to perform the preliminary editing on the images of a 3D scene. 
-            We subsequently apply a designed content filter to remove images with poor editing results that cause significant 3D inconsistency. 
-            However, the remaining images after selection may still contain inconsistent 3D results, 
-            in which we consider as noise perturbation to the consistent edited images due to the inherent stochastic and diverse nature of the 2D editing model. 
-            Thus, we leverage this characteristic to create training data pairs by generating image captions through the BLIP model and target captions via GPT, 
-            then applying minor perturbations associated with these captions to a 3D scene. Therefore, these perturbations can be viewed as noise, 
-            as well as unedited images as pseudo-ground truth. Based on this produced training data, we introduce two cross-view regularization terms during training, 
-            including the self and neighboring views, to improve the 3D editing consistency. 
-            The former requires the NeRF model to generate consistent results for the same target view that derives from two different source views, 
-            while the latter enforces the overlapping pixel values between the target and adjacent views to be approximately close. 
-            Finally, both the perturbation dataset and regularization terms are incorporated into our generalizable NeRF model training to facilitate its 3D consistency.
-         </p>
-          <!-- Method video. -->
-          <img id="teaser" height="80%" src="./static/images/pipeline.png">  
-            <!-- <video id="teaser" autoplay muted playsinline height="150%">
-              <source src="./static/videos/method_illustration.mp4" type="video/mp4">
-            </video>
-            -->
-        </div>
-      </div>
-  </div>
-</section>
-
-
-<section class="section", id="method">
- <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-five-fifths">
-        <h2 class="title is-3">Video Display</h2>
-        <div class="content has-text-justified"> 
-         <video id="teaser" autoplay loop muted playsinline height="10%">
-              <source src="./static/videos/fang.mp4" type="video/mp4">
-          </video>
-        </div>
-
-        <div class="content has-text-justified">
-         <video id="teaser" autoplay loop muted playsinline height="10%">
-              <source src="./static/videos/others.mp4" type="video/mp4">
-          </video>
-        </div>
-
-        
-      </div>
-  </div>
-</section>
-
-
-<footer class="footer">
-  <div class="container">
-    <!--
-    <div class="content has-text-centered">
-      <a class="icon-link" href="https://arxiv.org/abs/2407.06842" class="external-link" disabled>
-        <i class="ai ai-arxiv"></i>
-      </a>
-      
-      <a class="icon-link" href="https://github.com/Fangkang515/CE3D/tree/main" class="external-link" disabled>
-        <i class="fab fa-github"></i>
-      </a>
-      
-      <a class="icon-link" href="mailto: skfang@buaa.edu.cn" class="external-link" disabled>
-        <i class="fas fa-envelope"></i>
-      </a>  
-    </div>
-    -->
-    
-    <div class="columns is-centered">
-      <div class="column is-8">
-        <div class="content", style="text-align: center;">
-          <p>
-            This website was developed referencing <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-</footer>
-
+  </main>
+  <footer class="footer wrap">
+    <div><a href="../">Shuangkang Fang</a> <a href="mailto:skfang@buaa.edu.cn">Contact</a></div>
+    <div><a href="https://github.com/nerfies/nerfies.github.io">Original template credit</a> <a href="#top">Back to top ↑</a></div>
+  </footer>
 </body>
 </html>

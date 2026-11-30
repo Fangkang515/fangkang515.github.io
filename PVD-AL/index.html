@@ -1,633 +1,137 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="description" content="PVD-AL">
-  <meta name="keywords" content="...">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PVD-AL</title>
- 
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-
-    gtag('js', new Date());
-
-    gtag('config', 'G-PYVRSFMDRL');
-  </script>
-
-  <link href="offcanvas.css" rel="stylesheet">
-	
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
-        rel="stylesheet">
-
-  <link rel="stylesheet" href="./static/css/bulma.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
-  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="./static/css/index.css">
-
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script defer src="./static/js/fontawesome.all.min.js"></script>
-  <script src="./static/js/bulma-carousel.min.js"></script>
-  <script src="./static/js/bulma-slider.min.js"></script>
-  <script src="./static/js/index.js"></script>
- <!-- <title>One is All: Bridging the Gap Between Neural Radiance Fields Architectures with Progressive Volume Distillation</title>-->
- 
+  <title>PVD-AL · IJCV 2026</title>
+  <meta name="description" content="A hash grid can teach an MLP, and an MLP can teach a hash grid. Active learning chooses the views, rays and samples that guide each conversion.">
+  <link rel="canonical" href="https://sk-fun.top/PVD-AL/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Progressive Volume Distillation with Active Learning for Efficient NeRF Architecture Conversion">
+  <meta property="og:description" content="IJCV 2026 · A hash grid can teach an MLP, and an MLP can teach a hash grid. Active learning chooses the views, rays and samples that guide each conversion.">
+  <meta property="og:url" content="https://sk-fun.top/PVD-AL/">
+  <meta property="og:image" content="https://sk-fun.top/images/portfolio/pvd-al-conversions.webp">
+  <meta name="citation_title" content="Progressive Volume Distillation with Active Learning for Efficient NeRF Architecture Conversion">
+  <meta name="citation_author" content="Shuangkang Fang">
+  <meta name="citation_author" content="Yufeng Wang">
+  <meta name="citation_author" content="Yi Yang">
+  <meta name="citation_author" content="Weixin Xu">
+  <meta name="citation_author" content="Heng Wang">
+  <meta name="citation_author" content="Wenrui Ding">
+  <meta name="citation_author" content="Shuchang Zhou">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_journal_title" content="International Journal of Computer Vision">
+  <meta name="citation_doi" content="10.1007/s11263-026-02815-1">
+  <link rel="icon" href="../images/me_refine.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="../project.css">
+  <script src="../project.js" defer></script>
 </head>
-	
-<body>
-<div class="jumbotron jumbotron-fluid">
-    <div class="container"></div>
-	<h1 class="nerf_title_v2">PVD-AL</h1>
-	<!--<h3 align="center" class="title is-4"> (Oral at AAAI 2023) </h3>-->
-	<h3 class="nerf_subheader_v2">PVD-AL: Progressive Volume Distillation with Active Learning for Efficient Conversion Between Different NeRF Architectures</h3>
-	 <h3 align="center" class="title is-4"> (Accepted by IJCV) </h3>
-    <hr>
-
-	 <div class="is-size-5 publication-authors">
-            <span class="author-block" href="https://github.com/megvii-research/AAAI2023-PVD">
-              Shuangkang Fang</a><sup>1,2</sup>,</span>
-            <span class="author-block">
-              Yufeng Wang</a><sup>1</sup>,</span>
-            <span class="author-block">
-             Yi Yang</a><sup>2</sup>,</span>
-            <span class="author-block">
-             Weixin Xu</a><sup>2</sup>,</span>
-            <span class="author-block">
-             Heng Wang</a><sup>2</sup>,</span>
-            <span class="author-block">                
-              Wenrui Ding</a><sup>1</sup>,
-            </span>
-            <span class="author-block">
-             Shuchang Zhou</a><sup>2</sup>,
-            </span>
+<body class="pvdal" id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="cover">
+    <div class="mast wrap">
+      <a class="brand" href="../" aria-label="Shuangkang Fang, home"><span class="mark" aria-hidden="true">fsk<b>.</b></span><span class="brand-name">Shuangkang Fang</span></a>
+      <nav aria-label="Research navigation">
+        <a href="#results">Results</a>
+        <a href="#method">Method</a>
+        <a href="#BibTeX">Cite</a>
+        <a href="../publications.html">Publications <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="cover">
+      <div class="hero wrap">
+        <div>
+          <p class="venue">IJCV 2026</p>
+          <h1>PVD-AL</h1>
+          <p class="paper-title">Progressive Volume Distillation with Active Learning for Efficient NeRF Architecture Conversion</p>
+          <p class="standfirst">A hash grid can teach an MLP, and an MLP can teach a hash grid. Active learning chooses the views, rays and samples that guide each conversion.</p>
+          <div class="resources" aria-label="Paper resources">
+            <a href="https://doi.org/10.1007/s11263-026-02815-1">Paper</a>
+            <a href="https://github.com/megvii-research/AAAI2023-PVD/tree/PVD-AL">Code</a>
+            <a href="https://arxiv.org/abs/2304.04012">arXiv</a>
+            <a href="../PVD/">Original PVD</a>
           </div>
-
-          <div class="authors">
-            <span class="authors"><sup>1</sup>Beihang University &nbsp;&nbsp;</span>
-            <span class="authors"><sup>2</sup>Megvii Inc &nbsp;&nbsp;</span>
+        </div>
+        <figure class="art" id="teaser">
+          <div class="art-surface film"><video src="../images/portfolio/pvd-al-conversions.mp4" poster="../images/portfolio/pvd-al-conversions.webp" controls playsinline preload="metadata" aria-label="Teacher and student — Bidirectional conversion on Lego"><a href="../images/portfolio/pvd-al-conversions.mp4">Open video</a></video></div>
+          <figcaption><strong>Teacher and student</strong><span>Bidirectional conversion on Lego</span></figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="wrap">
+      <aside class="credits" aria-label="Paper credits">
+        <div><h2>Authors</h2>
+            <p class="byline">
+              <span class="person"><a href="https://sk-fun.top/">Shuangkang Fang</a><sup>1,2</sup></span>,
+              <span class="person"><a href="https://shi.buaa.edu.cn/wangyufeng1/zh_CN/index/191819/list/index.htm">Yufeng Wang</a><sup>1</sup></span>,
+              <span class="person"><a href="https://scholar.google.com/citations?user=5u95wzMAAAAJ">Yi Yang</a><sup>2</sup></span>,
+              <span class="person">Weixin Xu<sup>2</sup></span>,
+              <span class="person">Heng Wang<sup>2</sup></span>,
+              <span class="person"><a href="https://shi.buaa.edu.cn/dingwenrui/zh_CN/index/127041/list/">Wenrui Ding</a><sup>1</sup></span>,
+              <span class="person"><a href="https://zsc.github.io/">Shuchang Zhou</a><sup>2</sup></span>
+            </p>
           </div>
-	
-    <!--
-    </br></br>  
-    <div class="btn-group" role="group" aria-label="Top menu">
-        <a class="btn btn-primary" href="https://arxiv.org/abs/2211.15977">Paper</a>
-        <a class="btn btn-primary" href="review.pdf">Supplementary</a>
-	<a class="btn btn-primary" href="https://github.com/megvii-research/AAAI2023-PVD">Code</a>
+        <div><h2>Affiliations</h2><p class="institutions"><span><sup>1</sup> Beihang University</span> <span><sup>2</sup> Megvii Research</span></p></div>
+      </aside>
+      <section class="block" id="results" aria-labelledby="results-title">
+        <div class="intro-row">
+          <h2 id="results-title">Changing representation while keeping the scene</h2>
+          <p>Explore architecture conversion, training time, rendering quality and edit transfer. The examples cover MLPs, hash grids and both sparse and low-rank tensor representations.</p>
+        </div>
+        <div class="screening" id="replay-video">
+          <figure class="screen">
+            <video src="static/videos/video_mutual_lego_15fps.mp4" poster="static/previews/conversion.webp" controls playsinline preload="none" aria-label="Lego architecture conversions"><a href="static/videos/video_mutual_lego_15fps.mp4">Open video</a></video>
+            <figcaption><span data-caption aria-live="polite">Different students render the same Lego scene after distillation.</span> <a href="static/videos/video_mutual_lego_15fps.mp4" data-source>Open video</a></figcaption>
+          </figure>
+          <ul class="reel" aria-label="Choose an experiment video">
+            <li><a href="static/videos/video_mutual_lego_15fps.mp4" data-caption="Different students render the same Lego scene after distillation." aria-current="true"><img src="static/previews/conversion.webp" alt="" loading="lazy" decoding="async"><span>Lego architecture conversions</span></a></li>
+            <li><a href="static/videos/reduce_time/output_res.mp4" data-caption="Distilling an MLP from an Instant-NGP teacher was 10–20 times faster than training the original NeRF from scratch in this comparison."><img src="static/previews/training.webp" alt="" loading="lazy" decoding="async"><span>Training time and compression</span></a></li>
+            <li><a href="static/videos/improve-vis/resH_1.mp4" data-caption="View local differences between a distilled student and training from scratch."><img src="static/previews/quality.webp" alt="" loading="lazy" decoding="async"><span>Rendering quality</span></a></li>
+            <li><a href="static/videos/edit/ab.mp4" data-caption="Edits to color or geometry can be carried into another architecture."><img src="static/previews/transfer.webp" alt="" loading="lazy" decoding="async"><span>Transferring scene edits</span></a></li>
+            <li><a href="static/videos/edit/cd.mp4" data-caption="Successive transfers preserve or combine scene appearance changes."><img src="static/previews/appearance.webp" alt="" loading="lazy" decoding="async"><span>Combining appearance edits</span></a></li>
+            <li><a href="static/videos/edit/e.mp4" data-caption="The example combines properties of multiple radiance-field models."><img src="static/previews/combined.webp" alt="" loading="lazy" decoding="async"><span>Composing scene properties</span></a></li>
+            <li><a href="static/videos/plug-in/plug.mp4" data-caption="The sampling strategy is applied to another distillation method."><img src="static/previews/active.webp" alt="" loading="lazy" decoding="async"><span>Active learning as a plug-in</span></a></li>
+          </ul>
+        </div>
+      </section>
+      <section class="block reading" id="method" aria-labelledby="method-title">
+        <div class="copy">
+          <h2 id="method-title">Where the student still needs supervision</h2>
+          <p>Progressive volume distillation aligns the teacher and student at several levels inside the radiance field. This lets the architectures share a scene even when their internal representations differ.</p>
+          <p>The extension uses feedback to select camera poses, rays and points for supervision. This focuses work on informative parts of the volume and can also be used with other distillation methods.</p>
+          <a class="related" href="../PVD/">Read the original AAAI project →</a>
+        </div>
+        <div class="figure-stack">
+          <figure class="figure">
+            <a href="static/images/PVD-AL.png" aria-label="Open full-size figure: Overview of progressive teacher–student distillation and the active-learning sampling scheme."><img src="static/previews/method.webp" alt="Overview of progressive teacher–student distillation and the active-learning sampling scheme." loading="lazy" decoding="async"></a>
+            <figcaption>The journal framework couples architecture conversion with three levels of active sampling.</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="block" id="BibTeX" aria-labelledby="citation">
+        <h2 id="citation">Cite this work</h2>
+        <div class="cite-box">
+          <div class="cite-bar"><h3>IJCV 2026</h3><button type="button" aria-live="polite" hidden>Copy BibTeX</button></div>
+          <pre><code>@article{fang2026progressive,
+  author = {Fang, Shuangkang and Wang, Yufeng and Yang, Yi and Xu, Weixin and Wang, Heng and Ding, Wenrui and Zhou, Shuchang},
+  title = {{Progressive Volume Distillation with Active Learning for Efficient NeRF Architecture Conversion}},
+  journal = {International Journal of Computer Vision},
+  year = {2026},
+  volume = {134},
+  number = {5},
+  eid = {228},
+  doi = {10.1007/s11263-026-02815-1},
+  url = {https://doi.org/10.1007/s11263-026-02815-1}
+}</code></pre>
+        </div>
+      </section>
     </div>
-     -->
-
-
-    </br></br>  
-    <div class="btn-group" role="group" aria-label="Top menu">
-	<a class="btn btn-primary" href="https://link.springer.com/article/10.1007/s11263-026-02815-1#Sec14">Paper</a>
-	<a class="btn btn-primary" href="https://github.com/megvii-research/AAAI2023-PVD/tree/PVD-AL">Code</a>
-        <!--<a class="btn btn-primary" href="https://arxiv.org/abs/2211.15977">Paper-PVD</a>
-	<a class="btn btn-primary" href="https://github.com/megvii-research/AAAI2023-PVD">Code-PVD</a>-->
-
-    </div>
-
-
-</div>
-
-	
-</section>
-    <!-- Abstract. -->
- <!--
-  <section class="section">
-    <div class="container">
-
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-two-thirds">
-        <h2 class="title is-2">Abstract</h2>
-        <div class="content has-text-justified">
-          <p>
-            Neural Radiance Fields (NeRF) methods have proved effective as compact, high-quality and versatile representations for 3D scense, and enable downstream tasks such as editing, retrieval, navigation, etc.  
-Various neural architectures are vying for the core data structure of NeRF, including the plain Multi-Layer Perceptron (MLP), sparse tensors, low-rank tensors, hash tables and their compositions. 
-Each of these representations has its particular set of trade-offs. For example, the hash table based representations admit faster training and rendering but their lack of clear geometric meaning hampers downstream tasks like spatial-relation-aware editing. 
-In this paper, we propose Progressive Volume Distillation (PVD), a systematic distillation method that allows any-to-any conversions between different neural architectures, including MLP, sparse or low-rank tensors, hash tables and their compositions. 
-PVD consequently empowers downstream applications to optimally adapt the neural representations for the task in hand in a post hoc fashion. 
-The conversions are fast, as distillation is progressively performed on different levels of volume representations, from shallower to deeper. We also employ special treatment of density volume to deal with its specific numerical instability problem.
-Empirical evidences are presented to validate our method on the NeRF-Synthetic, LLFF and TanksAndTemples datasets. 
-For example, with PVD, an MLP-based NeRF model can be distilled from a hash table-based Instant-NGP model at a 10X ~ 20X faster speed than being trained from scratch, while achieving superior level of sysnthesis quality.
-          </p>
-
-        </div>
-      </div>
-    </div>
-  </div>
-
-    </br></br>
-    -->
-
-	
-
-
-<!-- <div class="grey_container w-container">
-	
-	<h2 class="title is-2">Method</h2>
-	<p class="paragraph-3 nerf_text">
-		Our method aims to achieve mutual conversions between different architectures based on Radiance Fields. The architectures we have derived
-		formula include implicit representations like MLP in NeRF, explicit representations like sparse tensors in Plenoxels, and 
-		two hybrid representations: hash tables (in INGP) and low-rank tensors (VM-decomposition in TensoRF). Once formulated, 
-		any-to-any conversion between these architectures and their compositions is possible using PVD. 
-	</p>
-	<div align="center" style="margin-top:80px;" style="margin-bottom:120px;">
-		<img style='height: auto; width: 125%; object-fit: contain' src="static/images/overview.png" alt="overview_image">
-	</div> 	
-	
-	<p class="paragraph-3 nerf_text">
-		Loss on intermediate volume representations (shown as double arrow symbol) like output of φ, 
-		color and constrained density are used alongside the final rendered RGB volume to accelerate the distillation. 
-	</p>
-	<div align="center" style="margin-top:80px;" style="margin-bottom:120px;">
-		<img style='height: auto; width: 35%; object-fit: contain' src="static/images/table_division.png" alt="overview_image">
-	</div> 
-	<p class="paragraph-3 nerf_text">
-	    We observed that the implicit and explicit structures in the hybrid representation are naturally separated and correspond to different 
-	    learning objectives. Therefore, we consider splitting a model into this similar expression forms so that different parts can 
-	    be aligned during distillation just like descripted in the table above.
-	</p>
-</div>-->
-
-<section class="section">
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-full-width">
-	
-	<!-- what is pvd-al -->
-        <h2 align="center"  class="title is-3">What is PVD-AL?</h2> </br>
-	<div class="grey_container w-container">
-		<div class="columns is-centered has-text-centered">
-			<!--<h3 align="center" class="title is-4">1. mutual-conversion between different NeRF architectures </h3>-->
-				<p class="paragraph-3 nerf_text">
-					  </br>Progressive Volume Distillation with Active Learning (PVD-AL) is a systematic distillation 
-					  method that enables any-to-any conversions between different architectures. PVD-AL decomposes 
-					  each structure into two parts and progressively performs distillation from shallower to deeper 
-					  volume representation, leveraging effective information retrieved from the rendering process. 
-					  Additionally, a Three-Levels of active learning technique provides continuous feedback during 
-					  the distillation process regarding which camera poses, sample rays, 
-					  and sample points are challenging to fit. After receiving this feedback, students will 
-					  actively increase their attention to this crucial knowledge, resulting in high-performance distillation results.
-				  </p>
-		</div>
-		<div align="center" style="margin-top:50px;" style="margin-bottom:50px;">
-			<img style='height: auto; width: 90%; object-fit: contain' src="static/images/PVD-AL.png" alt="overview_image">
-		</div> 
-	</div>
-	</br> </br> </br>
-	      
-        <h2 align="center"  class="title is-3">What PVD-AL can do?</h2>
-	</br>
-
-        <!-- Mutual-Conversion -->
-	<div class="columns is-centered has-text-centered">
-		<div class="column is-two-thirds">
-		<h3 align="center" class="title is-4">1. mutual-conversion between different NeRF architectures </h3>
-			<div class="content has-text-justified">
-			  <p>
-			    PVD-AL allows conversions between 
-			    different NeRF architectures, including MLP, sparse Tensors, low-rank Tensors and hashtables, 
-			    breaking down the barrier of independent research between them and reaching their full potential.
-			  </p>
-			</div>
-		</div>
-	</div>
-        <div class="content has-text-centered">
-          <video poster=""
-                 id="replay-video"
-		 autoplay
-                 controls
-		 muted
-                 loop
-                 width="56%"
-		 height="56%">
-            <source src="static/videos/video_mutual_lego_15fps.mp4"
-                    type="video/mp4">
-          </video>
-        </div>
-	</br>
-	</br>
-        <!-- Mutual-Conversion -->
-	 
-	
-	<!-- reduce training time -->
-	<div class="columns is-centered has-text-centered">
-	<div class="column is-two-thirds">
-        <h3 align="center" class="title is-4"> 2. reduce training time and compress model parameters </h3>
-	<div class="content has-text-justified">
-	  <p>
-	  With PVD-AL, an MLP-based NeRF model can be distilled from a hashtable-based Instant-NGP model at a 
-	  10X ~ 20X faster speed than being trained the original NeRF from scratch, with smaller model parameters.
-	  </p>
-	</div>
-	</div>
-	</div>
-        <div class="content has-text-justified">
-        </div>
-        <div class="content has-text-centered">
-          <video poster=""
-                 id="replay-video"
-		 autoplay
-                 controls
-		 muted
-                 loop
-                 width="62%"
-		 height="62%">
-            <source src="static/videos/reduce_time/output_res.mp4"
-                    type="video/mp4">
-          </video>
-        </div>
-	</br>
-        </br>
-	<!-- reduce training time -->
-
-	<!-- improve model performance -->
-	<div class="columns is-centered has-text-centered">
-	<div class="column is-two-thirds">
-        <h3 align="center" class="title is-4"> 3. improve model performance </h3> 
-	<div class="content has-text-justified">
-	  <p>
-	  With the help of PVD-AL, using a high-performance teacher, such as hashtables and VM-decomposition structures, 
-	  frequently improves student model synthesis quality compared with training the student from scratch. 
-	  </p>
-	</div>
-	</div>
-	</div>
-                    <!--<div class="col">
-                        <video src="static/videos/improve-vis/res_0.mp4" class="fullwid-vid" controls autoplay muted loop width="80%" height="80%">
-                        </video>
-                        <p class="fullwid-centered">
-                            increase mean PSNR by XXX in llff datasets
-                        </p>
-		    </div>	-->	
-		    <div class="col">
-                        <video src="static/videos/improve-vis/resH_1.mp4" class="fullwid-vid" controls autoplay muted loop width="50%" height="50%">
-                        </video>
-		    </div>		
-		    <!--<div class="col">
-                        <video src="static/videos/improve-vis/res_2.mp4" class="fullwid-vid" controls autoplay muted loop width="80%" height="80%">
-                        </video>
-                        <p class="fullwid-centered">
-                            increase mean PSNR by XXX in llff datasets
-                        </p>
-		    </div>	-->	
-
-
-        <!-- <div class="content has-text-centered">
-          <video poster=""
-                 id="replay-video"
-		 autoplay
-                 controls
-		 muted
-                 loop
-                 width="43%"
-		 height="43%">
-            <source src="static/videos/edit_video.mp4" type="video/mp4">
-          </video>
-        </div>
-	improve model performance -->
-
-
-        </br>
-        </br>
-
-      <!--
-	<div class="columns is-centered has-text-centered">
-	<div class="column is-two-thirds">
-        <h3 align="center" class="title is-4"> 4. characteristic migration </h3>
-	<div class="content has-text-justified">
-	  <p>
-	  PVD-AL  allows for the fusion of various properties between different structures. 
-	  Calling PVD-AL multiple times can obtain models with multiple editing properties. 
-	  It is also possible to convert a scene under a specific model to another model that runs more efficiently to meet 
-	  the real-time requirements of downstream tasks.
-	  </p>
-	</div>
-	</div>
-	</div>
-
-        <div class="content has-text-justified">
-        </div>
-             <div class="row">  
-                    <div class="col">
-                        <video src="static/videos/edit/a/a-1.mp4" class="fullwid-vid" controls autoplay muted loop width="90%" height="90%">
-                        </video>
-                        <p class="fullwid-centered">
-                            reference
-                        </p>
-                    </div>
-                    <div class="col">
-                        <video src="static/videos/edit/a/a-2.mp4" class="fullwid-vid" controls autoplay muted loop width="90%" height="90%">
-                        </video>
-                        <p class="fullwid-centered">
-                            appearance in MLP
-                        </p>
-                    </div>
-                    <div class="col">
-                        <video src="static/videos/edit/a/a-3.mp4" class="fullwid-vid" controls autoplay muted loop width="90%" height="90%">
-                        </video>
-                        <p class="fullwid-centered">
-                            erasing in Tensors
-                        </p>
-                    </div>
-		    <div class="col">
-                        <video src="static/videos/edit/a/a-4.mp4" class="fullwid-vid" controls autoplay muted loop width="90%" height="90%">
-                        </video>
-                        <p class="fullwid-centered">
-                            appearance + erasing in MLP or Tensors
-                        </p>
-                    </div>
-             </div>
-             </br>
-
-          <div class="row">  
-                    <div class="col">
-                        <video src="static/videos/edit/b/b-1.mp4" class="fullwid-vid" controls autoplay muted loop width="90%" height="90%">
-                        </video>
-                        <p class="fullwid-centered">
-                            reference
-                        </p>
-                    </div>
-                    <div class="col">
-                        <video src="static/videos/edit/b/b-2-1.mp4" class="fullwid-vid" controls autoplay muted loop width="90%" height="90%">
-                        </video>
-                        <p class="fullwid-centered">
-                            decompose in MLP
-                        </p>
-                    </div>
-		    <div class="col">
-                        <video src="static/videos/edit/b/b-2-2.mp4" class="fullwid-vid" controls autoplay muted loop width="90%" height="90%">
-                        </video>
-                        <p class="fullwid-centered">
-                            decompose in MLP
-                        </p>
-                    </div>
-                    <div class="col">
-                        <video src="static/videos/edit/b/b-3.mp4" class="fullwid-vid" controls autoplay muted loop width="90%" height="90%">
-                        </video>
-                        <p class="fullwid-centered">
-                            compose in Tensors
-                        </p>
-                    </div>
-		    <div class="col">
-                        <video src="static/videos/edit/b/b-4.mp4" class="fullwid-vid" controls autoplay muted loop width="90%" height="90%">
-                        </video>
-                        <p class="fullwid-centered">
-                            decompose + compose in MLP or Tensors
-                        </p>
-                    </div>
-             </div>
-             </br>
-             <div class="row"> 
-                    <div class="col">
-                        <video src="static/videos/edit/c/c-1.mp4" class="fullwid-vid" controls autoplay muted loop width="90%" height="90%">
-                        </video>
-                        <p class="fullwid-centered">
-                            reference
-                        </p>
-                    </div>
-                    <div class="col">
-                        <video src="static/videos/edit/c/c-2.mp4" class="fullwid-vid" controls autoplay muted loop width="90%" height="90%">
-                        </video>
-                        <p class="fullwid-centered">
-                            editing flower in MLP: FPS=0.12
-                        </p>
-                    </div>
-		    <div class="col">
-                        <video src="static/videos/edit/c/c-3.mp4" class="fullwid-vid" controls autoplay muted loop width="90%" height="90%">
-                        </video>
-                        <p class="fullwid-centered">
-                            MLP to VM: FPS=2.7
-                        </p>
-                    </div>
-                    <div class="col">
-                        <video src="static/videos/edit/c/c-4.mp4" class="fullwid-vid" controls autoplay muted loop width="90%" height="90%">
-                        </video>
-                        <p class="fullwid-centered">
-                            MLP to Hash: FPS=14.3
-                        </p>
-	            </div>
-             </div>
-             </br>
-             <div class="row">  
-                    <div class="col">
-                        <video src="static/videos/edit/d/d-1.mp4" class="fullwid-vid" controls autoplay muted loop width="70%" height="70%">
-                        </video>
-                        <p class="fullwid-centered">
-                            reference
-                        </p>
-                    </div>
-                    <div class="col">
-                        <img src="static/videos/edit/d/d-2.jpg" class="img-responsive"  width="60%" height="40%">
-			<p class="fullwid-centered">
-                            reference style
-                        </p>    
-                    </div>
-		    <div class="col">
-                        <video src="static/videos/edit/d/d-3.mp4" class="fullwid-vid" controls autoplay muted loop width="70%" height="70%">
-                        </video>
-                        <p class="fullwid-centered">
-                           decompose + editing color + stylization + compose + high FPS + high performance
-                        </p>
-                    </div>
-             </div>
-             </br>
-             <div class="row">  
-                    <div class="col">
-                        <video src="static/videos/edit/e/e-1-1.mp4" class="fullwid-vid" controls autoplay muted loop width="90%" height="90%">
-                        </video>
-                        <p class="fullwid-centered">
-                            reference
-                        </p>
-                    </div>
-                    <div class="col">
-                        <video src="static/videos/edit/e/e-1-2.mp4" class="fullwid-vid" controls autoplay muted loop width="90%" height="90%">
-                        </video>
-                        <p class="fullwid-centered">
-                            reference
-                        </p>
-                    </div>
-		    <div class="col">
-                        <video src="static/videos/edit/e/e-1-3.mp4" class="fullwid-vid" controls autoplay muted loop width="90%" height="90%">
-                        </video>
-                        <p class="fullwid-centered">
-                            reference
-                        </p>
-                    </div>
-                    <div class="col">
-                        <video src="static/videos/edit/e/e-4.mp4" class="fullwid-vid" controls autoplay muted loop width="90%" height="90%">
-                        </video>
-                        <p class="fullwid-centered">
-                            appearance + erasing + enlarge or shrink + decompose + editing color + compose + high FPS + high performance
-
-                        </p>
-	            </div>
-             </div>
-	</br>
-	</br>
-	<!-- characteristic migration -->
-
-	<!-- characteristic migration -->
-	<div class="columns is-centered has-text-centered">
-	<div class="column is-two-thirds">
-        <h3 align="center" class="title is-4"> 4. characteristic migration </h3>
-	<div class="content has-text-justified">
-	  <p>
-	  PVD-AL  allows for the fusion of various properties between different structures. 
-	  Calling PVD-AL multiple times can obtain models with multiple editing properties. 
-	  It is also possible to convert a scene under a specific model to another model that runs more efficiently to meet 
-	  the real-time requirements of downstream tasks.
-	  </p>
-	</div>
-	</div>
-	</div>
-
-        <div class="content has-text-centered">
-          <video poster=""
-                 id="replay-video"
-		 autoplay
-                 controls
-		 muted
-                 loop
-                 width="80%"
-		 height="80%">
-            <source src="static/videos/edit/ab.mp4"
-                    type="video/mp4">
-          </video>
-        </div>
-        <div class="content has-text-centered">
-          <video poster=""
-                 id="replay-video"
-		 autoplay
-                 controls
-		 muted
-                 loop
-                 width="80%"
-		 height="80%">
-            <source src="static/videos/edit/cd.mp4"
-                    type="video/mp4">
-          </video>
-        </div>
-        <div class="content has-text-centered">
-          <video poster=""
-                 id="replay-video"
-		 autoplay
-                 controls
-		 muted
-                 loop
-                 width="80%"
-		 height="80%">
-            <source src="static/videos/edit/e.mp4"
-                    type="video/mp4">
-          </video>
-        </div>
-	</br>
-	</br>
-
-	 
-	<!-- active learning as a plug-in -->
-	<div class="columns is-centered has-text-centered">
-	<div class="column is-two-thirds">
-        <h3 align="center" class="title is-4">5. active learning as a plug-in </h3>
-	<div class="content has-text-justified">
-	  <p>
-	  The three levels of active learning strategies in PVD-AL are decoupled, flexible, and highly versatile, 
-	  thus can be also easily applied as plug-in to other distillation tasks that use NeRF-based model as a teacher or student.
-	  </p>
-	</div>
-	</div>
-	</div>
-
-        <div class="content has-text-centered">
-          <video poster=""
-                 id="replay-video"
-		 autoplay
-                 controls
-		 muted
-                 loop
-                 width="70%"
-		 height="70%">
-            <source src="static/videos/plug-in/plug.mp4"
-                    type="video/mp4">
-          </video>
-        </div>
-        <!--<div class="content has-text-centered">
-          <video poster=""
-                 id="replay-video"
-		 autoplay
-                 controls
-		 muted
-                 loop
-                 width="40%"
-		 height="40%">
-            <source src="static/videos/plug-in/lego/res.mp4"
-                    type="video/mp4">
-          </video>
-        </div>-->
-	</br>
-	</br>
-        <!-- active learning as a plug-in -->
-	      
-        <!-- Ours Finetuned vs. NeRF
-        <h3 align="center" style="margin-top:80px;"  class="title is-4">Ingp2Nerf vs. NeRF </h3>
-        <div class="content has-text-justified">
-        </div>
-        <div class="content has-text-centered">
-          <video poster='static/images/nerf_ours_ft_preview.png'
-                 id="replay-video"
-                 controls
-                 muted
-                 width="75%">
-            <source src="static/videos/video_mutual_lego_15fps.mp4"
-                    type="video/mp4">
-          </video>
-        </div>
-	-->
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<section class="section" id="BibTeX">
-  <div class="container">
-
-    <!-- Citation.
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-two-thirds">
-       <h2 class="title">BibTeX</h2>
-        <div class="content has-text-justified">
-          <p>
-  @article{pvd2023,<br>
-  author    = {Fang, Shuangkang and Xu, Weixin and Wang, Heng and Yang, Yi and Wang, Yufeng and Zhou, Shuchang},<br>
-  title     = {One is All: Bridging the Gap Between Neural Radiance Fields Architectures with Progressive Volume Distillation},<br>
-  journal   = {AAAI},<br>
-  year      = {2023}<br>
-}
-         </p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section> -->
-
-    
-
-<footer class="footer">
-  <div align="center" class="container">
-    <div class="columns is-centered">
-        <div class="content">
-            This website is borrowed from <a href="https://github.com/nerfies/nerfies.github.io">nerfies</a>.
-        </div>
-      </div>
-    </div>
-</footer>
-
+  </main>
+  <footer class="footer wrap">
+    <div><a href="../">Shuangkang Fang</a> <a href="mailto:skfang@buaa.edu.cn">Contact</a></div>
+    <div><a href="https://github.com/nerfies/nerfies.github.io">Original template credit</a> <a href="#top">Back to top ↑</a></div>
+  </footer>
 </body>
 </html>

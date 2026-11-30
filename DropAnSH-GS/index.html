@@ -1,205 +1,146 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="description"
-        content="Dropping Anchor and Spherical Harmonics for Sparse-view Gaussian Splatting">
-  <meta name="keywords" content="NeRF, 3DGS">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title> DropAnSH-GS </title>
-
-  <style>
-    .video-container {
-      display: flex;
-      justify-content: center;
-      flex-direction: column;
-      align-items: center;
-    }
-    .subtitle {
-      text-align: center;
-    }
-  </style>
-
-  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <title>DropAnSH-GS · CVPR 2026</title>
+  <meta name="description" content="With few training views, nearby Gaussians can compensate for a missing neighbor. Dropping whole neighborhoods and higher-order appearance terms regularizes the reconstruction.">
+  <link rel="canonical" href="https://sk-fun.top/DropAnSH-GS/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Dropping Anchor and Spherical Harmonics for Sparse-view Gaussian Splatting">
+  <meta property="og:description" content="CVPR 2026 · With few training views, nearby Gaussians can compensate for a missing neighbor. Dropping whole neighborhoods and higher-order appearance terms regularizes the reconstruction.">
+  <meta property="og:url" content="https://sk-fun.top/DropAnSH-GS/">
+  <meta property="og:image" content="https://sk-fun.top/DropAnSH-GS/static/previews/comparison.webp">
+  <meta name="citation_title" content="Dropping Anchor and Spherical Harmonics for Sparse-view Gaussian Splatting">
+  <meta name="citation_author" content="Shuangkang Fang">
+  <meta name="citation_author" content="I-Chao Shen">
+  <meta name="citation_author" content="Xuanyang Zhang">
+  <meta name="citation_author" content="Zesheng Wang">
+  <meta name="citation_author" content="Yufeng Wang">
+  <meta name="citation_author" content="Wenrui Ding">
+  <meta name="citation_author" content="Gang Yu">
+  <meta name="citation_author" content="Takeo Igarashi">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_conference_title" content="Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition">
+  <link rel="icon" href="../images/me_refine.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="../project.css">
+  <script src="../project.js" defer></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-
+    function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
-
     gtag('config', 'G-PYVRSFMDRL');
   </script>
-  
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
-        rel="stylesheet">
-        <!-- <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> -->
-  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet">
-  
-
-  <link rel="stylesheet" href="./static/css/bulma.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
-  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
-  <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="./static/css/index.css">
-  <link rel="icon" href="./static/images/icon.png">
-
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script defer src="./static/js/fontawesome.all.min.js"></script>
-  <script src="./static/js/bulma-carousel.min.js"></script>
-  <script src="./static/js/bulma-slider.min.js"></script>
-  <script src="./static/js/index.js"></script>
 </head>
-<body>
-<section class="hero publication-header">
-  <div class="hero-body">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered">
-        <div class="column has-text-centered">
-          <h1 class="title is-1 publication-title"><span class="icon-svg"></span> Dropping Anchor and Spherical Harmonics for Sparse-view Gaussian Splatting</h1>
-          <h1 class="title is-1 publication-title">【CVPR 2026】</h1>
-          <div class="is-size-5 publication-authors">
-            <span class="author-block"> <a href="https://sk-fun.top/">Shuangkang Fang</a><sup>1</sup>,</span>
-            <span class="author-block"> <a href="https://jdily.github.io/">I-Chao Shen</a><sup>2</sup>,</span>
-            <span class="author-block"> <a href="https://scholar.google.com.hk/citations?user=oPV20eMAAAAJ&hl=zh-CN&oi=ao">Xuanyang Zhang</a><sup>3</sup>, </span>
-            <span class="author-block"> <a href="https://shi.buaa.edu.cn/wangyufeng1/zh_CN/index.htm">Yufeng Wang</a><sup>1</sup>,</span>
-            <span class="author-block"> <a href="https://xxxxxx">Zesheng Wang</a><sup>1</sup>, </span>
-            <span class="author-block"> <a href="https://shi.buaa.edu.cn/dingwenrui/zh_CN/index/127041/list/index.htm">Wenrui Ding</a><sup>1</sup>, </span>
-            <span class="author-block"> <a href="https://scholar.google.com.hk/citations?user=BJdigYsAAAAJ&hl=zh-CN">Gang Yu</a><sup>3</sup>, </span>
-            <span class="author-block"> <a href="https://www-ui.is.s.u-tokyo.ac.jp/en/projects/">Takeo Igarashi</a><sup>2</sup>,</span>
-          </div>
-
-          <div class="is-size-5 publication-authors">
-            <span class="author-block"><sup>1</sup>Beihang University;  </span>
-            <span class="author-block"><sup>2</sup>The University of Tokyo;  </span>
-            <span class="author-block"><sup>3</sup>StepFun;  </span>
-          </div>
-
-          <div class="column has-text-centered">
-            <div class="publication-links">
-              <!-- PDF Link. -->
-              <!-- <span class="link-block">
-                <a href="../papers/como.pdf"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fas fa-file-pdf"></i>
-                  </span>
-                  <span>Paper</span>
-                </a>
-              </span> -->
-              <span class="link-block">
-                <a href="https://arxiv.org/abs/2602.20933"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="ai ai-arxiv"></i>
-                  </span>
-                  <span>Paper</span>
-                </a>
-              </span>
-              <!-- Code Link. -->
-              <span class="link-block">
-                <a href="https://github.com/Fangkang515/DropAnSH-GS/tree/main"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fab fa-github"></i>
-                  </span>
-                  <span>Code</span>
-                  </a>
-              </span>
-              <!-- Email Link. 
-              <span class="link-block">
-                <a href="skfang@buaa.edu.cn"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fas fa-envelope"></i>
-                  </span>
-                  <span>Email</span>
-                  </a>
-              </span>
-              -->
-            </div>
-
+<body class="drop" id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="cover">
+    <div class="mast wrap">
+      <a class="brand" href="../" aria-label="Shuangkang Fang, home"><span class="mark" aria-hidden="true">fsk<b>.</b></span><span class="brand-name">Shuangkang Fang</span></a>
+      <nav aria-label="Research navigation">
+        <a href="#results">Results</a>
+        <a href="#method">Method</a>
+        <a href="#BibTeX">Cite</a>
+        <a href="../publications.html">Publications <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="cover">
+      <div class="hero wrap">
+        <div>
+          <p class="venue">CVPR 2026</p>
+          <h1>DropAnSH-GS</h1>
+          <p class="paper-title">Dropping Anchor and Spherical Harmonics for Sparse-view Gaussian Splatting</p>
+          <p class="standfirst">With few training views, nearby Gaussians can compensate for a missing neighbor. Dropping whole neighborhoods and higher-order appearance terms regularizes the reconstruction.</p>
+          <div class="resources" aria-label="Paper resources">
+            <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Fang_Dropping_Anchor_and_Spherical_Harmonics_for_Sparse-view_Gaussian_Splatting_CVPR_2026_paper.html">Paper</a>
+            <a href="https://github.com/Fangkang515/DropAnSH-GS/tree/main">Code</a>
+            <a href="https://openaccess.thecvf.com/content/CVPR2026/supplemental/Fang_Dropping_Anchor_and_CVPR_2026_supplemental.pdf">Supplement</a>
+            <a href="https://arxiv.org/abs/2602.20933">arXiv</a>
           </div>
         </div>
+        <figure class="art" id="teaser">
+          <div class="contact">
+            <p class="strip-label">3DGS</p>
+            <img src="static/previews/baseline-fern.webp" alt="3DGS reconstruction of a fern from three training views." loading="eager" decoding="async">
+            <img src="static/previews/baseline-fortress.webp" alt="3DGS reconstruction of a tabletop fortress from three training views." loading="eager" decoding="async">
+            <img src="static/previews/baseline-skeleton.webp" alt="3DGS reconstruction of a museum skeleton from three training views." loading="eager" decoding="async">
+            <p class="strip-label">DropAnSH-GS</p>
+            <img src="static/previews/drop-fern.webp" alt="DropAnSH-GS reconstruction of a fern from three training views." loading="eager" decoding="async">
+            <img src="static/previews/drop-fortress.webp" alt="DropAnSH-GS reconstruction of a tabletop fortress from three training views." loading="eager" decoding="async">
+            <img src="static/previews/drop-skeleton.webp" alt="DropAnSH-GS reconstruction of a museum skeleton from three training views." loading="eager" decoding="async">
+          </div>
+          <figcaption><strong>Sparse-view reconstruction</strong><span>LLFF · 3 training views</span></figcaption>
+        </figure>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="section", id="method">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-five-fifths">
-        <!-- <h2 class="title is-3">LLM-Driven 3D Scene Editing</h2> -->
-        <div class="content has-text-justified">
-          <img id="teaser" height="50%" src="./static/images/teaser.png">  
-          
+    <div class="wrap">
+      <aside class="credits" aria-label="Paper credits">
+        <div><h2>Authors</h2>
+            <p class="byline">
+              <span class="person"><a href="https://sk-fun.top/">Shuangkang Fang</a><sup>1</sup></span>,
+              <span class="person"><a href="https://jdily.github.io/">I-Chao Shen</a><sup>2</sup></span>,
+              <span class="person"><a href="https://scholar.google.com/citations?user=oPV20eMAAAAJ">Xuanyang Zhang</a><sup>3</sup></span>,
+              <span class="person">Zesheng Wang<sup>1</sup></span>,
+              <span class="person"><a href="https://shi.buaa.edu.cn/wangyufeng1/zh_CN/index/191819/list/index.htm">Yufeng Wang</a><sup>1</sup></span>,
+              <span class="person"><a href="https://shi.buaa.edu.cn/dingwenrui/zh_CN/index/127041/list/">Wenrui Ding</a><sup>1</sup></span>,
+              <span class="person"><a href="https://scholar.google.com/citations?user=BJdigYsAAAAJ">Gang Yu</a><sup>3</sup></span>,
+              <span class="person"><a href="https://www-ui.is.s.u-tokyo.ac.jp/en/projects/">Takeo Igarashi</a><sup>2</sup></span>
+            </p>
+          </div>
+        <div><h2>Affiliations</h2><p class="institutions"><span><sup>1</sup> Beihang University</span> <span><sup>2</sup> The University of Tokyo</span> <span><sup>3</sup> StepFun</span></p></div>
+      </aside>
+      <section class="block" id="results" aria-labelledby="results-title">
+        <div class="intro-row">
+          <h2 id="results-title">Reconstruction from three views</h2>
+          <p>The paper compares novel views from LLFF under the same three-view training setup. The insets show local artifacts on the fern, the tabletop object and the museum ceiling.</p>
         </div>
-      </div>
-  </div>
-</section>
-
-
-<section class="section", id="method">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-five-fifths">
-        <!-- <h2 class="title is-3">LLM-Driven 3D Scene Editing</h2> -->
-        <div class="content has-text-justified">
-          <img id="teaser" height="100%" src="./static/images/method.png">  
+        <figure class="figure">
+          <a href="https://arxiv.org/html/2602.20933v1/compare_llff.png" aria-label="Open full-size figure: Comparison of 3DGS, DropoutGS, DropGaussian and DropAnSH-GS against the reference on three LLFF scenes."><img src="static/previews/comparison.webp" alt="Comparison of 3DGS, DropoutGS, DropGaussian and DropAnSH-GS against the reference on three LLFF scenes." loading="lazy" decoding="async"></a>
+          <figcaption>Figure 5. From left to right: 3DGS, DropoutGS, DropGaussian, DropAnSH-GS and the reference view.</figcaption>
+        </figure>
+        <details class="extra">
+          <summary>Inspect the neighbor-compensation experiment</summary>
+          <figure class="figure">
+            <a href="static/images/teaser.png" aria-label="Open full-size figure: Diagram and plots of spatial correlation and compensation between nearby Gaussians."><img src="static/previews/motivation.webp" alt="Diagram and plots of spatial correlation and compensation between nearby Gaussians." loading="lazy" decoding="async"></a>
+            <figcaption>Figure 2. Measurements of how nearby Gaussians respond when individual primitives are dropped.</figcaption>
+          </figure>
+        </details>
+      </section>
+      <section class="block reading" id="method" aria-labelledby="method-title">
+        <div class="copy">
+          <h2 id="method-title">Dropping neighborhoods and appearance terms</h2>
+          <p>During training, a sampled anchor and neighboring Gaussians are dropped together. This limits the ability of a nearby Gaussian to immediately compensate for its neighbor.</p>
+          <p>A second dropout operation targets higher-degree spherical harmonics. Concentrating appearance information in lower degrees also allows the trained model to be compressed by truncating coefficients.</p>
         </div>
-      </div>
-  </div>
-</section>
-
-<section class="section" id="BibTeX">
-  <div class="container is-max-desktop content">
-    <h2 class="title">BibTeX</h2>
-    <pre><code> @article{fang2026dropping,
-  title={Dropping Anchor and Spherical Harmonics for Sparse-view Gaussian Splatting},
-  author={Fang, Shuangkang and Shen, I and Zhang, Xuanyang and Wang, Zesheng and Wang, Yufeng and Ding, Wenrui and Yu, Gang and Igarashi, Takeo and others},
-  journal={arXiv preprint arXiv:2602.20933},
-  year={2026}
-}
+        <div class="figure-stack">
+          <figure class="figure">
+            <a href="static/images/method.png" aria-label="Open full-size figure: Anchor-based neighborhood dropout and spherical-harmonic dropout during Gaussian training."><img src="static/previews/method.webp" alt="Anchor-based neighborhood dropout and spherical-harmonic dropout during Gaussian training." loading="lazy" decoding="async"></a>
+            <figcaption>The two dropout operations act on spatial support and view-dependent appearance.</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="block" id="BibTeX" aria-labelledby="citation">
+        <h2 id="citation">Cite this work</h2>
+        <div class="cite-box">
+          <div class="cite-bar"><h3>CVPR 2026</h3><button type="button" aria-live="polite" hidden>Copy BibTeX</button></div>
+          <pre><code>@inproceedings{fang2026dropping,
+  author = {Fang, Shuangkang and Shen, I-Chao and Zhang, Xuanyang and Wang, Zesheng and Wang, Yufeng and Ding, Wenrui and Yu, Gang and Igarashi, Takeo},
+  title = {{Dropping Anchor and Spherical Harmonics for Sparse-view Gaussian Splatting}},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
+  year = {2026},
+  pages = {33312--33322},
+  url = {https://openaccess.thecvf.com/content/CVPR2026/html/Fang_Dropping_Anchor_and_Spherical_Harmonics_for_Sparse-view_Gaussian_Splatting_CVPR_2026_paper.html}
 }</code></pre>
-<!-- <pre><code>Coming Soon</code></pre> -->
-  </div>
-</section>
-
-
-<footer class="footer">
-  <div class="container">
-    <div class="content has-text-centered">
-      <a class="icon-link" href="https://openaccess.thecvf.com/content/ICCV2025/html/Fang_NeRF_Is_a_Valuable_Assistant_for_3D_Gaussian_Splatting_ICCV_2025_paper.html" class="external-link" disabled>
-        <i class="ai ai-arxiv"></i>
-      </a>
-      
-      <a class="icon-link" href="https://github.com/Fangkang515/DropAnSH-GS/tree/main" class="external-link" disabled>
-        <i class="fab fa-github"></i>
-      </a>
-      
-      <a class="icon-link" href="mailto: skfang@buaa.edu.cn" class="external-link" disabled>
-        <i class="fas fa-envelope"></i>
-      </a>
-      
-    </div>
-    <div class="columns is-centered">
-      <div class="column is-8">
-        <div class="content", style="text-align: center;">
-          <p>
-            This website was developed referencing <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>.
-          </p>
         </div>
-      </div>
+      </section>
     </div>
-  </div>
-</footer>
-
+  </main>
+  <footer class="footer wrap">
+    <div><a href="../">Shuangkang Fang</a> <a href="mailto:skfang@buaa.edu.cn">Contact</a></div>
+    <div><a href="https://github.com/nerfies/nerfies.github.io">Original template credit</a> <a href="#top">Back to top ↑</a></div>
+  </footer>
 </body>
 </html>

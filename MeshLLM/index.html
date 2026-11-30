@@ -1,209 +1,142 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="description"
-        content="MeshLLM: Empowering Large Language Models to Progressively Understand and Generate 3D Mesh">
-  <meta name="keywords" content="LLM, Mesh">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title> MeshLLM </title>
-
-  <style>
-    .video-container {
-      display: flex;
-      justify-content: center;
-      flex-direction: column;
-      align-items: center;
-    }
-    .subtitle {
-      text-align: center;
-    }
-  </style>
-
-  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <title>MeshLLM · ICCV 2025 · Highlight</title>
+  <meta name="description" content="A list of vertices describes where points lie. MeshLLM learns which points form faces, how the parts fit together and how to describe the resulting shape.">
+  <link rel="canonical" href="https://sk-fun.top/MeshLLM/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="MeshLLM: Empowering Large Language Models to Progressively Understand and Generate 3D Mesh">
+  <meta property="og:description" content="ICCV 2025 · Highlight · A list of vertices describes where points lie. MeshLLM learns which points form faces, how the parts fit together and how to describe the resulting shape.">
+  <meta property="og:url" content="https://sk-fun.top/MeshLLM/">
+  <meta property="og:image" content="https://sk-fun.top/MeshLLM/static/previews/gallery.webp">
+  <meta name="citation_title" content="MeshLLM: Empowering Large Language Models to Progressively Understand and Generate 3D Mesh">
+  <meta name="citation_author" content="Shuangkang Fang">
+  <meta name="citation_author" content="I-Chao Shen">
+  <meta name="citation_author" content="Yufeng Wang">
+  <meta name="citation_author" content="Yi-Hsuan Tsai">
+  <meta name="citation_author" content="Yi Yang">
+  <meta name="citation_author" content="Shuchang Zhou">
+  <meta name="citation_author" content="Wenrui Ding">
+  <meta name="citation_author" content="Takeo Igarashi">
+  <meta name="citation_author" content="Ming-Hsuan Yang">
+  <meta name="citation_publication_date" content="2025">
+  <meta name="citation_conference_title" content="Proceedings of the IEEE/CVF International Conference on Computer Vision">
+  <link rel="icon" href="../images/me_refine.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="../project.css">
+  <script src="../project.js" defer></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-
+    function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
-
     gtag('config', 'G-PYVRSFMDRL');
   </script>
-  
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
-        rel="stylesheet">
-        <!-- <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> -->
-  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet">
-  
-
-  <link rel="stylesheet" href="./static/css/bulma.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
-  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
-  <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="./static/css/index.css">
-  <link rel="icon" href="./static/images/icon.png">
-
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script defer src="./static/js/fontawesome.all.min.js"></script>
-  <script src="./static/js/bulma-carousel.min.js"></script>
-  <script src="./static/js/bulma-slider.min.js"></script>
-  <script src="./static/js/index.js"></script>
 </head>
-<body>
-<section class="hero publication-header">
-  <div class="hero-body">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered">
-        <div class="column has-text-centered">
-          <h1 class="title is-1 publication-title"><span class="icon-svg"></span> MeshLLM: Empowering Large Language Models to Progressively Understand and Generate 3D Mesh</h1>
-          <h1 class="title is-1 publication-title">ICCV (Highlight)</h1>
-          <div class="is-size-5 publication-authors">
-            <span class="author-block"> <a href="https://sk-fun.top/">Shuangkang Fang</a><sup>1</sup>,</span>
-            <span class="author-block"> <a href="https://jdily.github.io/">I-Chao Shen</a><sup>2</sup>,</span>
-            <span class="author-block"> <a href="https://shi.buaa.edu.cn/wangyufeng1/zh_CN/index.htm">Yufeng Wang</a><sup>1</sup>,</span>
-            <span class="author-block"> <a href="https://sites.google.com/site/yihsuantsai/">Yi-Hsuan Tsai</a><sup>3</sup>, </span>
-            <span class="author-block"> <a href="https://scholar.google.com.hk/citations?hl=zh-CN&user=5u95wzMAAAAJ">Yi Yang</a><sup>4</sup>, </span>
-            <span class="author-block"> <a href="https://scholar.google.com.hk/citations?user=zYI0rysAAAAJ&hl=fr&oi=ao">Shuchang Zhou</a><sup>4</sup>, </span>
-            <span class="author-block"> <a href="https://shi.buaa.edu.cn/dingwenrui/zh_CN/index/127041/list/index.htm">Wenrui Ding</a><sup>1</sup>, </span>
-            <span class="author-block"> <a href="https://www-ui.is.s.u-tokyo.ac.jp/en/projects/">Takeo Igarashi</a><sup>2</sup>,</span>
-            <span class="author-block"> <a href="https://scholar.google.com.hk/citations?user=p9-ohHsAAAAJ&hl=fr">Ming-Hsuan Yang</a><sup>5</sup>, </span>
-          </div>
-
-          <div class="is-size-5 publication-authors">
-            <span class="author-block"><sup>1</sup>Beihang University;  </span>
-            <span class="author-block"><sup>2</sup>The University of Tokyo;  </span>
-            <span class="author-block"><sup>3</sup>Atmanity Inc.;  </span>
-            <span class="author-block"><sup>4</sup>StepFun;  </span>
-            <span class="author-block"><sup>5</sup>University of California, Merced</span>
-          </div>
-
-          <div class="column has-text-centered">
-            <div class="publication-links">
-              <!-- PDF Link. -->
-              <!-- <span class="link-block">
-                <a href="../papers/como.pdf"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fas fa-file-pdf"></i>
-                  </span>
-                  <span>Paper</span>
-                </a>
-              </span> -->
-              <span class="link-block">
-                <a href="https://openaccess.thecvf.com/content/ICCV2025/html/Fang_MeshLLM_Empowering_Large_Language_Models_to_Progressively_Understand_and_Generate_ICCV_2025_paper.html"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="ai ai-arxiv"></i>
-                  </span>
-                  <span>Paper</span>
-                </a>
-              </span>
-              <!-- Code Link. -->
-              <span class="link-block">
-                <a href="https://github.com/Fangkang515/MeshLLM/tree/main"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fab fa-github"></i>
-                  </span>
-                  <span>Code</span>
-                  </a>
-              </span>
-              <!-- Email Link. 
-              <span class="link-block">
-                <a href="skfang@buaa.edu.cn"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fas fa-envelope"></i>
-                  </span>
-                  <span>Email</span>
-                  </a>
-              </span>
-              -->
-            </div>
-
+<body class="mesh" id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="cover">
+    <div class="mast wrap">
+      <a class="brand" href="../" aria-label="Shuangkang Fang, home"><span class="mark" aria-hidden="true">fsk<b>.</b></span><span class="brand-name">Shuangkang Fang</span></a>
+      <nav aria-label="Research navigation">
+        <a href="#results">Results</a>
+        <a href="#method">Method</a>
+        <a href="#BibTeX">Cite</a>
+        <a href="../publications.html">Publications <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="cover">
+      <div class="hero wrap">
+        <div>
+          <p class="venue">ICCV 2025 · Highlight</p>
+          <h1>MeshLLM</h1>
+          <p class="paper-title">Empowering Large Language Models to Progressively Understand and Generate 3D Mesh</p>
+          <p class="standfirst">A list of vertices describes where points lie. MeshLLM learns which points form faces, how the parts fit together and how to describe the resulting shape.</p>
+          <div class="resources" aria-label="Paper resources">
+            <a href="https://openaccess.thecvf.com/content/ICCV2025/html/Fang_MeshLLM_Empowering_Large_Language_Models_to_Progressively_Understand_and_Generate_ICCV_2025_paper.html">Paper</a>
+            <a href="https://github.com/Fangkang515/MeshLLM">Code</a>
+            <a href="https://openaccess.thecvf.com/content/ICCV2025/supplemental/Fang_MeshLLM_Empowering_Large_ICCV_2025_supplemental.pdf">Supplement</a>
+            <a href="https://arxiv.org/abs/2508.01242">arXiv</a>
           </div>
         </div>
+        <figure class="art" id="teaser">
+          <div class="art-surface shark"><img src="../images/portfolio/mesh-shark.webp" alt="Triangular faces of the shark generated from its vertices in the paper’s dialogue example." loading="eager" decoding="async"></div>
+          <figcaption><strong>Reconstructed shark</strong><span>Triangular mesh · Figure 1</span></figcaption>
+        </figure>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="section", id="method">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-five-fifths">
-        <!-- <h2 class="title is-3">LLM-Driven 3D Scene Editing</h2> -->
-        <div class="content has-text-justified">
-          <img id="teaser" height="100%" src="./static/images/teaser.png">  
-          
+    <div class="wrap">
+      <aside class="credits" aria-label="Paper credits">
+        <div><h2>Authors</h2>
+            <p class="byline">
+              <span class="person"><a href="https://sk-fun.top/">Shuangkang Fang</a><sup>1</sup></span>,
+              <span class="person"><a href="https://jdily.github.io/">I-Chao Shen</a><sup>2</sup></span>,
+              <span class="person"><a href="https://shi.buaa.edu.cn/wangyufeng1/zh_CN/index/191819/list/index.htm">Yufeng Wang</a><sup>1</sup></span>,
+              <span class="person"><a href="https://sites.google.com/site/yihsuantsai/">Yi-Hsuan Tsai</a><sup>3</sup></span>,
+              <span class="person"><a href="https://scholar.google.com/citations?user=5u95wzMAAAAJ">Yi Yang</a><sup>4</sup></span>,
+              <span class="person"><a href="https://zsc.github.io/">Shuchang Zhou</a><sup>4</sup></span>,
+              <span class="person"><a href="https://shi.buaa.edu.cn/dingwenrui/zh_CN/index/127041/list/">Wenrui Ding</a><sup>1</sup></span>,
+              <span class="person"><a href="https://www-ui.is.s.u-tokyo.ac.jp/en/projects/">Takeo Igarashi</a><sup>2</sup></span>,
+              <span class="person"><a href="https://scholar.google.com/citations?user=p9-ohHsAAAAJ">Ming-Hsuan Yang</a><sup>5</sup></span>
+            </p>
+          </div>
+        <div><h2>Affiliations</h2><p class="institutions"><span><sup>1</sup> Beihang University</span> <span><sup>2</sup> The University of Tokyo</span> <span><sup>3</sup> Google</span> <span><sup>4</sup> StepFun</span> <span><sup>5</sup> University of California, Merced</span></p></div>
+      </aside>
+      <section class="block" id="results" aria-labelledby="results-title">
+        <div class="intro-row">
+          <h2 id="results-title">Shapes made from faces</h2>
+          <p>The generated meshes range from aircraft and tools to furniture. The shark example shows the same model using dialogue to move between geometry and a description.</p>
         </div>
-      </div>
-  </div>
-</section>
-
-
-<section class="section", id="method">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-five-fifths">
-        <!-- <h2 class="title is-3">LLM-Driven 3D Scene Editing</h2> -->
-        <div class="content has-text-justified">
-          <img id="teaser" height="100%" src="./static/images/method.png">  
+        <figure class="figure">
+          <a href="https://arxiv.org/html/2508.01242v1/diversity.png" aria-label="Open full-size figure: A gallery of triangulated aircraft, tools, furniture and other objects generated by MeshLLM."><img src="static/previews/gallery.webp" alt="A gallery of triangulated aircraft, tools, furniture and other objects generated by MeshLLM." loading="lazy" decoding="async"></a>
+          <figcaption>Figure 6. Generated meshes retain recognizable geometry across a range of object categories.</figcaption>
+        </figure>
+        <details class="extra">
+          <summary>Explore the shark dialogue</summary>
+          <div class="figure-stack">
+            <figure class="screen"><video class="single-film" src="../images/portfolio/mesh-dialogue.mp4" poster="../images/portfolio/mesh-dialogue.webp" controls playsinline preload="none" aria-label="Illustrated shark dialogue"><a href="../images/portfolio/mesh-dialogue.mp4">Open video</a></video><figcaption>Illustrated playback of the shark example in Figure 1.</figcaption></figure>
+            <figure class="figure">
+              <a href="static/images/teaser.png" aria-label="Open full-size figure: The original conversation about reconstructing a shark mesh from its vertices."><img src="static/previews/dialogue.webp" alt="The original conversation about reconstructing a shark mesh from its vertices." loading="lazy" decoding="async"></a>
+              <figcaption>Figure 1. The paper’s original dialogue and reconstructed mesh.</figcaption>
+            </figure>
+          </div>
+        </details>
+      </section>
+      <section class="block reading" id="method" aria-labelledby="method-title">
+        <div class="copy">
+          <h2 id="method-title">Learning mesh topology in stages</h2>
+          <p>Primitive-Mesh decomposition splits a complex mesh into smaller, structurally meaningful units. These pieces can be serialized within the language model’s context window.</p>
+          <p>Training includes recovering face connectivity from vertices and assembling local pieces. Together these tasks teach the model how a sequence of vertex indices describes a surface.</p>
         </div>
-      </div>
-  </div>
-</section>
-
-<section class="section" id="BibTeX">
-  <div class="container is-max-desktop content">
-    <h2 class="title">BibTeX</h2>
-    <pre><code> @inproceedings{fang2025meshllm,
-  title={MeshLLM: Empowering Large Language Models to Progressively Understand and Generate 3D Mesh},
-  author={Fang, Shuangkang and Shen, I and Wang, Yufeng and Tsai, Yi-Hsuan and Yang, Yi and Zhou, Shuchang and Ding, Wenrui and Igarashi, Takeo and Yang, Ming-Hsuan and others},
-  booktitle={Proceedings of the IEEE/CVF International Conference on Computer Vision},
-  pages={14061--14072},
-  year={2025}
-}
+        <div class="figure-stack">
+          <figure class="figure">
+            <a href="static/images/method.png" aria-label="Open full-size figure: Primitive-Mesh decomposition and progressive training for face prediction and mesh assembly."><img src="static/previews/method.webp" alt="Primitive-Mesh decomposition and progressive training for face prediction and mesh assembly." loading="lazy" decoding="async"></a>
+            <figcaption>The training stages connect local face prediction to the assembly and understanding of a complete mesh.</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="block" id="BibTeX" aria-labelledby="citation">
+        <h2 id="citation">Cite this work</h2>
+        <div class="cite-box">
+          <div class="cite-bar"><h3>ICCV 2025 · Highlight</h3><button type="button" aria-live="polite" hidden>Copy BibTeX</button></div>
+          <pre><code>@inproceedings{fang2025meshllm,
+  author = {Fang, Shuangkang and Shen, I-Chao and Wang, Yufeng and Tsai, Yi-Hsuan and Yang, Yi and Zhou, Shuchang and Ding, Wenrui and Igarashi, Takeo and Yang, Ming-Hsuan},
+  title = {{MeshLLM: Empowering Large Language Models to Progressively Understand and Generate 3D Mesh}},
+  booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision},
+  year = {2025},
+  pages = {14061--14072},
+  url = {https://openaccess.thecvf.com/content/ICCV2025/html/Fang_MeshLLM_Empowering_Large_Language_Models_to_Progressively_Understand_and_Generate_ICCV_2025_paper.html}
 }</code></pre>
-<!-- <pre><code>Coming Soon</code></pre> -->
-  </div>
-</section>
-
-
-<footer class="footer">
-  <div class="container">
-    <div class="content has-text-centered">
-      <a class="icon-link" href="https://openaccess.thecvf.com/content/ICCV2025/html/Fang_MeshLLM_Empowering_Large_Language_Models_to_Progressively_Understand_and_Generate_ICCV_2025_paper.html" class="external-link" disabled>
-        <i class="ai ai-arxiv"></i>
-      </a>
-      
-      <a class="icon-link" href="https://github.com/Fangkang515/MeshLLM/tree/main" class="external-link" disabled>
-        <i class="fab fa-github"></i>
-      </a>
-      
-      <a class="icon-link" href="mailto: skfang@buaa.edu.cn" class="external-link" disabled>
-        <i class="fas fa-envelope"></i>
-      </a>
-      
-    </div>
-    <div class="columns is-centered">
-      <div class="column is-8">
-        <div class="content", style="text-align: center;">
-          <p>
-            This website was developed referencing <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>.
-          </p>
         </div>
-      </div>
+      </section>
     </div>
-  </div>
-</footer>
-
+  </main>
+  <footer class="footer wrap">
+    <div><a href="../">Shuangkang Fang</a> <a href="mailto:skfang@buaa.edu.cn">Contact</a></div>
+    <div><a href="https://github.com/nerfies/nerfies.github.io">Original template credit</a> <a href="#top">Back to top ↑</a></div>
+  </footer>
 </body>
 </html>
