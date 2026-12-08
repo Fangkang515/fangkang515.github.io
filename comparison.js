@@ -1,17 +1,3 @@
-const comparison = document.querySelector("#lake-demo");
-const slider = comparison.querySelector("input");
-
-function updateComparison() {
-  comparison.style.setProperty("--split", slider.value + "%");
-  comparison.querySelector(".before").hidden = Number(slider.value) < 18;
-  comparison.querySelector(".after").hidden = Number(slider.value) > 82;
-  slider.setAttribute("aria-valuetext", slider.value + " percent original");
-}
-
-slider.addEventListener("input", updateComparison);
-updateComparison();
-slider.hidden = false;
-
 const previews = [...document.querySelectorAll("#projects video")];
 const motionToggle = document.querySelector("#motion-toggle");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -57,12 +43,4 @@ reduceMotion.addEventListener("change", () => {
 });
 document.addEventListener("visibilitychange", updatePlayback);
 
-// Keep the two camera paths aligned after buffering or returning to this tab.
-const edited = comparison.querySelector("video");
-const original = comparison.querySelector(".original");
-edited.addEventListener("timeupdate", () => {
-  if (original.readyState >= 2 && Math.abs(original.currentTime - edited.currentTime) > 0.1) {
-    original.currentTime = edited.currentTime;
-  }
-});
 updatePlayback();

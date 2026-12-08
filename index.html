@@ -7,7 +7,7 @@
   <meta name="author" content="Shuangkang Fang">
   <title>Shuangkang Fang (方双康)</title>
   <link rel="icon" href="images/me_refine.jpg" type="image/jpeg">
-  <link rel="stylesheet" href="stylesheet.css?v=c03edc0">
+  <link rel="stylesheet" href="stylesheet.css?v=20261208">
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -29,6 +29,7 @@
         <div class="links intro-links">
           <a href="mailto:skfang@buaa.edu.cn">Email</a>
           <a href="https://github.com/Fangkang515">GitHub</a>
+          <a href="https://scholar.google.com.hk/citations?user=gkSIImkAAAAJ&amp;hl=zh-CN">Google Scholar</a>
         </div>
       </div>
       <a class="portrait" href="images/me_refine.jpg" aria-label="Open full-size portrait of Shuangkang Fang">
@@ -65,19 +66,12 @@
         </div>
       </div>
       <article class="featured">
-        <div class="comparison" id="lake-demo">
-          <!-- Both views are from the ukiyo-e example in CE3D/static/videos/various_editing/editing-1.mp4. -->
-          <video class="scene" muted loop playsinline preload="none" poster="images/portfolio/lake-edited.webp" src="images/portfolio/lake-edited.mp4" aria-label="Moving view of Mount Fuji in ukiyo-e style"></video>
-          <video class="scene original" muted loop playsinline preload="none" poster="images/portfolio/lake-original.webp" src="images/portfolio/lake-original.mp4" aria-label="Original moving view of Mount Fuji"></video>
-          <span class="state before">Original</span>
-          <span class="state after">Edited</span>
-          <span class="divider" aria-hidden="true"><span>‹ ›</span></span>
-          <input type="range" min="0" max="100" value="48" aria-label="Reveal original lake scene" aria-valuetext="48 percent original" hidden>
-        </div>
+        <!-- Car dialogue from CE3D_youtube.mp4, with moving input/result pairs from various_editing/editing-1.mp4. -->
+        <video class="project-film" controls muted loop playsinline preload="none" width="896" height="536" poster="images/portfolio/chat-edit-dialogue.webp" src="images/portfolio/chat-edit-dialogue.mp4" aria-label="Three turns of car editing. The user asks for yellow paint, an edge map, then a teal car in snow. Each request is paired with the model’s response and the resulting views."><a href="images/portfolio/chat-edit-dialogue.mp4">Watch the editing dialogue</a></video>
         <div class="feature-copy">
           <p class="meta">TPAMI</p>
           <h3><a href="https://arxiv.org/abs/2608.29137">Chat-Edit-3D++</a></h3>
-          <p>Edit a 3D or 4D scene through conversation. Compare the original lake view with its ukiyo-e edit from the Chat-Edit-3D demo.</p>
+          <p>The language model chooses visual tools for each turn of a 3D or 4D scene edit. In this condensed exchange from the original 3D demo, it recolors a car, extracts its edges, and reuses that outline when the user asks for a teal car in the snow.</p>
           <div class="links">
             <a href="https://sk-fun.top/CE3D/">Project</a>
             <a href="https://arxiv.org/abs/2608.29137">Paper</a>
@@ -86,6 +80,18 @@
         </div>
       </article>
       <div class="gallery">
+        <article id="se-jepa">
+          <!-- Synchronized goal and SE-JEPA panels from the project's granular-clean-4k.mp4. -->
+          <video class="project-film" controls muted loop playsinline preload="none" width="792" height="440" poster="images/portfolio/se-jepa-granular.webp" src="images/portfolio/se-jepa-granular.mp4" aria-label="Granular simulation. The left panel shows the goal and the right panel shows a robot arm pushing blue particles with SE-JEPA."><a href="images/portfolio/se-jepa-granular.mp4">Watch the Granular simulation</a></video>
+          <p class="meta">arXiv 2026</p>
+          <h3><a href="https://celveen.github.io/SE-JEPA-Page/">SE-JEPA</a></h3>
+          <p>SE-JEPA learns predictors from past interactions and reuses them for planning. In the Granular simulation, the arm on the right pushes blue particles toward the target arrangement on the left.</p>
+          <div class="links">
+            <a href="https://celveen.github.io/SE-JEPA-Page/">Project</a>
+            <a href="https://arxiv.org/abs/2611.39434">Paper</a>
+            <a href="https://github.com/Celveen/SE-JEPA">Code</a>
+          </div>
+        </article>
         <article>
           <video class="project-film" controls muted loop playsinline preload="none" poster="images/portfolio/mesh-dialogue.webp" src="images/portfolio/mesh-dialogue.mp4" width="720" height="400" aria-label="Illustrated MeshLLM dialogue showing vertices connected into a shark mesh"></video>
           <p class="meta">ICCV 2025 · Highlight</p>
@@ -109,23 +115,21 @@
             <a href="https://github.com/megvii-research/AAAI2023-PVD/tree/PVD-AL">Code</a>
           </div>
         </article>
-        <article class="project-wide">
+        <article>
           <!-- Matched detail crops from Figure 1, NeRF-GS/static/images/teaser.png. -->
           <video class="project-film" controls muted loop playsinline preload="none" poster="images/portfolio/nerf-gs-kitchen.webp" src="images/portfolio/nerf-gs-kitchen.mp4" width="792" height="440" aria-label="Zoom into a mixing bowl and compare its reflections in the 3DGS and NeRF-GS renderings from Figure 1."></video>
-          <div>
-            <p class="meta">ICCV 2025</p>
-            <h3><a href="https://sk-fun.top/NeRF-GS/">NeRF Is a Valuable Assistant for 3D Gaussian Splatting</a></h3>
-            <p>NeRF-GS uses a radiance field to guide Gaussian placement and trains the two representations together. Look at the reflections inside the mixing bowl to see which details it recovers.</p>
-            <div class="links">
-              <a href="https://sk-fun.top/NeRF-GS/">Project</a>
-              <a href="https://openaccess.thecvf.com/content/ICCV2025/html/Fang_NeRF_Is_a_Valuable_Assistant_for_3D_Gaussian_Splatting_ICCV_2025_paper.html">Paper</a>
-              <a href="https://github.com/Fangkang515/NeRF-GS/tree/main">Code</a>
-            </div>
+          <p class="meta">ICCV 2025</p>
+          <h3><a href="https://sk-fun.top/NeRF-GS/">NeRF Is a Valuable Assistant for 3D Gaussian Splatting</a></h3>
+          <p>NeRF-GS uses a radiance field to guide Gaussian placement and trains the two representations together. Look at the reflections inside the mixing bowl to see which details it recovers.</p>
+          <div class="links">
+            <a href="https://sk-fun.top/NeRF-GS/">Project</a>
+            <a href="https://openaccess.thecvf.com/content/ICCV2025/html/Fang_NeRF_Is_a_Valuable_Assistant_for_3D_Gaussian_Splatting_ICCV_2025_paper.html">Paper</a>
+            <a href="https://github.com/Fangkang515/NeRF-GS/tree/main">Code</a>
           </div>
         </article>
       </div>
     </section>
-    <script src="comparison.js" defer></script>
+    <script src="comparison.js?v=20261208" defer></script>
   </main>
   <footer class="wrap">
     <span>Shuangkang Fang <span lang="zh">方双康</span></span>
