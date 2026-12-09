@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UAV-ENeRF: Text-Driven UAV Scene Editing With Neural Radiance Fields | TGRS 2024</title>
+  <link rel="canonical" href="https://sk-fun.top/UAV-ENeRF_Awesome/">
+  <link rel="icon" href="../images/me_refine.jpg">
+  <link rel="stylesheet" href="../Research_Awesome/atlas.css">
+  <script defer src="../project.js"></script>
+  <meta name="description" content="UAV-ENeRF moves the expensive image-editing step to lower-resolution samples of a drone capture. A compact radiance field and a super-resolution module produce detailed novel views after the requested appearance change.">
+  <meta name="keywords" content="Aerial scene editing, Neural radiance fields, Super-resolution">
+  <meta name="citation_title" content="UAV-ENeRF: Text-Driven UAV Scene Editing With Neural Radiance Fields">
+  <meta name="citation_author" content="Yufeng Wang">
+  <meta name="citation_author" content="Shuangkang Fang">
+  <meta name="citation_author" content="Huayu Zhang">
+  <meta name="citation_author" content="Hongguang Li">
+  <meta name="citation_author" content="Zehao Zhang">
+  <meta name="citation_author" content="Xianlin Zeng">
+  <meta name="citation_author" content="Wenrui Ding">
+  <meta name="citation_publication_date" content="2024">
+  <meta name="citation_journal_title" content="IEEE Transactions on Geoscience and Remote Sensing">
+  <meta name="citation_doi" content="10.1109/TGRS.2024.3379649">
+  <meta name="citation_volume" content="62">
+  <meta name="citation_firstpage" content="1">
+  <meta name="citation_lastpage" content="14">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="UAV-ENeRF: Text-Driven UAV Scene Editing With Neural Radiance Fields">
+  <meta property="og:url" content="https://sk-fun.top/UAV-ENeRF_Awesome/">
+  <meta property="og:image" content="https://sk-fun.top/images/UAVENeRF.png">
+  <meta property="og:description" content="UAV-ENeRF moves the expensive image-editing step to lower-resolution samples of a drone capture. A compact radiance field and a super-resolution module produce detailed novel views after the requested appearance change.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://sk-fun.top/UAV-ENeRF_Awesome/#paper",
+  "url": "https://sk-fun.top/UAV-ENeRF_Awesome/",
+  "name": "UAV-ENeRF: Text-Driven UAV Scene Editing With Neural Radiance Fields",
+  "headline": "UAV-ENeRF: Text-Driven UAV Scene Editing With Neural Radiance Fields",
+  "inLanguage": "en",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Yufeng Wang"
+    },
+    {
+      "@type": "Person",
+      "name": "Shuangkang Fang"
+    },
+    {
+      "@type": "Person",
+      "name": "Huayu Zhang"
+    },
+    {
+      "@type": "Person",
+      "name": "Hongguang Li"
+    },
+    {
+      "@type": "Person",
+      "name": "Zehao Zhang"
+    },
+    {
+      "@type": "Person",
+      "name": "Xianlin Zeng"
+    },
+    {
+      "@type": "Person",
+      "name": "Wenrui Ding"
+    }
+  ],
+  "datePublished": "2024",
+  "abstract": "UAV-ENeRF moves the expensive image-editing step to lower-resolution samples of a drone capture. A compact radiance field and a super-resolution module produce detailed novel views after the requested appearance change.",
+  "keywords": [
+    "Aerial scene editing",
+    "Neural radiance fields",
+    "Super-resolution"
+  ],
+  "image": "https://sk-fun.top/images/UAVENeRF.png",
+  "sameAs": "https://ieeexplore.ieee.org/document/10476501",
+  "identifier": "https://doi.org/10.1109/TGRS.2024.3379649",
+  "isPartOf": {
+    "@type": "Periodical",
+    "name": "IEEE Transactions on Geoscience and Remote Sensing"
+  }
+}
+</script>
+</head>
+<body id="top" data-field="editing">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap">
+  <a class="identity" href="../Research_Awesome/index.html"><span class="monogram" aria-hidden="true">fsk.</span>Research atlas</a>
+  <nav aria-label="Website"><a href="../index.html">Author homepage</a><a href="../publications.html">Publications</a></nav>
+</div></header>
+<main id="main" class="wrap">
+  <div class="hero">
+    <div>
+      <p class="kicker">TGRS 2024</p>
+      <h1>UAV-ENeRF</h1>
+      <p class="subtitle">Text-Driven UAV Scene Editing With Neural Radiance Fields</p>
+      <p class="byline">Yufeng Wang<sup>*</sup>, <a class="author" href="../index.html">Shuangkang Fang</a><sup>*</sup>, Huayu Zhang, Hongguang Li, Zehao Zhang, Xianlin Zeng, Wenrui Ding</p>
+      <p class="credit-note">* Equal contribution</p>
+      <div class="action-row"><a class="button primary" href="https://ieeexplore.ieee.org/document/10476501">Read paper ↗</a> <a class="button" href="#citation">Cite</a></div>
+    </div>
+    <figure class="plate">
+  <div class="plate-head"><span>Paper figure</span><b>Aerial editing pipeline</b></div>
+  <a href="../images/UAVENeRF.png"><img class="plate-image" src="../images/UAVENeRF.png" width="2066" height="986" alt="Input aerial views, the radiance-field model and edited novel views from the paper."></a>
+  <figcaption class="plate-foot">Input aerial views, the radiance-field model and edited novel views from the paper.</figcaption>
+</figure>
+  </div>
+  <div class="record-bar"><div class="topics"><span class="tag">Aerial scene editing</span><span class="tag">Neural radiance fields</span><span class="tag">Super-resolution</span></div><a href="https://ieeexplore.ieee.org/document/10476501">Publisher record ↗</a></div>
+  <div class="reading">
+    <aside class="toc"><p class="eyebrow">On this page</p><nav aria-label="Article contents"><a href="#overview">Overview</a>
+<a href="#method">Contributions</a>
+<a href="#comparison">Method comparison</a>
+<a href="#results">Results &amp; limitations</a>
+<a href="#questions">Research questions</a>
+<a href="#citation">Citation</a></nav></aside>
+    <article class="content" aria-label="UAV-ENeRF: Text-Driven UAV Scene Editing With Neural Radiance Fields">
+      <section id="overview">
+        <p class="eyebrow">Research problem &amp; overview</p>
+        <h2>How can high-resolution aerial scenes be edited within a GPU memory budget?</h2>
+        <p class="lead">UAV-ENeRF moves the expensive image-editing step to lower-resolution samples of a drone capture. A compact radiance field and a super-resolution module produce detailed novel views after the requested appearance change.</p>
+        <p class="problem">An aerial capture covers a large area at high resolution. Editing all views at full size costs memory, and independently edited views can depict incompatible versions of the same location.</p>
+        <dl class="facts"><div><dt>Inputs</dt><dd>Multi-view UAV imagery and a prompt describing the desired scene conditions.</dd></div><div><dt>Supported tasks</dt><dd>Render aerial scenes under different seasons, weather conditions and times of day.</dd></div></dl>
+      </section>
+      <section id="method"><h2>Key contributions</h2><ol class="steps"><li><span>Fit a compact two-branch radiance field to the original aerial scene.</span></li>
+<li><span>Sample lower-resolution views for the 2D editor and use grouped content filtering to retain edits consistent with the instruction.</span></li>
+<li><span>Use super-resolution to recover detail in high-resolution renderings.</span></li></ol></section>
+      <section id="comparison"><h2>Comparison with related methods</h2>
+        <div class="table-wrap"><table aria-label="Methods, inputs and approach"><thead><tr><th scope="col">Method</th><th scope="col">Input or representation</th><th scope="col">Approach</th></tr></thead><tbody><tr><th scope="row">Full-resolution image editing</th><td>High-resolution aerial images</td><td>The image editor bears the memory cost at full image resolution.</td></tr>
+<tr><th scope="row">UAV-ENeRF</th><td>Subpixel samples of the aerial views</td><td>A lower-resolution editing stage is paired with content filtering and super-resolution.</td></tr></tbody></table></div>
+        <p class="sources small-link">Related reading · <a href="../DN2N_Awesome/index.html">DN2N</a> · <a href="../CE3D-ECCV_Awesome/index.html">Chat-Edit-3D</a></p>
+      </section>
+      <section id="results"><h2>Experimental results</h2>
+        <div class="stat"><strong>2 branches</strong><span>in the compact radiance field used for aerial reconstruction</span></div>
+        <p>The paper demonstrates seasonal changes, weather transitions, time-of-day edits and disaster-scene appearances. The pipeline figure follows the same aerial site from the input photos through reconstruction to its edited novel views.</p>
+        <div class="limits"><h3>Limitations</h3><p>The outputs simulate visual conditions. A synthesized weather or disaster view cannot establish what conditions actually occurred at the original site.</p></div>
+        <p class="sources small-link"><a href="https://ieeexplore.ieee.org/document/10476501/">IEEE article · method and experimental summary ↗</a></p>
+      </section>
+      <section id="questions"><h2>Research questions</h2><details class="qa" open><summary>How does UAV-ENeRF reduce the cost of editing aerial imagery?</summary><p>Subpixel sampling gives the 2D editing model smaller images to process. A separate super-resolution stage recovers detail for the final views.</p></details>
+<details class="qa"><summary>What is the grouped content filter used for?</summary><p>It matches edited views to the requested description so incompatible observations contribute less to the reconstructed scene.</p></details></section>
+      <section id="citation"><h2>Cite this paper</h2>
+        <div class="cite-box"><div class="cite-bar"><h3>TGRS 2024</h3><button type="button" aria-live="polite" hidden>Copy BibTeX</button></div>
+        <pre><code>@article{wang2024uavenerf,
+  title = {{UAV-ENeRF: Text-Driven UAV Scene Editing With Neural Radiance Fields}},
+  author = {Wang, Yufeng and Fang, Shuangkang and Zhang, Huayu and Li, Hongguang and Zhang, Zehao and Zeng, Xianlin and Ding, Wenrui},
+  journal = {IEEE Transactions on Geoscience and Remote Sensing},
+  year = {2024},
+  volume = {62},
+  pages = {1--14},
+  doi = {10.1109/TGRS.2024.3379649},
+  url = {https://ieeexplore.ieee.org/document/10476501}
+}</code></pre></div>
+        <p class="small-link"><a href="https://ieeexplore.ieee.org/document/10476501">Publication record</a></p>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="foot wrap"><a href="../index.html">Shuangkang Fang · 方双康</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NeRF Is a Valuable Assistant for 3D Gaussian Splatting | ICCV 2025</title>
+  <link rel="canonical" href="https://sk-fun.top/NeRF-GS_Awesome/">
+  <link rel="icon" href="../images/me_refine.jpg">
+  <link rel="stylesheet" href="../Research_Awesome/atlas.css">
+  <script defer src="../project.js"></script>
+  <meta name="description" content="NeRF-GS trains a radiance field alongside a Gaussian scene representation. The continuous field guides initialization and new splat placement, while each Gaussian can learn its own position and appearance correction.">
+  <meta name="keywords" content="Novel-view synthesis, Radiance fields, 3D Gaussian splatting">
+  <meta name="citation_title" content="NeRF Is a Valuable Assistant for 3D Gaussian Splatting">
+  <meta name="citation_author" content="Shuangkang Fang">
+  <meta name="citation_author" content="I-Chao Shen">
+  <meta name="citation_author" content="Takeo Igarashi">
+  <meta name="citation_author" content="Yufeng Wang">
+  <meta name="citation_author" content="ZeSheng Wang">
+  <meta name="citation_author" content="Yi Yang">
+  <meta name="citation_author" content="Wenrui Ding">
+  <meta name="citation_author" content="Shuchang Zhou">
+  <meta name="citation_publication_date" content="2025">
+  <meta name="citation_conference_title" content="Proceedings of the IEEE/CVF International Conference on Computer Vision">
+  <meta name="citation_arxiv_id" content="2507.23374">
+  <meta name="citation_pdf_url" content="https://openaccess.thecvf.com/content/ICCV2025/papers/Fang_NeRF_Is_a_Valuable_Assistant_for_3D_Gaussian_Splatting_ICCV_2025_paper.pdf">
+  <meta name="citation_firstpage" content="26230">
+  <meta name="citation_lastpage" content="26240">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="NeRF Is a Valuable Assistant for 3D Gaussian Splatting">
+  <meta property="og:url" content="https://sk-fun.top/NeRF-GS_Awesome/">
+  <meta property="og:image" content="https://sk-fun.top/images/portfolio/nerf-gs-kitchen.webp">
+  <meta property="og:description" content="NeRF-GS trains a radiance field alongside a Gaussian scene representation. The continuous field guides initialization and new splat placement, while each Gaussian can learn its own position and appearance correction.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://sk-fun.top/NeRF-GS_Awesome/#paper",
+  "url": "https://sk-fun.top/NeRF-GS_Awesome/",
+  "name": "NeRF Is a Valuable Assistant for 3D Gaussian Splatting",
+  "headline": "NeRF Is a Valuable Assistant for 3D Gaussian Splatting",
+  "inLanguage": "en",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Shuangkang Fang"
+    },
+    {
+      "@type": "Person",
+      "name": "I-Chao Shen"
+    },
+    {
+      "@type": "Person",
+      "name": "Takeo Igarashi"
+    },
+    {
+      "@type": "Person",
+      "name": "Yufeng Wang"
+    },
+    {
+      "@type": "Person",
+      "name": "ZeSheng Wang"
+    },
+    {
+      "@type": "Person",
+      "name": "Yi Yang"
+    },
+    {
+      "@type": "Person",
+      "name": "Wenrui Ding"
+    },
+    {
+      "@type": "Person",
+      "name": "Shuchang Zhou"
+    }
+  ],
+  "datePublished": "2025",
+  "abstract": "NeRF-GS trains a radiance field alongside a Gaussian scene representation. The continuous field guides initialization and new splat placement, while each Gaussian can learn its own position and appearance correction.",
+  "keywords": [
+    "Novel-view synthesis",
+    "Radiance fields",
+    "3D Gaussian splatting"
+  ],
+  "image": "https://sk-fun.top/images/portfolio/nerf-gs-kitchen.webp",
+  "sameAs": "https://openaccess.thecvf.com/content/ICCV2025/html/Fang_NeRF_Is_a_Valuable_Assistant_for_3D_Gaussian_Splatting_ICCV_2025_paper.html",
+  "encoding": {
+    "@type": "MediaObject",
+    "encodingFormat": "application/pdf",
+    "contentUrl": "https://openaccess.thecvf.com/content/ICCV2025/papers/Fang_NeRF_Is_a_Valuable_Assistant_for_3D_Gaussian_Splatting_ICCV_2025_paper.pdf"
+  },
+  "isPartOf": {
+    "@type": "CreativeWork",
+    "name": "Proceedings of the IEEE/CVF International Conference on Computer Vision"
+  }
+}
+</script>
+</head>
+<body id="top" data-field="reconstruction">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap">
+  <a class="identity" href="../Research_Awesome/index.html"><span class="monogram" aria-hidden="true">fsk.</span>Research atlas</a>
+  <nav aria-label="Website"><a href="../index.html">Author homepage</a><a href="../publications.html">Publications</a></nav>
+</div></header>
+<main id="main" class="wrap">
+  <div class="hero">
+    <div>
+      <p class="kicker">ICCV 2025</p>
+      <h1>NeRF-GS</h1>
+      <p class="subtitle">NeRF Is a Valuable Assistant for 3D Gaussian Splatting</p>
+      <p class="byline"><a class="author" href="../index.html">Shuangkang Fang</a>, I-Chao Shen, Takeo Igarashi, Yufeng Wang, ZeSheng Wang, Yi Yang, Wenrui Ding, Shuchang Zhou</p>
+
+      <div class="action-row"><a class="button primary" href="https://openaccess.thecvf.com/content/ICCV2025/html/Fang_NeRF_Is_a_Valuable_Assistant_for_3D_Gaussian_Splatting_ICCV_2025_paper.html">Read paper ↗</a> <a class="button" href="https://github.com/Fangkang515/NeRF-GS/tree/main">Code ↗</a> <a class="button" href="#citation">Cite</a></div>
+    </div>
+    <figure class="plate">
+  <div class="plate-head"><span>Research film</span><b>Kitchen · Reflection detail</b></div>
+  <video src="../images/portfolio/nerf-gs-kitchen.mp4" poster="../images/portfolio/nerf-gs-kitchen.webp" controls playsinline preload="none" aria-label="Kitchen · Reflection detail"><a href="../images/portfolio/nerf-gs-kitchen.mp4">Open video</a></video>
+  <figcaption class="plate-foot">A guided enlargement of the reference, 3DGS and NeRF-GS renderings in Figure 1.</figcaption>
+</figure>
+  </div>
+  <div class="record-bar"><div class="topics"><span class="tag">Novel-view synthesis</span><span class="tag">Radiance fields</span><span class="tag">3D Gaussian splatting</span></div><a href="../NeRF-GS/index.html">Original project ↗</a></div>
+  <div class="reading">
+    <aside class="toc"><p class="eyebrow">On this page</p><nav aria-label="Article contents"><a href="#overview">Overview</a>
+<a href="#method">Contributions</a>
+<a href="#comparison">Method comparison</a>
+<a href="#results">Results &amp; limitations</a>
+<a href="#questions">Research questions</a>
+<a href="#citation">Citation</a></nav></aside>
+    <article class="content" aria-label="NeRF Is a Valuable Assistant for 3D Gaussian Splatting">
+      <section id="overview">
+        <p class="eyebrow">Research problem &amp; overview</p>
+        <h2>Can a continuous radiance field tell Gaussian splats where detail is missing?</h2>
+        <p class="lead">NeRF-GS trains a radiance field alongside a Gaussian scene representation. The continuous field guides initialization and new splat placement, while each Gaussian can learn its own position and appearance correction.</p>
+        <p class="problem">A splat optimizer can observe gradients where Gaussians already project into a view. Empty regions are harder to discover, and nearby splats can lack a common spatial description.</p>
+        <dl class="facts"><div><dt>Inputs</dt><dd>Posed training photographs shared between a hash-based radiance field and the Gaussian branch.</dd></div><div><dt>Supported tasks</dt><dd>Novel-view synthesis from real captures and sparse synthetic views.</dd></div></dl>
+      </section>
+      <section id="method"><h2>Key contributions</h2><ol class="steps"><li><span>Pretrain a hash-based NeRF to provide initial positions and shared spatial features.</span></li>
+<li><span>Give individual Gaussians learnable residual positions and features so they can fit local detail.</span></li>
+<li><span>During joint optimization, query radiance-field density to find candidate regions for new Gaussians.</span></li></ol><figure class="method-figure"><a href="../NeRF-GS/static/previews/method.webp" aria-label="Open full-size figure"><img loading="lazy" width="1450" height="892" src="../NeRF-GS/static/previews/method.webp" alt="A pretrained radiance field initializes the splats and provides spatial information during joint fitting."></a><figcaption>A pretrained radiance field initializes the splats and provides spatial information during joint fitting.</figcaption></figure></section>
+      <section id="comparison"><h2>Comparison with related methods</h2>
+        <div class="table-wrap"><table aria-label="Methods, inputs and approach"><thead><tr><th scope="col">Method</th><th scope="col">Input or representation</th><th scope="col">Approach</th></tr></thead><tbody><tr><th scope="row">3DGS</th><td>Explicit 3D Gaussians</td><td>Grows the representation from gradients associated with existing splats.</td></tr>
+<tr><th scope="row">NeRF-GS</th><td>Continuous radiance field and explicit splats</td><td>Samples the field for new splats and jointly optimizes the two branches.</td></tr></tbody></table></div>
+        <p class="sources small-link">Related reading · <a href="../DropAnSH-GS_Awesome/index.html">DropAnSH-GS</a> · <a href="../PVD_Awesome/index.html">PVD</a></p>
+      </section>
+      <section id="results"><h2>Experimental results</h2>
+        <div class="stat"><strong>28.32 dB</strong><span>mean PSNR on Mip-NeRF360, compared with 27.49 dB for 3DGS</span></div>
+        <p>Table 1 also reports LPIPS of 0.210 for NeRF-GS and 0.222 for 3DGS on Mip-NeRF360. The kitchen visual enlarges one bowl reflection, while the table aggregates results across the benchmark.</p>
+        <div class="limits"><h3>Limitations</h3><p>The training procedure includes a NeRF pretraining stage and a second branch during joint optimization. Its novel-view gains therefore come with additional work during scene fitting.</p></div>
+        <p class="sources small-link"><a href="https://arxiv.org/html/2507.23374v1">Manuscript · Figure 1 and Table 1 ↗</a></p>
+      </section>
+      <section id="questions"><h2>Research questions</h2><details class="qa" open><summary>Where does the continuous field help Gaussian growth?</summary><p>It can predict high opacity between or away from existing Gaussians. The method uses those samples to grow the explicit representation.</p></details>
+<details class="qa"><summary>What do the residuals represent?</summary><p>Each splat can adjust its position and features relative to the shared NeRF prediction, allowing fine local geometry and appearance to differ.</p></details></section>
+      <section id="citation"><h2>Cite this paper</h2>
+        <div class="cite-box"><div class="cite-bar"><h3>ICCV 2025</h3><button type="button" aria-live="polite" hidden>Copy BibTeX</button></div>
+        <pre><code>@inproceedings{fang2025nerf,
+  author = {Fang, Shuangkang and Shen, I-Chao and Igarashi, Takeo and Wang, Yufeng and Wang, ZeSheng and Yang, Yi and Ding, Wenrui and Zhou, Shuchang},
+  title = {{NeRF Is a Valuable Assistant for 3D Gaussian Splatting}},
+  booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision},
+  year = {2025},
+  pages = {26230--26240},
+  url = {https://openaccess.thecvf.com/content/ICCV2025/html/Fang_NeRF_Is_a_Valuable_Assistant_for_3D_Gaussian_Splatting_ICCV_2025_paper.html}
+}</code></pre></div>
+        <p class="small-link"><a href="https://openaccess.thecvf.com/content/ICCV2025/html/Fang_NeRF_Is_a_Valuable_Assistant_for_3D_Gaussian_Splatting_ICCV_2025_paper.html">Publication record</a> · <a href="https://openaccess.thecvf.com/content/ICCV2025/papers/Fang_NeRF_Is_a_Valuable_Assistant_for_3D_Gaussian_Splatting_ICCV_2025_paper.pdf">Paper PDF</a> · <a href="../NeRF-GS/index.html">Original project</a></p>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="foot wrap"><a href="../index.html">Shuangkang Fang · 方双康</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

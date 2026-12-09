@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dropping Anchor and Spherical Harmonics for Sparse-view Gaussian Splatting | CVPR 2026</title>
+  <link rel="canonical" href="https://sk-fun.top/DropAnSH-GS_Awesome/">
+  <link rel="icon" href="../images/me_refine.jpg">
+  <link rel="stylesheet" href="../Research_Awesome/atlas.css">
+  <script defer src="../project.js"></script>
+  <meta name="description" content="DropAnSH-GS regularizes sparse-view 3D Gaussian splatting by temporarily removing whole spatial neighborhoods and selected view-dependent color coefficients during training. This reduces the opportunity for one Gaussian to hide another’s errors.">
+  <meta name="keywords" content="Sparse-view reconstruction, Structured dropout, Spherical harmonics">
+  <meta name="citation_title" content="Dropping Anchor and Spherical Harmonics for Sparse-view Gaussian Splatting">
+  <meta name="citation_author" content="Shuangkang Fang">
+  <meta name="citation_author" content="I-Chao Shen">
+  <meta name="citation_author" content="Xuanyang Zhang">
+  <meta name="citation_author" content="Zesheng Wang">
+  <meta name="citation_author" content="Yufeng Wang">
+  <meta name="citation_author" content="Wenrui Ding">
+  <meta name="citation_author" content="Gang Yu">
+  <meta name="citation_author" content="Takeo Igarashi">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_conference_title" content="Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition">
+  <meta name="citation_arxiv_id" content="2602.20933">
+  <meta name="citation_pdf_url" content="https://openaccess.thecvf.com/content/CVPR2026/papers/Fang_Dropping_Anchor_and_Spherical_Harmonics_for_Sparse-view_Gaussian_Splatting_CVPR_2026_paper.pdf">
+  <meta name="citation_firstpage" content="33312">
+  <meta name="citation_lastpage" content="33322">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Dropping Anchor and Spherical Harmonics for Sparse-view Gaussian Splatting">
+  <meta property="og:url" content="https://sk-fun.top/DropAnSH-GS_Awesome/">
+  <meta property="og:image" content="https://sk-fun.top/DropAnSH-GS/static/previews/drop-fern.webp">
+  <meta property="og:description" content="DropAnSH-GS regularizes sparse-view 3D Gaussian splatting by temporarily removing whole spatial neighborhoods and selected view-dependent color coefficients during training. This reduces the opportunity for one Gaussian to hide another’s errors.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://sk-fun.top/DropAnSH-GS_Awesome/#paper",
+  "url": "https://sk-fun.top/DropAnSH-GS_Awesome/",
+  "name": "Dropping Anchor and Spherical Harmonics for Sparse-view Gaussian Splatting",
+  "headline": "Dropping Anchor and Spherical Harmonics for Sparse-view Gaussian Splatting",
+  "inLanguage": "en",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Shuangkang Fang"
+    },
+    {
+      "@type": "Person",
+      "name": "I-Chao Shen"
+    },
+    {
+      "@type": "Person",
+      "name": "Xuanyang Zhang"
+    },
+    {
+      "@type": "Person",
+      "name": "Zesheng Wang"
+    },
+    {
+      "@type": "Person",
+      "name": "Yufeng Wang"
+    },
+    {
+      "@type": "Person",
+      "name": "Wenrui Ding"
+    },
+    {
+      "@type": "Person",
+      "name": "Gang Yu"
+    },
+    {
+      "@type": "Person",
+      "name": "Takeo Igarashi"
+    }
+  ],
+  "datePublished": "2026",
+  "abstract": "DropAnSH-GS regularizes sparse-view 3D Gaussian splatting by temporarily removing whole spatial neighborhoods and selected view-dependent color coefficients during training. This reduces the opportunity for one Gaussian to hide another’s errors.",
+  "keywords": [
+    "Sparse-view reconstruction",
+    "Structured dropout",
+    "Spherical harmonics"
+  ],
+  "image": "https://sk-fun.top/DropAnSH-GS/static/previews/drop-fern.webp",
+  "sameAs": "https://openaccess.thecvf.com/content/CVPR2026/html/Fang_Dropping_Anchor_and_Spherical_Harmonics_for_Sparse-view_Gaussian_Splatting_CVPR_2026_paper.html",
+  "encoding": {
+    "@type": "MediaObject",
+    "encodingFormat": "application/pdf",
+    "contentUrl": "https://openaccess.thecvf.com/content/CVPR2026/papers/Fang_Dropping_Anchor_and_Spherical_Harmonics_for_Sparse-view_Gaussian_Splatting_CVPR_2026_paper.pdf"
+  },
+  "isPartOf": {
+    "@type": "CreativeWork",
+    "name": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition"
+  }
+}
+</script>
+</head>
+<body id="top" data-field="reconstruction">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap">
+  <a class="identity" href="../Research_Awesome/index.html"><span class="monogram" aria-hidden="true">fsk.</span>Research atlas</a>
+  <nav aria-label="Website"><a href="../index.html">Author homepage</a><a href="../publications.html">Publications</a></nav>
+</div></header>
+<main id="main" class="wrap">
+  <div class="hero">
+    <div>
+      <p class="kicker">CVPR 2026</p>
+      <h1>DropAnSH-GS</h1>
+      <p class="subtitle">Dropping Anchor and Spherical Harmonics for Sparse-view Gaussian Splatting</p>
+      <p class="byline"><a class="author" href="../index.html">Shuangkang Fang</a>, I-Chao Shen, Xuanyang Zhang, Zesheng Wang, Yufeng Wang, Wenrui Ding, Gang Yu, Takeo Igarashi</p>
+
+      <div class="action-row"><a class="button primary" href="https://openaccess.thecvf.com/content/CVPR2026/html/Fang_Dropping_Anchor_and_Spherical_Harmonics_for_Sparse-view_Gaussian_Splatting_CVPR_2026_paper.html">Read paper ↗</a> <a class="button" href="https://github.com/Fangkang515/DropAnSH-GS/tree/main">Code ↗</a> <a class="button" href="#citation">Cite</a></div>
+    </div>
+    <figure class="plate">
+  <div class="plate-head"><span>Image comparison</span><b>LLFF · Fern</b></div>
+  <div class="compare" style="aspect-ratio: 250/187">
+    <img src="../DropAnSH-GS/static/previews/drop-fern.webp" alt="DropAnSH-GS view of LLFF · Fern">
+    <img class="before" src="../DropAnSH-GS/static/previews/baseline-fern.webp" alt="3DGS view of the same scene">
+    <span class="divider" aria-hidden="true"><i>↔</i></span>
+    <span class="pair-label">3DGS</span><span class="pair-label right">DropAnSH-GS</span>
+    <input type="range" min="0" max="100" value="50" aria-label="Reveal more of the 3DGS view" hidden>
+  </div>
+  <figcaption class="plate-foot">Compare the marked regions with three training views.</figcaption>
+</figure>
+  </div>
+  <div class="record-bar"><div class="topics"><span class="tag">Sparse-view reconstruction</span><span class="tag">Structured dropout</span><span class="tag">Spherical harmonics</span></div><a href="../DropAnSH-GS/index.html">Original project ↗</a></div>
+  <div class="reading">
+    <aside class="toc"><p class="eyebrow">On this page</p><nav aria-label="Article contents"><a href="#overview">Overview</a>
+<a href="#method">Contributions</a>
+<a href="#comparison">Method comparison</a>
+<a href="#results">Results &amp; limitations</a>
+<a href="#questions">Research questions</a>
+<a href="#citation">Citation</a></nav></aside>
+    <article class="content" aria-label="Dropping Anchor and Spherical Harmonics for Sparse-view Gaussian Splatting">
+      <section id="overview">
+        <p class="eyebrow">Research problem &amp; overview</p>
+        <h2>What should be dropped when training Gaussian splats from only a few views?</h2>
+        <p class="lead">DropAnSH-GS regularizes sparse-view 3D Gaussian splatting by temporarily removing whole spatial neighborhoods and selected view-dependent color coefficients during training. This reduces the opportunity for one Gaussian to hide another’s errors.</p>
+        <p class="problem">With only a few views, many arrangements of Gaussians can explain the same pixels. Dropping an isolated splat may change little because its immediate neighbors can take over.</p>
+        <dl class="facts"><div><dt>Inputs</dt><dd>A sparse set of posed images, including three-, six- and nine-view LLFF configurations.</dd></div><div><dt>Supported tasks</dt><dd>Sparse-view novel-view synthesis and compression by truncating higher-degree spherical harmonics.</dd></div></dl>
+      </section>
+      <section id="method"><h2>Key contributions</h2><ol class="steps"><li><span>Sample anchor Gaussians and jointly mask their spatial neighbors during selected training passes.</span></li>
+<li><span>Drop selected higher-order spherical harmonic coefficients to discourage fragile view-dependent appearance.</span></li>
+<li><span>Evaluate new viewpoints and test the effect of removing high-order coefficients from the trained model.</span></li></ol><figure class="method-figure"><a href="../DropAnSH-GS/static/previews/method.webp" aria-label="Open full-size figure"><img loading="lazy" width="1450" height="519" src="../DropAnSH-GS/static/previews/method.webp" alt="The two dropout operations act on neighboring splats and on angular appearance coefficients."></a><figcaption>The two dropout operations act on neighboring splats and on angular appearance coefficients.</figcaption></figure></section>
+      <section id="comparison"><h2>Comparison with related methods</h2>
+        <div class="table-wrap"><table aria-label="Methods, inputs and approach"><thead><tr><th scope="col">Method</th><th scope="col">Input or representation</th><th scope="col">Approach</th></tr></thead><tbody><tr><th scope="row">3DGS</th><td>Sparse posed images</td><td>Fits splats directly under image reconstruction supervision.</td></tr>
+<tr><th scope="row">DropGaussian</th><td>Sparse posed images</td><td>Drops individual Gaussians during training.</td></tr>
+<tr><th scope="row">DropAnSH-GS</th><td>Same sparse-view setup</td><td>Drops local groups of splats and regularizes angular appearance.</td></tr></tbody></table></div>
+        <p class="sources small-link">Related reading · <a href="../NeRF-GS_Awesome/index.html">NeRF-GS</a> · <a href="../WaterClear-GS_Awesome/index.html">WaterClear-GS</a></p>
+      </section>
+      <section id="results"><h2>Experimental results</h2>
+        <div class="stat"><strong>20.68 dB</strong><span>LLFF mean PSNR with three training views, compared with 19.17 dB for 3DGS</span></div>
+        <p>Table 1 reports 20.33 dB for DropGaussian on the same three-view LLFF benchmark. Figure 5 shows corresponding renderings so the aggregate score can be read alongside the local artifacts.</p>
+        <div class="limits"><h3>Limitations</h3><p>The three-view figure summarizes a specific LLFF setup. The compression experiment varies the degree of retained spherical harmonics, which changes the model’s capacity for view-dependent color.</p></div>
+        <p class="sources small-link"><a href="https://arxiv.org/html/2602.20933v1">Manuscript · Table 1 and Figure 5 ↗</a></p>
+      </section>
+      <section id="questions"><h2>Research questions</h2><details class="qa" open><summary>What does an anchor mean in this dropout method?</summary><p>It is a sampled Gaussian that defines a local group for masking. The group includes nearby centers found by spatial nearest-neighbor search.</p></details>
+<details class="qa"><summary>When is dropout applied?</summary><p>The masks regularize training. The trained representation can subsequently be rendered and evaluated at different spherical-harmonic truncation levels.</p></details></section>
+      <section id="citation"><h2>Cite this paper</h2>
+        <div class="cite-box"><div class="cite-bar"><h3>CVPR 2026</h3><button type="button" aria-live="polite" hidden>Copy BibTeX</button></div>
+        <pre><code>@inproceedings{fang2026dropping,
+  author = {Fang, Shuangkang and Shen, I-Chao and Zhang, Xuanyang and Wang, Zesheng and Wang, Yufeng and Ding, Wenrui and Yu, Gang and Igarashi, Takeo},
+  title = {{Dropping Anchor and Spherical Harmonics for Sparse-view Gaussian Splatting}},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
+  year = {2026},
+  pages = {33312--33322},
+  url = {https://openaccess.thecvf.com/content/CVPR2026/html/Fang_Dropping_Anchor_and_Spherical_Harmonics_for_Sparse-view_Gaussian_Splatting_CVPR_2026_paper.html}
+}</code></pre></div>
+        <p class="small-link"><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Fang_Dropping_Anchor_and_Spherical_Harmonics_for_Sparse-view_Gaussian_Splatting_CVPR_2026_paper.html">Publication record</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Fang_Dropping_Anchor_and_Spherical_Harmonics_for_Sparse-view_Gaussian_Splatting_CVPR_2026_paper.pdf">Paper PDF</a> · <a href="../DropAnSH-GS/index.html">Original project</a></p>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="foot wrap"><a href="../index.html">Shuangkang Fang · 方双康</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

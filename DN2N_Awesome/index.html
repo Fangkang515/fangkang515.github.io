@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Editing 3D Scenes via Text Prompts Without Retraining | TVCG 2026</title>
+  <link rel="canonical" href="https://sk-fun.top/DN2N_Awesome/">
+  <link rel="icon" href="../images/me_refine.jpg">
+  <link rel="stylesheet" href="../Research_Awesome/atlas.css">
+  <script defer src="../project.js"></script>
+  <meta name="description" content="DN2N starts with a set of views edited by a text-guided image model. It rejects poor edits and learns to render a coherent target view from the remaining images. The trained renderer can then serve new scenes and prompts.">
+  <meta name="keywords" content="Generalizable NeRF, Text-guided editing, Multi-view consistency">
+  <meta name="citation_title" content="Editing 3D Scenes via Text Prompts Without Retraining">
+  <meta name="citation_author" content="Shuangkang Fang">
+  <meta name="citation_author" content="Yufeng Wang">
+  <meta name="citation_author" content="Yi-Hsuan Tsai">
+  <meta name="citation_author" content="Wenrui Ding">
+  <meta name="citation_author" content="Yi Yang">
+  <meta name="citation_author" content="Shuchang Zhou">
+  <meta name="citation_author" content="Ming-Hsuan Yang">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_journal_title" content="IEEE Transactions on Visualization and Computer Graphics">
+  <meta name="citation_arxiv_id" content="2309.04917">
+  <meta name="citation_doi" content="10.1109/TVCG.2026.3668359">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2309.04917">
+  <meta name="citation_volume" content="32">
+  <meta name="citation_issue" content="7">
+  <meta name="citation_firstpage" content="5386">
+  <meta name="citation_lastpage" content="5400">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Editing 3D Scenes via Text Prompts Without Retraining">
+  <meta property="og:url" content="https://sk-fun.top/DN2N_Awesome/">
+  <meta property="og:image" content="https://sk-fun.top/DN2N/static/previews/flower-blue.webp">
+  <meta property="og:description" content="DN2N starts with a set of views edited by a text-guided image model. It rejects poor edits and learns to render a coherent target view from the remaining images. The trained renderer can then serve new scenes and prompts.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://sk-fun.top/DN2N_Awesome/#paper",
+  "url": "https://sk-fun.top/DN2N_Awesome/",
+  "name": "Editing 3D Scenes via Text Prompts Without Retraining",
+  "headline": "Editing 3D Scenes via Text Prompts Without Retraining",
+  "inLanguage": "en",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Shuangkang Fang"
+    },
+    {
+      "@type": "Person",
+      "name": "Yufeng Wang"
+    },
+    {
+      "@type": "Person",
+      "name": "Yi-Hsuan Tsai"
+    },
+    {
+      "@type": "Person",
+      "name": "Wenrui Ding"
+    },
+    {
+      "@type": "Person",
+      "name": "Yi Yang"
+    },
+    {
+      "@type": "Person",
+      "name": "Shuchang Zhou"
+    },
+    {
+      "@type": "Person",
+      "name": "Ming-Hsuan Yang"
+    }
+  ],
+  "datePublished": "2026",
+  "abstract": "DN2N starts with a set of views edited by a text-guided image model. It rejects poor edits and learns to render a coherent target view from the remaining images. The trained renderer can then serve new scenes and prompts.",
+  "keywords": [
+    "Generalizable NeRF",
+    "Text-guided editing",
+    "Multi-view consistency"
+  ],
+  "image": "https://sk-fun.top/DN2N/static/previews/flower-blue.webp",
+  "sameAs": "https://doi.org/10.1109/TVCG.2026.3668359",
+  "encoding": {
+    "@type": "MediaObject",
+    "encodingFormat": "application/pdf",
+    "contentUrl": "https://arxiv.org/pdf/2309.04917"
+  },
+  "identifier": "https://doi.org/10.1109/TVCG.2026.3668359",
+  "isPartOf": {
+    "@type": "Periodical",
+    "name": "IEEE Transactions on Visualization and Computer Graphics"
+  }
+}
+</script>
+</head>
+<body id="top" data-field="editing">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap">
+  <a class="identity" href="../Research_Awesome/index.html"><span class="monogram" aria-hidden="true">fsk.</span>Research atlas</a>
+  <nav aria-label="Website"><a href="../index.html">Author homepage</a><a href="../publications.html">Publications</a></nav>
+</div></header>
+<main id="main" class="wrap">
+  <div class="hero">
+    <div>
+      <p class="kicker">TVCG 2026</p>
+      <h1>DN2N</h1>
+      <p class="subtitle">Editing 3D Scenes via Text Prompts Without Retraining</p>
+      <p class="byline"><a class="author" href="../index.html">Shuangkang Fang</a>, Yufeng Wang, Yi-Hsuan Tsai, Wenrui Ding, Yi Yang, Shuchang Zhou, Ming-Hsuan Yang</p>
+
+      <div class="action-row"><a class="button primary" href="https://doi.org/10.1109/TVCG.2026.3668359">Read paper ↗</a> <a class="button" href="#citation">Cite</a></div>
+    </div>
+    <figure class="plate">
+  <div class="plate-head"><span>Image comparison</span><b>Flower recoloring</b></div>
+  <div class="compare" style="aspect-ratio: 950/738">
+    <img src="../DN2N/static/previews/flower-blue.webp" alt="Blue edit view of Flower recoloring">
+    <img class="before" src="../DN2N/static/previews/flower-input.webp" alt="Input view of the same scene">
+    <span class="divider" aria-hidden="true"><i>↔</i></span>
+    <span class="pair-label">Input</span><span class="pair-label right">Blue edit</span>
+    <input type="range" min="0" max="100" value="50" aria-label="Reveal more of the Input view" hidden>
+  </div>
+  <figcaption class="plate-foot">Compare the captured flower with a text-guided blue edit at the same viewpoint.</figcaption>
+</figure>
+  </div>
+  <div class="record-bar"><div class="topics"><span class="tag">Generalizable NeRF</span><span class="tag">Text-guided editing</span><span class="tag">Multi-view consistency</span></div><a href="../DN2N/index.html">Original project ↗</a></div>
+  <div class="reading">
+    <aside class="toc"><p class="eyebrow">On this page</p><nav aria-label="Article contents"><a href="#overview">Overview</a>
+<a href="#method">Contributions</a>
+<a href="#comparison">Method comparison</a>
+<a href="#results">Results &amp; limitations</a>
+<a href="#questions">Research questions</a>
+<a href="#citation">Citation</a></nav></aside>
+    <article class="content" aria-label="Editing 3D Scenes via Text Prompts Without Retraining">
+      <section id="overview">
+        <p class="eyebrow">Research problem &amp; overview</p>
+        <h2>Can one trained model render new views of many different text edits?</h2>
+        <p class="lead">DN2N starts with a set of views edited by a text-guided image model. It rejects poor edits and learns to render a coherent target view from the remaining images. The trained renderer can then serve new scenes and prompts.</p>
+        <p class="problem">A 2D editor may turn the same flower different colors in neighboring photographs. A 3D renderer trained directly on these conflicting observations can reproduce the disagreement.</p>
+        <dl class="facts"><div><dt>Inputs</dt><dd>Multiple views of a scene and a text description of the desired edit.</dd></div><div><dt>Supported tasks</dt><dd>Appearance and material edits, weather changes, recoloring and style transfer across views.</dd></div></dl>
+      </section>
+      <section id="method"><h2>Key contributions</h2><ol class="steps"><li><span>Apply the instruction to source views with a text-guided image editor and filter poorly matched edits.</span></li>
+<li><span>Model residual disagreement as noise and construct training examples with similar perturbations.</span></li>
+<li><span>Use consistency between source views and overlapping regions to train a renderer that generalizes across edits.</span></li></ol><figure class="method-figure"><a href="../DN2N/static/previews/pipeline.webp" aria-label="Open full-size figure"><img loading="lazy" width="1384" height="1096" src="../DN2N/static/previews/pipeline.webp" alt="The DN2N pipeline combines edited observations with cross-view supervision."></a><figcaption>The DN2N pipeline combines edited observations with cross-view supervision.</figcaption></figure></section>
+      <section id="comparison"><h2>Comparison with related methods</h2>
+        <div class="table-wrap"><table aria-label="Methods, inputs and approach"><thead><tr><th scope="col">Method</th><th scope="col">Input or representation</th><th scope="col">Approach</th></tr></thead><tbody><tr><th scope="row">Per-edit fitting</th><td>An edited image set for each scene and instruction</td><td>Optimizes a scene representation for the current edit.</td></tr>
+<tr><th scope="row">DN2N</th><td>Edited views and an already trained generalizable NeRF</td><td>Infers edited novel views with the same renderer parameters across tasks.</td></tr></tbody></table></div>
+        <p class="sources small-link">Related reading · <a href="../CE3D-ECCV_Awesome/index.html">Chat-Edit-3D</a> · <a href="../UAV-ENeRF_Awesome/index.html">UAV-ENeRF</a></p>
+      </section>
+      <section id="results"><h2>Experimental results</h2>
+        <div class="stat"><strong>1 renderer</strong><span>shared across new scenes and editing instructions after training</span></div>
+        <p>The project’s flower sequence shows different requested colors as the viewpoint changes. Additional sequences demonstrate portrait edits, outdoor environments and driving scenes with the same trained editing pipeline.</p>
+        <div class="limits"><h3>Limitations</h3><p>Inference still depends on a 2D editor producing usable source views. Filtering and consistency losses have less evidence to work with when many source views contain the same incorrect edit.</p></div>
+        <p class="sources small-link"><a href="https://arxiv.org/abs/2309.04917">Authors’ manuscript · method and editing experiments ↗</a></p>
+      </section>
+      <section id="questions"><h2>Research questions</h2><details class="qa" open><summary>What does “without retraining” refer to?</summary><p>The generalizable NeRF is trained in advance. A new scene or instruction can use its weights directly, after editing and filtering the source views.</p></details>
+<details class="qa"><summary>Where does the text instruction enter the pipeline?</summary><p>It conditions the image editor. The renderer takes those edited observations and synthesizes a view consistent with them.</p></details></section>
+      <section id="citation"><h2>Cite this paper</h2>
+        <div class="cite-box"><div class="cite-bar"><h3>TVCG 2026</h3><button type="button" aria-live="polite" hidden>Copy BibTeX</button></div>
+        <pre><code>@article{fang2026editing,
+  author = {Fang, Shuangkang and Wang, Yufeng and Tsai, Yi-Hsuan and Ding, Wenrui and Yang, Yi and Zhou, Shuchang and Yang, Ming-Hsuan},
+  title = {{Editing 3D Scenes via Text Prompts Without Retraining}},
+  journal = {IEEE Transactions on Visualization and Computer Graphics},
+  year = {2026},
+  volume = {32},
+  number = {7},
+  pages = {5386--5400},
+  doi = {10.1109/TVCG.2026.3668359},
+  url = {https://doi.org/10.1109/TVCG.2026.3668359}
+}</code></pre></div>
+        <p class="small-link"><a href="https://doi.org/10.1109/TVCG.2026.3668359">Publication record</a> · <a href="https://arxiv.org/pdf/2309.04917">Paper PDF</a> · <a href="../DN2N/index.html">Original project</a></p>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="foot wrap"><a href="../index.html">Shuangkang Fang · 方双康</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

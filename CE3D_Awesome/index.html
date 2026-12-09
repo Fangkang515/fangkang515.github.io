@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat-Edit-3D++: Interactive 3D and 4D Scene Editing via Large Language Models | TPAMI 2026</title>
+  <link rel="canonical" href="https://sk-fun.top/CE3D_Awesome/">
+  <link rel="icon" href="../images/me_refine.jpg">
+  <link rel="stylesheet" href="../Research_Awesome/atlas.css">
+  <script defer src="../project.js"></script>
+  <meta name="description" content="Chat-Edit-3D++ lets a user revise a captured scene over several turns. A language model translates the request into calls to visual tools. The tools edit a shared 2D atlas, and the renderer maps the result back to each view or video frame.">
+  <meta name="keywords" content="Conversational scene editing, Monocular 4D editing, Tool-using LLMs">
+  <meta name="citation_title" content="Chat-Edit-3D++: Interactive 3D and 4D Scene Editing via Large Language Models">
+  <meta name="citation_author" content="Shuangkang Fang">
+  <meta name="citation_author" content="Yufeng Wang">
+  <meta name="citation_author" content="Yi-Hsuan Tsai">
+  <meta name="citation_author" content="Wenrui Ding">
+  <meta name="citation_author" content="Yi Yang">
+  <meta name="citation_author" content="Shuchang Zhou">
+  <meta name="citation_author" content="Ming-Hsuan Yang">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_journal_title" content="IEEE Transactions on Pattern Analysis and Machine Intelligence">
+  <meta name="citation_arxiv_id" content="2608.29137">
+  <meta name="citation_doi" content="10.1109/TPAMI.2026.3758822">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2608.29137">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Chat-Edit-3D++: Interactive 3D and 4D Scene Editing via Large Language Models">
+  <meta property="og:url" content="https://sk-fun.top/CE3D_Awesome/">
+  <meta property="og:image" content="https://sk-fun.top/images/portfolio/lake-edited.webp">
+  <meta property="og:description" content="Chat-Edit-3D++ lets a user revise a captured scene over several turns. A language model translates the request into calls to visual tools. The tools edit a shared 2D atlas, and the renderer maps the result back to each view or video frame.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://sk-fun.top/CE3D_Awesome/#paper",
+  "url": "https://sk-fun.top/CE3D_Awesome/",
+  "name": "Chat-Edit-3D++: Interactive 3D and 4D Scene Editing via Large Language Models",
+  "headline": "Chat-Edit-3D++: Interactive 3D and 4D Scene Editing via Large Language Models",
+  "inLanguage": "en",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Shuangkang Fang"
+    },
+    {
+      "@type": "Person",
+      "name": "Yufeng Wang"
+    },
+    {
+      "@type": "Person",
+      "name": "Yi-Hsuan Tsai"
+    },
+    {
+      "@type": "Person",
+      "name": "Wenrui Ding"
+    },
+    {
+      "@type": "Person",
+      "name": "Yi Yang"
+    },
+    {
+      "@type": "Person",
+      "name": "Shuchang Zhou"
+    },
+    {
+      "@type": "Person",
+      "name": "Ming-Hsuan Yang"
+    }
+  ],
+  "datePublished": "2026",
+  "abstract": "Chat-Edit-3D++ lets a user revise a captured scene over several turns. A language model translates the request into calls to visual tools. The tools edit a shared 2D atlas, and the renderer maps the result back to each view or video frame.",
+  "keywords": [
+    "Conversational scene editing",
+    "Monocular 4D editing",
+    "Tool-using LLMs"
+  ],
+  "image": "https://sk-fun.top/images/portfolio/lake-edited.webp",
+  "sameAs": "https://doi.org/10.1109/TPAMI.2026.3758822",
+  "encoding": {
+    "@type": "MediaObject",
+    "encodingFormat": "application/pdf",
+    "contentUrl": "https://arxiv.org/pdf/2608.29137"
+  },
+  "identifier": "https://doi.org/10.1109/TPAMI.2026.3758822",
+  "isPartOf": {
+    "@type": "Periodical",
+    "name": "IEEE Transactions on Pattern Analysis and Machine Intelligence"
+  }
+}
+</script>
+</head>
+<body id="top" data-field="editing">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap">
+  <a class="identity" href="../Research_Awesome/index.html"><span class="monogram" aria-hidden="true">fsk.</span>Research atlas</a>
+  <nav aria-label="Website"><a href="../index.html">Author homepage</a><a href="../publications.html">Publications</a></nav>
+</div></header>
+<main id="main" class="wrap">
+  <div class="hero">
+    <div>
+      <p class="kicker">TPAMI 2026</p>
+      <h1>Chat-Edit-3D++</h1>
+      <p class="subtitle">Interactive 3D and 4D Scene Editing via Large Language Models</p>
+      <p class="byline"><a class="author" href="../index.html">Shuangkang Fang</a>, Yufeng Wang, Yi-Hsuan Tsai, Wenrui Ding, Yi Yang, Shuchang Zhou, Ming-Hsuan Yang</p>
+
+      <div class="action-row"><a class="button primary" href="https://doi.org/10.1109/TPAMI.2026.3758822">Read paper ↗</a> <a class="button" href="https://github.com/Fangkang515/CE3D">Code ↗</a> <a class="button" href="#citation">Cite</a></div>
+    </div>
+    <figure class="plate">
+  <div class="plate-head"><span>Image comparison</span><b>Mount Fuji</b></div>
+  <div class="compare" style="aspect-ratio: 333/182">
+    <img src="../images/portfolio/lake-edited.webp" alt="Ukiyo-e edit view of Mount Fuji">
+    <img class="before" src="../images/portfolio/lake-original.webp" alt="Original view of the same scene">
+    <span class="divider" aria-hidden="true"><i>↔</i></span>
+    <span class="pair-label">Original</span><span class="pair-label right">Ukiyo-e edit</span>
+    <input type="range" min="0" max="100" value="50" aria-label="Reveal more of the Original view" hidden>
+  </div>
+  <figcaption class="plate-foot">Drag to compare the captured lake with its ukiyo-e edit. This example uses a static scene.</figcaption>
+</figure>
+  </div>
+  <div class="record-bar"><div class="topics"><span class="tag">Conversational scene editing</span><span class="tag">Monocular 4D editing</span><span class="tag">Tool-using LLMs</span></div><a href="../CE3D/index.html">Original project ↗</a></div>
+  <div class="reading">
+    <aside class="toc"><p class="eyebrow">On this page</p><nav aria-label="Article contents"><a href="#overview">Overview</a>
+<a href="#method">Contributions</a>
+<a href="#comparison">Method comparison</a>
+<a href="#results">Results &amp; limitations</a>
+<a href="#questions">Research questions</a>
+<a href="#citation">Citation</a></nav></aside>
+    <article class="content" aria-label="Chat-Edit-3D++: Interactive 3D and 4D Scene Editing via Large Language Models">
+      <section id="overview">
+        <p class="eyebrow">Research problem &amp; overview</p>
+        <h2>How can a conversation edit a moving 3D scene?</h2>
+        <p class="lead">Chat-Edit-3D++ lets a user revise a captured scene over several turns. A language model translates the request into calls to visual tools. The tools edit a shared 2D atlas, and the renderer maps the result back to each view or video frame.</p>
+        <p class="problem">An image editor can change a single frame. For a walking subject, the same edit has to follow the person through motion and occlusion. A second request also needs access to what the first request changed.</p>
+        <dl class="facts"><div><dt>Inputs</dt><dd>Scene views or a monocular sequence, followed by natural-language instructions.</dd></div><div><dt>Supported tasks</dt><dd>Conversational editing of static multi-view captures and moving subjects in monocular video.</dd></div></dl>
+      </section>
+      <section id="method"><h2>Key contributions</h2><ol class="steps"><li><span>Hash-Atlas separates foreground and background into editable images. Visual tools can operate on these images without modifying the renderer.</span></li>
+<li><span>A pivot-frame motion constraint ties each tracked point on a moving object to a common reference in the atlas.</span></li>
+<li><span>Tool-use trajectories teach smaller language models to select visual operations and order the calls needed for a request.</span></li></ol><figure class="method-figure"><a href="../CE3D/static/previews/motion.webp" aria-label="Open full-size figure"><img loading="lazy" width="1167" height="551" src="../CE3D/static/previews/motion.webp" alt="Figure 7. A walking subject under the motion constraint. Compare the foreground atlases beneath the tracked frames."></a><figcaption>Figure 7. A walking subject under the motion constraint. Compare the foreground atlases beneath the tracked frames.</figcaption></figure></section>
+      <section id="comparison"><h2>Comparison with related methods</h2>
+        <div class="table-wrap"><table aria-label="Methods, inputs and approach"><thead><tr><th scope="col">Method</th><th scope="col">Input or representation</th><th scope="col">Approach</th></tr></thead><tbody><tr><th scope="row">Chat-Edit-3D</th><td>Multi-view images of a static scene</td><td>Dialogue edits a foreground or background atlas and reuses the result in the next turn.</td></tr>
+<tr><th scope="row">Chat-Edit-3D++</th><td>Static views or monocular video with subject motion</td><td>Adds motion-constrained atlases and trains the language model on sequences of tool calls.</td></tr></tbody></table></div>
+        <p class="sources small-link">Related reading · <a href="../CE3D-ECCV_Awesome/index.html">Chat-Edit-3D</a> · <a href="../DN2N_Awesome/index.html">DN2N</a></p>
+      </section>
+      <section id="results"><h2>Experimental results</h2>
+        <div class="stat"><strong>30</strong><span>visual tools available to the trajectory-tuned language model</span></div>
+        <p>In the tool-scheduling experiment, a request counts as successful only if every required call is correct. Figure 12 compares models before and after trajectory tuning. In the separate motion experiment, Figure 7 shows how the tracking loss changes the atlas of a walking subject.</p>
+        <div class="limits"><h3>Limitations</h3><p>Fast deformation or severe occlusion can break point tracks. Wide 360-degree captures can also distort the atlas enough that a 2D editor misreads the scene.</p></div>
+        <p class="sources small-link"><a href="https://arxiv.org/html/2608.29137v1">Journal manuscript · Figures 7, 12 and 15 ↗</a></p>
+      </section>
+      <section id="questions"><h2>Research questions</h2><details class="qa" open><summary>Which part of Chat-Edit-3D++ handles motion?</summary><p>The atlas model uses tracked points and a pivot frame to keep a moving subject aligned. The language model selects the image operation that acts on that atlas.</p></details>
+<details class="qa"><summary>Which version should I cite for interactive 4D editing?</summary><p>Cite the TPAMI journal paper for monocular 4D editing and trajectory tuning. The ECCV 2024 paper introduced the static-scene dialogue framework.</p></details></section>
+      <section id="citation"><h2>Cite this paper</h2>
+        <div class="cite-box"><div class="cite-bar"><h3>TPAMI 2026</h3><button type="button" aria-live="polite" hidden>Copy BibTeX</button></div>
+        <pre><code>@article{fang2026chatedit3dplus,
+  author = {Fang, Shuangkang and Wang, Yufeng and Tsai, Yi-Hsuan and Ding, Wenrui and Yang, Yi and Zhou, Shuchang and Yang, Ming-Hsuan},
+  title = {{Chat-Edit-3D++: Interactive 3D and 4D Scene Editing via Large Language Models}},
+  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  year = {2026},
+  doi = {10.1109/TPAMI.2026.3758822},
+  eprint = {2608.29137},
+  archivePrefix = {arXiv},
+  url = {https://doi.org/10.1109/TPAMI.2026.3758822}
+}</code></pre></div>
+        <p class="small-link"><a href="https://doi.org/10.1109/TPAMI.2026.3758822">Publication record</a> · <a href="https://arxiv.org/pdf/2608.29137">Paper PDF</a> · <a href="../CE3D/index.html">Original project</a></p>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="foot wrap"><a href="../index.html">Shuangkang Fang · 方双康</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

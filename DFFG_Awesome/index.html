@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DFFG: Fast Gradient Iteration for Data-free Quantization | BMVC 2023</title>
+  <link rel="canonical" href="https://sk-fun.top/DFFG_Awesome/">
+  <link rel="icon" href="../images/me_refine.jpg">
+  <link rel="stylesheet" href="../Research_Awesome/atlas.css">
+  <script defer src="../project.js"></script>
+  <meta name="description" content="DFFG synthesizes calibration examples from a pretrained network’s batch-normalization statistics. A momentum-based gradient update produces a sequence of candidate images, including intermediate states that can be reused for quantization.">
+  <meta name="keywords" content="Data-free quantization, Calibration data, Model compression">
+  <meta name="citation_title" content="DFFG: Fast Gradient Iteration for Data-free Quantization">
+  <meta name="citation_author" content="Huixing Leng">
+  <meta name="citation_author" content="Shuangkang Fang">
+  <meta name="citation_author" content="Yufeng Wang">
+  <meta name="citation_author" content="Zehao Zhang">
+  <meta name="citation_author" content="Dacheng Qi">
+  <meta name="citation_author" content="Wenrui Ding">
+  <meta name="citation_publication_date" content="2023">
+  <meta name="citation_conference_title" content="34th British Machine Vision Conference">
+  <meta name="citation_pdf_url" content="https://papers.bmvc2023.org/0514.pdf">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="DFFG: Fast Gradient Iteration for Data-free Quantization">
+  <meta property="og:url" content="https://sk-fun.top/DFFG_Awesome/">
+  <meta property="og:image" content="https://sk-fun.top/images/BMVC_DFFG.png">
+  <meta property="og:description" content="DFFG synthesizes calibration examples from a pretrained network’s batch-normalization statistics. A momentum-based gradient update produces a sequence of candidate images, including intermediate states that can be reused for quantization.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://sk-fun.top/DFFG_Awesome/#paper",
+  "url": "https://sk-fun.top/DFFG_Awesome/",
+  "name": "DFFG: Fast Gradient Iteration for Data-free Quantization",
+  "headline": "DFFG: Fast Gradient Iteration for Data-free Quantization",
+  "inLanguage": "en",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Huixing Leng"
+    },
+    {
+      "@type": "Person",
+      "name": "Shuangkang Fang"
+    },
+    {
+      "@type": "Person",
+      "name": "Yufeng Wang"
+    },
+    {
+      "@type": "Person",
+      "name": "Zehao Zhang"
+    },
+    {
+      "@type": "Person",
+      "name": "Dacheng Qi"
+    },
+    {
+      "@type": "Person",
+      "name": "Wenrui Ding"
+    }
+  ],
+  "datePublished": "2023",
+  "abstract": "DFFG synthesizes calibration examples from a pretrained network’s batch-normalization statistics. A momentum-based gradient update produces a sequence of candidate images, including intermediate states that can be reused for quantization.",
+  "keywords": [
+    "Data-free quantization",
+    "Calibration data",
+    "Model compression"
+  ],
+  "image": "https://sk-fun.top/images/BMVC_DFFG.png",
+  "sameAs": "https://proceedings.bmvc2023.org/514/",
+  "encoding": {
+    "@type": "MediaObject",
+    "encodingFormat": "application/pdf",
+    "contentUrl": "https://papers.bmvc2023.org/0514.pdf"
+  },
+  "isPartOf": {
+    "@type": "CreativeWork",
+    "name": "34th British Machine Vision Conference"
+  }
+}
+</script>
+</head>
+<body id="top" data-field="compression">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap">
+  <a class="identity" href="../Research_Awesome/index.html"><span class="monogram" aria-hidden="true">fsk.</span>Research atlas</a>
+  <nav aria-label="Website"><a href="../index.html">Author homepage</a><a href="../publications.html">Publications</a></nav>
+</div></header>
+<main id="main" class="wrap">
+  <div class="hero">
+    <div>
+      <p class="kicker">BMVC 2023</p>
+      <h1>DFFG</h1>
+      <p class="subtitle">Fast Gradient Iteration for Data-free Quantization</p>
+      <p class="byline">Huixing Leng<sup>*</sup>, <a class="author" href="../index.html">Shuangkang Fang</a><sup>*</sup>, Yufeng Wang, Zehao Zhang, Dacheng Qi, Wenrui Ding</p>
+      <p class="credit-note">* Equal contribution</p>
+      <div class="action-row"><a class="button primary" href="https://proceedings.bmvc2023.org/514/">Read paper ↗</a> <a class="button" href="#citation">Cite</a></div>
+    </div>
+    <figure class="plate">
+  <div class="plate-head"><span>Paper figure</span><b>Calibration pipeline</b></div>
+  <a href="../images/BMVC_DFFG.png"><img class="plate-image" src="../images/BMVC_DFFG.png" width="1178" height="624" alt="Synthetic inputs are updated using statistics from the pretrained model and then used for low-bit quantization."></a>
+  <figcaption class="plate-foot">Synthetic inputs are updated using statistics from the pretrained model and then used for low-bit quantization.</figcaption>
+</figure>
+  </div>
+  <div class="record-bar"><div class="topics"><span class="tag">Data-free quantization</span><span class="tag">Calibration data</span><span class="tag">Model compression</span></div><a href="https://proceedings.bmvc2023.org/514/">Publisher record ↗</a></div>
+  <div class="reading">
+    <aside class="toc"><p class="eyebrow">On this page</p><nav aria-label="Article contents"><a href="#overview">Overview</a>
+<a href="#method">Contributions</a>
+<a href="#comparison">Method comparison</a>
+<a href="#results">Results &amp; limitations</a>
+<a href="#questions">Research questions</a>
+<a href="#citation">Citation</a></nav></aside>
+    <article class="content" aria-label="DFFG: Fast Gradient Iteration for Data-free Quantization">
+      <section id="overview">
+        <p class="eyebrow">Research problem &amp; overview</p>
+        <h2>How do you calibrate a low-bit network when the training images are unavailable?</h2>
+        <p class="lead">DFFG synthesizes calibration examples from a pretrained network’s batch-normalization statistics. A momentum-based gradient update produces a sequence of candidate images, including intermediate states that can be reused for quantization.</p>
+        <p class="problem">Converting weights and activations to low precision usually needs representative data. If training images are unavailable, producing synthetic calibration samples can become the bottleneck.</p>
+        <dl class="facts"><div><dt>Inputs</dt><dd>A full-precision network with accessible batch-normalization statistics.</dd></div><div><dt>Supported tasks</dt><dd>Data-free low-bit quantization of pretrained image classifiers.</dd></div></dl>
+      </section>
+      <section id="method"><h2>Key contributions</h2><ol class="steps"><li><span>Use stored normalization statistics as targets for synthesizing representative inputs.</span></li>
+<li><span>Update synthetic images with momentum-assisted gradient sign iterations to generate varied samples.</span></li>
+<li><span>Save selected intermediate images for subsequent quantization, making each synthesis run yield multiple examples.</span></li></ol></section>
+      <section id="comparison"><h2>Comparison with related methods</h2>
+        <div class="table-wrap"><table aria-label="Methods, inputs and approach"><thead><tr><th scope="col">Method</th><th scope="col">Input or representation</th><th scope="col">Approach</th></tr></thead><tbody><tr><th scope="row">ZeroQ</th><td>Full-precision model and normalization statistics</td><td>Synthesizes data for quantization and serves as a data-generation speed baseline.</td></tr>
+<tr><th scope="row">DFFG</th><td>Same data-free setting</td><td>Uses fast gradient steps and intermediate sample reuse to increase generation throughput.</td></tr></tbody></table></div>
+
+      </section>
+      <section id="results"><h2>Experimental results</h2>
+        <div class="stat"><strong>10×</strong><span>reported data-generation speed relative to ZeroQ</span></div>
+        <p>For ResNet-20 on CIFAR-10 with 3-bit weights and 3-bit activations, Table 1 reports 84.68% accuracy for DFFG and 69.53% for ZeroQ. Accuracy and synthesis time are separate measurements.</p>
+        <div class="limits"><h3>Limitations</h3><p>The synthesis procedure relies on model-internal statistics. The speed comparison measures calibration data generation, so it does not quantify end-to-end inference acceleration.</p></div>
+        <p class="sources small-link"><a href="https://proceedings.bmvc2023.org/514/">BMVC proceedings · paper and Table 1 ↗</a></p>
+      </section>
+      <section id="questions"><h2>Research questions</h2><details class="qa" open><summary>What is available in the data-free setting?</summary><p>The trained full-precision model is available, including statistics stored by its batch-normalization layers. The original training images are unavailable.</p></details>
+<details class="qa"><summary>Why keep intermediate images?</summary><p>Different stages of an update trajectory provide additional synthetic calibration examples, reducing the number of full synthesis runs required.</p></details></section>
+      <section id="citation"><h2>Cite this paper</h2>
+        <div class="cite-box"><div class="cite-bar"><h3>BMVC 2023</h3><button type="button" aria-live="polite" hidden>Copy BibTeX</button></div>
+        <pre><code>@inproceedings{leng2023dffg,
+  title = {{DFFG: Fast Gradient Iteration for Data-free Quantization}},
+  author = {Leng, Huixing and Fang, Shuangkang and Wang, Yufeng and Zhang, Zehao and Qi, Dacheng and Ding, Wenrui},
+  booktitle = {34th British Machine Vision Conference},
+  year = {2023},
+  publisher = {BMVA},
+  url = {https://proceedings.bmvc2023.org/514/}
+}</code></pre></div>
+        <p class="small-link"><a href="https://proceedings.bmvc2023.org/514/">Publication record</a> · <a href="https://papers.bmvc2023.org/0514.pdf">Paper PDF</a></p>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="foot wrap"><a href="../index.html">Shuangkang Fang · 方双康</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

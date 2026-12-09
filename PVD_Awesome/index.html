@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One Is All: Bridging the Gap between Neural Radiance Fields Architectures with Progressive Volume Distillation | AAAI 2023 · Oral</title>
+  <link rel="canonical" href="https://sk-fun.top/PVD_Awesome/">
+  <link rel="icon" href="../images/me_refine.jpg">
+  <link rel="stylesheet" href="../Research_Awesome/atlas.css">
+  <script defer src="../project.js"></script>
+  <meta name="description" content="Progressive Volume Distillation transfers a trained radiance field to a different architecture. It aligns signals inside the volume-rendering computation so a student can reproduce the teacher’s scene even when their parameters have different structures.">
+  <meta name="keywords" content="NeRF architecture conversion, Volume distillation, 3D scene representation">
+  <meta name="citation_title" content="One Is All: Bridging the Gap between Neural Radiance Fields Architectures with Progressive Volume Distillation">
+  <meta name="citation_author" content="Shuangkang Fang">
+  <meta name="citation_author" content="Weixin Xu">
+  <meta name="citation_author" content="Heng Wang">
+  <meta name="citation_author" content="Yi Yang">
+  <meta name="citation_author" content="Yufeng Wang">
+  <meta name="citation_author" content="Shuchang Zhou">
+  <meta name="citation_publication_date" content="2023">
+  <meta name="citation_conference_title" content="Proceedings of the AAAI Conference on Artificial Intelligence">
+  <meta name="citation_arxiv_id" content="2211.15977">
+  <meta name="citation_doi" content="10.1609/aaai.v37i1.25135">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2211.15977">
+  <meta name="citation_volume" content="37">
+  <meta name="citation_issue" content="1">
+  <meta name="citation_firstpage" content="597">
+  <meta name="citation_lastpage" content="605">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="One Is All: Bridging the Gap between Neural Radiance Fields Architectures with Progressive Volume Distillation">
+  <meta property="og:url" content="https://sk-fun.top/PVD_Awesome/">
+  <meta property="og:image" content="https://sk-fun.top/PVD/static/previews/loader.webp">
+  <meta property="og:description" content="Progressive Volume Distillation transfers a trained radiance field to a different architecture. It aligns signals inside the volume-rendering computation so a student can reproduce the teacher’s scene even when their parameters have different structures.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://sk-fun.top/PVD_Awesome/#paper",
+  "url": "https://sk-fun.top/PVD_Awesome/",
+  "name": "One Is All: Bridging the Gap between Neural Radiance Fields Architectures with Progressive Volume Distillation",
+  "headline": "One Is All: Bridging the Gap between Neural Radiance Fields Architectures with Progressive Volume Distillation",
+  "inLanguage": "en",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Shuangkang Fang"
+    },
+    {
+      "@type": "Person",
+      "name": "Weixin Xu"
+    },
+    {
+      "@type": "Person",
+      "name": "Heng Wang"
+    },
+    {
+      "@type": "Person",
+      "name": "Yi Yang"
+    },
+    {
+      "@type": "Person",
+      "name": "Yufeng Wang"
+    },
+    {
+      "@type": "Person",
+      "name": "Shuchang Zhou"
+    }
+  ],
+  "datePublished": "2023",
+  "abstract": "Progressive Volume Distillation transfers a trained radiance field to a different architecture. It aligns signals inside the volume-rendering computation so a student can reproduce the teacher’s scene even when their parameters have different structures.",
+  "keywords": [
+    "NeRF architecture conversion",
+    "Volume distillation",
+    "3D scene representation"
+  ],
+  "image": "https://sk-fun.top/PVD/static/previews/loader.webp",
+  "sameAs": "https://doi.org/10.1609/aaai.v37i1.25135",
+  "encoding": {
+    "@type": "MediaObject",
+    "encodingFormat": "application/pdf",
+    "contentUrl": "https://arxiv.org/pdf/2211.15977"
+  },
+  "identifier": "https://doi.org/10.1609/aaai.v37i1.25135",
+  "isPartOf": {
+    "@type": "CreativeWork",
+    "name": "Proceedings of the AAAI Conference on Artificial Intelligence"
+  }
+}
+</script>
+</head>
+<body id="top" data-field="representation">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap">
+  <a class="identity" href="../Research_Awesome/index.html"><span class="monogram" aria-hidden="true">fsk.</span>Research atlas</a>
+  <nav aria-label="Website"><a href="../index.html">Author homepage</a><a href="../publications.html">Publications</a></nav>
+</div></header>
+<main id="main" class="wrap">
+  <div class="hero">
+    <div>
+      <p class="kicker">AAAI 2023 · Oral</p>
+      <h1>PVD</h1>
+      <p class="subtitle">One Is All: Bridging the Gap between Neural Radiance Fields Architectures with Progressive Volume Distillation</p>
+      <p class="byline"><a class="author" href="../index.html">Shuangkang Fang</a>, Weixin Xu, Heng Wang, Yi Yang, Yufeng Wang, Shuchang Zhou</p>
+
+      <div class="action-row"><a class="button primary" href="https://doi.org/10.1609/aaai.v37i1.25135">Read paper ↗</a> <a class="button" href="https://github.com/megvii-research/AAAI2023-PVD">Code ↗</a> <a class="button" href="#citation">Cite</a></div>
+    </div>
+    <figure class="plate">
+  <div class="plate-head"><span>Research film</span><b>Lego loader · Edit transfer</b></div>
+  <video src="../PVD/static/videos/edit_video.mp4" poster="../PVD/static/previews/loader.webp" controls playsinline preload="none" aria-label="Lego loader · Edit transfer"><a href="../PVD/static/videos/edit_video.mp4">Open video</a></video>
+  <figcaption class="plate-foot">The bucket is removed in a tensor representation and the edit returns to an MLP.</figcaption>
+</figure>
+  </div>
+  <div class="record-bar"><div class="topics"><span class="tag">NeRF architecture conversion</span><span class="tag">Volume distillation</span><span class="tag">3D scene representation</span></div><a href="../PVD/index.html">Original project ↗</a></div>
+  <div class="reading">
+    <aside class="toc"><p class="eyebrow">On this page</p><nav aria-label="Article contents"><a href="#overview">Overview</a>
+<a href="#method">Contributions</a>
+<a href="#comparison">Method comparison</a>
+<a href="#results">Results &amp; limitations</a>
+<a href="#questions">Research questions</a>
+<a href="#citation">Citation</a></nav></aside>
+    <article class="content" aria-label="One Is All: Bridging the Gap between Neural Radiance Fields Architectures with Progressive Volume Distillation">
+      <section id="overview">
+        <p class="eyebrow">Research problem &amp; overview</p>
+        <h2>Can a scene trained as a hash grid be transferred to an MLP or tensor?</h2>
+        <p class="lead">Progressive Volume Distillation transfers a trained radiance field to a different architecture. It aligns signals inside the volume-rendering computation so a student can reproduce the teacher’s scene even when their parameters have different structures.</p>
+        <p class="problem">The representation chosen for fast training may be inconvenient for the next operation. For example, a tensor scene can expose regions for editing that are difficult to isolate in an MLP.</p>
+        <dl class="facts"><div><dt>Inputs</dt><dd>A trained teacher radiance field and a student with a different representation.</dd></div><div><dt>Supported tasks</dt><dd>Conversion between radiance-field architectures, transferring edits and adapting a scene for rendering.</dd></div></dl>
+      </section>
+      <section id="method"><h2>Key contributions</h2><ol class="steps"><li><span>Identify comparable volume-rendering stages in the teacher and student.</span></li>
+<li><span>Transfer intermediate signals progressively, with special treatment for numerically unstable density values.</span></li>
+<li><span>Use the distilled representation for the downstream task and transfer the result again if another representation is needed.</span></li></ol><figure class="method-figure"><a href="../PVD/static/previews/alignment.webp" aria-label="Open full-size figure"><img loading="lazy" width="1036" height="296" src="../PVD/static/previews/alignment.webp" alt="Corresponding representation stages across the radiance-field architectures studied in the paper."></a><figcaption>Corresponding representation stages across the radiance-field architectures studied in the paper.</figcaption></figure></section>
+      <section id="comparison"><h2>Comparison with related methods</h2>
+        <div class="table-wrap"><table aria-label="Methods, inputs and approach"><thead><tr><th scope="col">Method</th><th scope="col">Input or representation</th><th scope="col">Approach</th></tr></thead><tbody><tr><th scope="row">Training from scratch</th><td>Posed photographs and a target architecture</td><td>Fits a new radiance field to the original observations.</td></tr>
+<tr><th scope="row">PVD</th><td>A fitted teacher plus a student architecture</td><td>Supervises internal volume signals as well as rendered pixels.</td></tr></tbody></table></div>
+        <p class="sources small-link">Related reading · <a href="../PVD-AL_Awesome/index.html">PVD-AL</a> · <a href="../NeRF-GS_Awesome/index.html">NeRF-GS</a></p>
+      </section>
+      <section id="results"><h2>Experimental results</h2>
+        <div class="stat"><strong>10–20×</strong><span>faster MLP fitting from an Instant-NGP teacher than training the MLP from scratch in the reported comparison</span></div>
+        <p>The experiments cover NeRF-Synthetic, LLFF and Tanks and Temples. In the loader sequence, the authors remove the bucket in a tensor representation, then distill the edited scene back to an MLP.</p>
+        <div class="limits"><h3>Limitations</h3><p>The conversion assumes access to a trained teacher and comparable intermediate volume quantities. The reported speedup describes a particular teacher–student direction.</p></div>
+        <p class="sources small-link"><a href="https://arxiv.org/abs/2211.15977">AAAI manuscript · conversion and editing experiments ↗</a></p>
+      </section>
+      <section id="questions"><h2>Research questions</h2><details class="qa" open><summary>Does conversion require the networks to have matching weights?</summary><p>No. The training signal comes from corresponding quantities in the rendering process, which can be sampled across different parameterizations.</p></details>
+<details class="qa"><summary>Which paper adds active sampling?</summary><p>The IJCV extension, PVD-AL, adds teacher feedback for selecting camera views, rays and spatial samples.</p></details></section>
+      <section id="citation"><h2>Cite this paper</h2>
+        <div class="cite-box"><div class="cite-bar"><h3>AAAI 2023 · Oral</h3><button type="button" aria-live="polite" hidden>Copy BibTeX</button></div>
+        <pre><code>@inproceedings{fang2023one,
+  author = {Fang, Shuangkang and Xu, Weixin and Wang, Heng and Yang, Yi and Wang, Yufeng and Zhou, Shuchang},
+  title = {{One Is All: Bridging the Gap between Neural Radiance Fields Architectures with Progressive Volume Distillation}},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year = {2023},
+  volume = {37},
+  number = {1},
+  pages = {597--605},
+  doi = {10.1609/aaai.v37i1.25135},
+  url = {https://doi.org/10.1609/aaai.v37i1.25135}
+}</code></pre></div>
+        <p class="small-link"><a href="https://doi.org/10.1609/aaai.v37i1.25135">Publication record</a> · <a href="https://arxiv.org/pdf/2211.15977">Paper PDF</a> · <a href="../PVD/index.html">Original project</a></p>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="foot wrap"><a href="../index.html">Shuangkang Fang · 方双康</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
