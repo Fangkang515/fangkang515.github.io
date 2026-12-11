@@ -1,0 +1,7 @@
+/* Reading notes share the parent research atlas typography. */
+.guide-head{max-width:55rem;padding:clamp(2.8rem,6vw,5rem) 0 2rem}
+.guide-head h1{max-width:18ch}.guide-head .lead{margin-top:1.25rem;max-width:61ch}
+.guide-head+.reading{border-top:1px solid var(--rule)}
+.content section>p+p,.content section>p+pre,.content section>p+.table-wrap,.content section>.table-wrap+p{margin-top:1rem}
+.table-wrap caption{color:var(--muted);text-align:left;padding:.65rem 0;font-size:.9rem}
+.content code{overflow-wrap:anywhere}.content tbody th{width:auto}

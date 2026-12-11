@@ -109,8 +109,10 @@
     <aside class="toc"><p class="eyebrow">On this page</p><nav aria-label="Article contents"><a href="#overview">Overview</a>
 <a href="#method">Contributions</a>
 <a href="#comparison">Method comparison</a>
+<a href="#benchmark">Water optics benchmark</a>
 <a href="#results">Results &amp; limitations</a>
 <a href="#questions">Research questions</a>
+<a href="../Research_Awesome/field-guide/#underwater">Related reading guide</a>
 <a href="#citation">Citation</a></nav></aside>
     <article class="content" aria-label="WaterClear-GS: Optical-Aware Gaussian Splatting for Underwater Reconstruction and Restoration">
       <section id="overview">
@@ -128,6 +130,7 @@
 <tr><th scope="row">WaterClear-GS</th><td>Underwater views and geometry cues</td><td>Per-Gaussian optics support both observed-view synthesis and latent clean rendering.</td></tr></tbody></table></div>
         <p class="sources small-link">Related reading · <a href="../NeRF-GS_Awesome/index.html">NeRF-GS</a> · <a href="../DropAnSH-GS_Awesome/index.html">DropAnSH-GS</a></p>
       </section>
+      <section id="benchmark"><p class="eyebrow">Water optics and rendering</p><h2>How do speed, view quality and restored color compare?</h2><p>PSNR here is for held-out underwater views on the SeaThru-NeRF dataset. Training time and FPS are averages across all scenes in the three evaluated datasets. Color error is measured where reference charts are present. The paper describes a single RTX 4090 for its implementation.</p><div class="table-wrap"><table><caption>Selected methods from Tables 1 and 2.</caption><thead><tr><th scope="col">Method</th><th scope="col">SeaThru-NeRF dataset PSNR (dB) ↑</th><th scope="col">Training time (min) ↓</th><th scope="col">Rendering (FPS) ↑</th><th scope="col">Chart ΔE₀₀ ↓</th></tr></thead><tbody><tr><th scope="row">SeaSplat</th><td>27.84</td><td>29.38</td><td>60.28</td><td>20.55</td></tr><tr><th scope="row">WaterSplatting</th><td>29.57</td><td>10.11</td><td>75.10</td><td>24.45</td></tr><tr><th scope="row">WaterClear-GS</th><td>29.93</td><td>14.25</td><td>175.23</td><td>19.09</td></tr></tbody></table></div><p>WaterSplatting trains faster in this table. WaterClear-GS renders more frames per second and has lower average chart error. These measurements have different denominators. <a href="https://arxiv.org/html/2601.19753v2">Read the protocol and full tables</a>.</p></section>
       <section id="results"><h2>Experimental results</h2>
         <div class="stat"><strong>160+ FPS</strong><span>rendering throughput reported in the paper’s experiments</span></div>
         <p>The paper evaluates novel-view quality with PSNR, SSIM and LPIPS. Where a color chart is visible, it also measures restoration using color difference and angular error. These tests ask different questions about the same reconstruction.</p>

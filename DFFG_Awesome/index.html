@@ -19,7 +19,7 @@
   <meta name="citation_author" content="Wenrui Ding">
   <meta name="citation_publication_date" content="2023">
   <meta name="citation_conference_title" content="34th British Machine Vision Conference">
-  <meta name="citation_pdf_url" content="https://papers.bmvc2023.org/0514.pdf">
+  <meta name="citation_pdf_url" content="https://papers.bmvc2023.cvml.group/0514.pdf">
   <meta property="og:type" content="article">
   <meta property="og:title" content="DFFG: Fast Gradient Iteration for Data-free Quantization">
   <meta property="og:url" content="https://sk-fun.top/DFFG_Awesome/">
@@ -68,11 +68,11 @@
     "Model compression"
   ],
   "image": "https://sk-fun.top/images/BMVC_DFFG.png",
-  "sameAs": "https://proceedings.bmvc2023.org/514/",
+  "sameAs": "https://proceedings.bmvc2023.cvml.group/514/",
   "encoding": {
     "@type": "MediaObject",
     "encodingFormat": "application/pdf",
-    "contentUrl": "https://papers.bmvc2023.org/0514.pdf"
+    "contentUrl": "https://papers.bmvc2023.cvml.group/0514.pdf"
   },
   "isPartOf": {
     "@type": "CreativeWork",
@@ -95,7 +95,7 @@
       <p class="subtitle">Fast Gradient Iteration for Data-free Quantization</p>
       <p class="byline">Huixing Leng<sup>*</sup>, <a class="author" href="../index.html">Shuangkang Fang</a><sup>*</sup>, Yufeng Wang, Zehao Zhang, Dacheng Qi, Wenrui Ding</p>
       <p class="credit-note">* Equal contribution</p>
-      <div class="action-row"><a class="button primary" href="https://proceedings.bmvc2023.org/514/">Read paper ↗</a> <a class="button" href="#citation">Cite</a></div>
+      <div class="action-row"><a class="button primary" href="https://proceedings.bmvc2023.cvml.group/514/">Read paper ↗</a> <a class="button" href="#citation">Cite</a></div>
     </div>
     <figure class="plate">
   <div class="plate-head"><span>Paper figure</span><b>Calibration pipeline</b></div>
@@ -103,13 +103,15 @@
   <figcaption class="plate-foot">Synthetic inputs are updated using statistics from the pretrained model and then used for low-bit quantization.</figcaption>
 </figure>
   </div>
-  <div class="record-bar"><div class="topics"><span class="tag">Data-free quantization</span><span class="tag">Calibration data</span><span class="tag">Model compression</span></div><a href="https://proceedings.bmvc2023.org/514/">Publisher record ↗</a></div>
+  <div class="record-bar"><div class="topics"><span class="tag">Data-free quantization</span><span class="tag">Calibration data</span><span class="tag">Model compression</span></div><a href="https://proceedings.bmvc2023.cvml.group/514/">Publisher record ↗</a></div>
   <div class="reading">
     <aside class="toc"><p class="eyebrow">On this page</p><nav aria-label="Article contents"><a href="#overview">Overview</a>
 <a href="#method">Contributions</a>
 <a href="#comparison">Method comparison</a>
+<a href="#benchmark">Calibration benchmark</a>
 <a href="#results">Results &amp; limitations</a>
 <a href="#questions">Research questions</a>
+<a href="../Research_Awesome/field-guide/#quantization">Related reading guide</a>
 <a href="#citation">Citation</a></nav></aside>
     <article class="content" aria-label="DFFG: Fast Gradient Iteration for Data-free Quantization">
       <section id="overview">
@@ -127,11 +129,12 @@
 <tr><th scope="row">DFFG</th><td>Same data-free setting</td><td>Uses fast gradient steps and intermediate sample reuse to increase generation throughput.</td></tr></tbody></table></div>
 
       </section>
+      <section id="benchmark"><p class="eyebrow">Data-free quantization</p><h2>What does a faster calibration set cost in accuracy?</h2><div class="table-wrap"><table><caption>ImageNet with ResNet-18 and four-bit weights and activations (W4A4).</caption><thead><tr><th scope="col">Method</th><th scope="col">Saved synthesis iterations</th><th scope="col">Relative data-generation speed</th><th scope="col">Top-1 accuracy (%)</th></tr></thead><tbody><tr><th scope="row">ZeroQ</th><td>Reference</td><td>1×</td><td>63.38</td></tr><tr><th scope="row">DFFG</th><td>10</td><td>2×</td><td>66.69</td></tr><tr><th scope="row">DFFG</th><td>6, 10</td><td>4×</td><td>66.36</td></tr><tr><th scope="row">DFFG</th><td>6, 7, 9, 10</td><td>8×</td><td>66.46</td></tr><tr><th scope="row">DFFG</th><td>6, 7, 8, 9, 10</td><td>10×</td><td>66.39</td></tr></tbody></table></div><p>Reusing intermediate synthetic inputs changes the time spent generating data. The table has no latency measurement on a phone or accelerator. For deployment, benchmark inference separately at the selected precision. <a href="https://papers.bmvc2023.cvml.group/0514.pdf#page=9">Read the BMVC paper, Table 2</a>.</p></section>
       <section id="results"><h2>Experimental results</h2>
         <div class="stat"><strong>10×</strong><span>reported data-generation speed relative to ZeroQ</span></div>
         <p>For ResNet-20 on CIFAR-10 with 3-bit weights and 3-bit activations, Table 1 reports 84.68% accuracy for DFFG and 69.53% for ZeroQ. Accuracy and synthesis time are separate measurements.</p>
         <div class="limits"><h3>Limitations</h3><p>The synthesis procedure relies on model-internal statistics. The speed comparison measures calibration data generation, so it does not quantify end-to-end inference acceleration.</p></div>
-        <p class="sources small-link"><a href="https://proceedings.bmvc2023.org/514/">BMVC proceedings · paper and Table 1 ↗</a></p>
+        <p class="sources small-link"><a href="https://proceedings.bmvc2023.cvml.group/514/">BMVC proceedings · paper and Table 1 ↗</a></p>
       </section>
       <section id="questions"><h2>Research questions</h2><details class="qa" open><summary>What is available in the data-free setting?</summary><p>The trained full-precision model is available, including statistics stored by its batch-normalization layers. The original training images are unavailable.</p></details>
 <details class="qa"><summary>Why keep intermediate images?</summary><p>Different stages of an update trajectory provide additional synthetic calibration examples, reducing the number of full synthesis runs required.</p></details></section>
@@ -143,9 +146,9 @@
   booktitle = {34th British Machine Vision Conference},
   year = {2023},
   publisher = {BMVA},
-  url = {https://proceedings.bmvc2023.org/514/}
+  url = {https://proceedings.bmvc2023.cvml.group/514/}
 }</code></pre></div>
-        <p class="small-link"><a href="https://proceedings.bmvc2023.org/514/">Publication record</a> · <a href="https://papers.bmvc2023.org/0514.pdf">Paper PDF</a></p>
+        <p class="small-link"><a href="https://proceedings.bmvc2023.cvml.group/514/">Publication record</a> · <a href="https://papers.bmvc2023.cvml.group/0514.pdf">Paper PDF</a></p>
       </section>
     </article>
   </div>
