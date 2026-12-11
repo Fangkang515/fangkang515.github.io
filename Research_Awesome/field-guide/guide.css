@@ -5,3 +5,4 @@
 .content section>p+p,.content section>p+pre,.content section>p+.table-wrap,.content section>.table-wrap+p{margin-top:1rem}
 .table-wrap caption{color:var(--muted);text-align:left;padding:.65rem 0;font-size:.9rem}
 .content code{overflow-wrap:anywhere}.content tbody th{width:auto}
+:lang(zh-Hans) .guide-head h1{max-width:14em;line-height:1.18;letter-spacing:-.035em}:lang(zh-Hans) .guide-head .lead,:lang(zh-Hans) .content p{line-height:1.8}
