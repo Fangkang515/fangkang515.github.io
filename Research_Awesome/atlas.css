@@ -152,7 +152,8 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; font: .82rem/1.6 var(--mon
   .plate-foot { align-items: start; }
 }
 @media (max-width: 460px) {
-  .mast nav a:first-child:not(:last-child) { display: none; }
+  .mast .wrap { flex-wrap:wrap; gap:.65rem; padding-block:.85rem; }
+  .mast nav { flex-wrap:wrap; gap:.5rem 1rem; }
   .cards { grid-template-columns: 1fr; }
   .thumb { height: auto; aspect-ratio: 2.2; }
 }

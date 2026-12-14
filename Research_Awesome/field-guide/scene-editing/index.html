@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editing a 3D scene or a moving subject | Chat-Edit-3D++ · Research atlas</title>
+<meta name="description" content="A camera can move through a still room or follow a moving subject. That distinction determines which editor to try and which Chat-Edit-3D paper to cite.">
+<link rel="canonical" href="https://sk-fun.top/Research_Awesome/field-guide/scene-editing/">
+<link rel="alternate" hreflang="en" href="https://sk-fun.top/Research_Awesome/field-guide/scene-editing/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sk-fun.top/Research_Awesome/field-guide/scene-editing/zh.html">
+<link rel="alternate" hreflang="x-default" href="https://sk-fun.top/Research_Awesome/field-guide/scene-editing/">
+<link rel="alternate" type="text/csv" title="Chat-Edit-3D++ · Table II" href="scene-editing.csv">
+<meta property="og:title" content="Editing a 3D scene or a moving subject · Chat-Edit-3D++">
+<meta property="og:description" content="A camera can move through a still room or follow a moving subject. That distinction determines which editor to try and which Chat-Edit-3D paper to cite.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sk-fun.top/Research_Awesome/field-guide/scene-editing/">
+<meta property="og:image" content="https://sk-fun.top/CE3D/static/previews/motion.webp">
+<link rel="stylesheet" href="../../atlas.css">
+<link rel="stylesheet" href="../compare.css">
+<script defer src="../compare.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Editing a 3D scene or a moving subject",
+  "description": "A camera can move through a still room or follow a moving subject. That distinction determines which editor to try and which Chat-Edit-3D paper to cite.",
+  "inLanguage": "en",
+  "url": "https://sk-fun.top/Research_Awesome/field-guide/scene-editing/",
+  "datePublished": "2026-12-14",
+  "author": {
+    "@type": "Person",
+    "name": "Shuangkang Fang",
+    "url": "https://sk-fun.top/"
+  },
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "url": "https://sk-fun.top/Research_Awesome/field-guide/"
+  },
+  "about": {
+    "@type": "ScholarlyArticle",
+    "url": "https://sk-fun.top/CE3D_Awesome/",
+    "name": "Chat-Edit-3D++: Interactive 3D and 4D Scene Editing via Large Language Models"
+  },
+  "isBasedOn": "https://arxiv.org/html/2608.29137v1#S4.T2",
+  "hasPart": {
+    "@type": "Dataset",
+    "name": "Chat-Edit-3D++ · Table II",
+    "description": "On DyCheck, Chat-Edit-3D++ took 15.9 minutes and used 17.4 GB. Dynamic-eDiTor used 0.6 GB less but took 51.2 minutes. Only the tools required for the edit were loaded when measuring peak memory.",
+    "isBasedOn": "https://arxiv.org/html/2608.29137v1#S4.T2",
+    "distribution": {
+      "@type": "DataDownload",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://sk-fun.top/Research_Awesome/field-guide/scene-editing/scene-editing.csv"
+    }
+  }
+}
+</script>
+</head>
+<body data-field="editing" id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap">
+<a class="identity" href="../../"><span class="monogram" aria-hidden="true">fsk.</span>Research atlas</a>
+<nav aria-label="Navigation">
+<a href="zh.html" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+<a href="../">All topics</a>
+<a href="../../../publications.html">Publications</a>
+</nav></div></header>
+<main class="wrap" id="main">
+<article>
+<header class="brief">
+<div>
+<p class="kicker">Reading guide · 01 / 04</p>
+<h1>Editing a 3D scene or a moving subject</h1>
+<p class="lead">A camera can move through a still room or follow a moving subject. That distinction determines which editor to try and which Chat-Edit-3D paper to cite.</p>
+<div class="action-row">
+<a class="button primary" href="../../../CE3D_Awesome/">Chat-Edit-3D++ ↗</a>
+<a class="button" href="#evidence">Compare results ↓</a>
+<a class="button" href="../../../CE3D_Awesome/#citation">Cite paper</a>
+</div>
+</div>
+<figure class="chart">
+<figcaption><span>DyCheck</span><span>Editing time · min ↓</span></figcaption>
+<div class="series"><span>CTRL-D</span><i aria-hidden="true" style="--value:95.429%"></i><b>66.8</b></div>
+<div class="series"><span>Instruct-4DGS</span><i aria-hidden="true" style="--value:62.143%"></i><b>43.5</b></div>
+<div class="series"><span>Dynamic-eDiTor</span><i aria-hidden="true" style="--value:73.143%"></i><b>51.2</b></div>
+<div class="series"><span>Chat-Edit-3D++</span><i aria-hidden="true" style="--value:22.714%"></i><b>15.9</b></div>
+<a href="https://arxiv.org/html/2608.29137v1#S4.T2">Source · Chat-Edit-3D++ · Table II ↗</a>
+</figure>
+</header>
+<section class="routes" aria-label="Choose a method">
+<div><p class="eyebrow">Case 01</p><h3>A still scene</h3><p>Follow one edit through the training views in <a href="https://arxiv.org/abs/2303.12789">Instruct-NeRF2NeRF</a>. For a sequence of instructions such as changing a chair and then its surroundings, <a href="../../../CE3D-ECCV_Awesome/#citation">Chat-Edit-3D · ECCV 2024</a> stores edits on shared 2D atlases.</p></div>
+<div><p class="eyebrow">Case 02</p><h3>A moving subject</h3><p>For dialogue over monocular footage, <a href="../../../CE3D_Awesome/#citation">Chat-Edit-3D++ · TPAMI 2026</a> tracks points relative to a pivot frame. Inspect the enlarged object in <a href="https://arxiv.org/html/2608.29137v1#S3.F7">Fig. 7</a> for motion drift.</p></div>
+<div><p class="eyebrow">Case 03</p><h3>A sketch as input</h3><p>If you can draw the desired outline on a video frame, start with <a href="https://geometrylearning.com/Sketch3DVE/">Sketch3DVE</a>. Check the edited silhouette at another camera angle and after occlusion.</p></div>
+</section>
+<section class="evidence" id="evidence">
+<div><h2>How much time and memory does an edit take?</h2>
+<p>On DyCheck, Chat-Edit-3D++ took 15.9 minutes and used 17.4 GB. Dynamic-eDiTor used 0.6 GB less but took 51.2 minutes. Only the tools required for the edit were loaded when measuring peak memory.</p>
+<p class="small-link">Selected results reported by the authors · <a href="https://arxiv.org/html/2608.29137v1#S4.T2">Chat-Edit-3D++ · Table II ↗</a></p>
+</div>
+<div>
+<div class="toolbar">
+<div class="filters" role="group" aria-label="Filter by Dataset" data-all="All" data-unit=""></div>
+<a download href="scene-editing.csv">Download all rows · CSV ↓</a>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Chat-Edit-3D++ · Table II">
+<table id="results">
+<caption>Chat-Edit-3D++ · Table II · <span aria-live="polite" id="subset">All</span> · ↑ Higher is better. ↓ Lower is better.</caption>
+<thead><tr><th scope="col">Dataset</th><th scope="col">Method</th><th scope="col">CLIP ↑</th><th scope="col">Direction ↑</th><th scope="col">Min ↓</th><th scope="col">GB ↓</th></tr></thead>
+<tbody>
+<tr><td>DyCheck</td><th scope="row">CTRL-D</th><td>0.186</td><td>0.135</td><td>66.8</td><td>22.8</td></tr>
+<tr><td>DyCheck</td><th scope="row">Instruct-4DGS</th><td>0.223</td><td>0.157</td><td>43.5</td><td>24.6</td></tr>
+<tr><td>DyCheck</td><th scope="row">Dynamic-eDiTor</th><td>0.236</td><td>0.141</td><td>51.2</td><td>16.8</td></tr>
+<tr><td>DyCheck</td><th scope="row">Chat-Edit-3D++</th><td>0.313</td><td>0.193</td><td>15.9</td><td>17.4</td></tr>
+<tr><td>DynamicNeRF</td><th scope="row">CTRL-D</th><td>0.194</td><td>0.141</td><td>35.4</td><td>20.1</td></tr>
+<tr><td>DynamicNeRF</td><th scope="row">Instruct-4DGS</th><td>0.251</td><td>0.158</td><td>22.6</td><td>22.7</td></tr>
+<tr><td>DynamicNeRF</td><th scope="row">Dynamic-eDiTor</th><td>0.267</td><td>0.174</td><td>25.8</td><td>15.5</td></tr>
+<tr><td>DynamicNeRF</td><th scope="row">Chat-Edit-3D++</th><td>0.320</td><td>0.214</td><td>8.2</td><td>14.2</td></tr>
+<tr><td>LLFF</td><th scope="row">EditSplat</th><td>0.188</td><td>0.121</td><td>16.4</td><td>14.7</td></tr>
+<tr><td>LLFF</td><th scope="row">RoMaP</th><td>0.224</td><td>0.145</td><td>21.5</td><td>16.3</td></tr>
+<tr><td>LLFF</td><th scope="row">DN2N</th><td>0.193</td><td>0.129</td><td>26.5</td><td>8.4</td></tr>
+<tr><td>LLFF</td><th scope="row">Chat-Edit-3D++</th><td>0.304</td><td>0.192</td><td>5.6</td><td>12.6</td></tr>
+</tbody>
+</table></div>
+<p class="check">CLIP similarity measures text alignment. To evaluate temporal consistency, also track the same edited point across frames. Table V reports an atlas PSNR drop from 33.64 to 27.46 dB as the clip length grows from 10 to 120 frames.</p>
+</div>
+</section>
+<div class="references">
+<a href="../../../CE3D_Awesome/#citation">Chat-Edit-3D++ · Citation</a>
+<a href="../../../CE3D_Awesome/chat-edit-3d-plus-tpami.bib" download>BibTeX ↓</a>
+<a href="../../../CE3D_Awesome/chat-edit-3d-plus-tpami.ris" download>RIS ↓</a>
+<a href="https://arxiv.org/html/2608.29137v1#S4.T5">Video length · Table V</a>
+<a href="../../../CE3D_Awesome/chat-edit-3d-eccv.bib">Static editing · ECCV BibTeX</a>
+</div>
+</article>
+</main>
+<footer class="foot wrap"><a href="../../../">Shuangkang Fang · Author’s reading guide</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

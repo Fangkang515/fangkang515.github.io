@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://sk-fun.top/</loc></url>
-  <url><loc>https://sk-fun.top/publications.html</loc></url>
-  <url><loc>https://sk-fun.top/preprint.html</loc></url>
+  <url><loc>https://sk-fun.top/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://sk-fun.top/publications.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://sk-fun.top/preprint.html</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://sk-fun.top/talks.html</loc></url>
   <url><loc>https://sk-fun.top/CE3D/</loc></url>
   <url><loc>https://sk-fun.top/DN2N/</loc></url>
@@ -11,20 +11,28 @@
   <url><loc>https://sk-fun.top/NeRF-GS/</loc></url>
   <url><loc>https://sk-fun.top/PVD/</loc></url>
   <url><loc>https://sk-fun.top/PVD-AL/</loc></url>
-  <url><loc>https://sk-fun.top/Research_Awesome/</loc></url>
-  <url><loc>https://sk-fun.top/WaterClear-GS_Awesome/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://sk-fun.top/CE3D_Awesome/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://sk-fun.top/Research_Awesome/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://sk-fun.top/WaterClear-GS_Awesome/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://sk-fun.top/CE3D_Awesome/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://sk-fun.top/PVD-AL_Awesome/</loc></url>
   <url><loc>https://sk-fun.top/DN2N_Awesome/</loc></url>
-  <url><loc>https://sk-fun.top/DropAnSH-GS_Awesome/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://sk-fun.top/DropAnSH-GS_Awesome/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://sk-fun.top/MeshLLM_Awesome/</loc></url>
   <url><loc>https://sk-fun.top/NeRF-GS_Awesome/</loc></url>
   <url><loc>https://sk-fun.top/CE3D-ECCV_Awesome/</loc></url>
   <url><loc>https://sk-fun.top/UAV-ENeRF_Awesome/</loc></url>
   <url><loc>https://sk-fun.top/PVD_Awesome/</loc></url>
-  <url><loc>https://sk-fun.top/DFFG_Awesome/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://sk-fun.top/DFFG_Awesome/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://sk-fun.top/SE-JEPA_Awesome/</loc></url>
-  <url><loc>https://sk-fun.top/Research_Awesome/field-guide/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://sk-fun.top/DropAnSH-GS_Awesome/reproduce/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://sk-fun.top/Research_Awesome/field-guide/zh.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://sk-fun.top/Research_Awesome/field-guide/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://sk-fun.top/DropAnSH-GS_Awesome/reproduce/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://sk-fun.top/Research_Awesome/field-guide/zh.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://sk-fun.top/Research_Awesome/field-guide/scene-editing/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://sk-fun.top/Research_Awesome/field-guide/scene-editing/zh.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://sk-fun.top/Research_Awesome/field-guide/sparse-view-reconstruction/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://sk-fun.top/Research_Awesome/field-guide/sparse-view-reconstruction/zh.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://sk-fun.top/Research_Awesome/field-guide/underwater-3d/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://sk-fun.top/Research_Awesome/field-guide/underwater-3d/zh.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://sk-fun.top/Research_Awesome/field-guide/data-free-quantization/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://sk-fun.top/Research_Awesome/field-guide/data-free-quantization/zh.html</loc><lastmod>2026-12-14</lastmod></url>
 </urlset>

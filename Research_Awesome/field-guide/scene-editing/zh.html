@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>怎样编辑静态和动态三维场景？ | Chat-Edit-3D++ · 研究导读</title>
+<meta name="description" content="同样是用手机拍一段视频，绕着静止的房间拍，和跟拍一个运动的人，需要处理的变化不同。先分清哪一部分在动，再选择编辑方法和对应的论文版本。">
+<link rel="canonical" href="https://sk-fun.top/Research_Awesome/field-guide/scene-editing/zh.html">
+<link rel="alternate" hreflang="en" href="https://sk-fun.top/Research_Awesome/field-guide/scene-editing/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sk-fun.top/Research_Awesome/field-guide/scene-editing/zh.html">
+<link rel="alternate" hreflang="x-default" href="https://sk-fun.top/Research_Awesome/field-guide/scene-editing/">
+<link rel="alternate" type="text/csv" title="Chat-Edit-3D++ · 表 II" href="scene-editing.csv">
+<meta property="og:title" content="怎样编辑静态和动态三维场景？ · Chat-Edit-3D++">
+<meta property="og:description" content="同样是用手机拍一段视频，绕着静止的房间拍，和跟拍一个运动的人，需要处理的变化不同。先分清哪一部分在动，再选择编辑方法和对应的论文版本。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sk-fun.top/Research_Awesome/field-guide/scene-editing/zh.html">
+<meta property="og:image" content="https://sk-fun.top/CE3D/static/previews/motion.webp">
+<link rel="stylesheet" href="../../atlas.css">
+<link rel="stylesheet" href="../compare.css">
+<script defer src="../compare.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "怎样编辑静态和动态三维场景？",
+  "description": "同样是用手机拍一段视频，绕着静止的房间拍，和跟拍一个运动的人，需要处理的变化不同。先分清哪一部分在动，再选择编辑方法和对应的论文版本。",
+  "inLanguage": "zh-Hans",
+  "url": "https://sk-fun.top/Research_Awesome/field-guide/scene-editing/zh.html",
+  "datePublished": "2026-12-14",
+  "author": {
+    "@type": "Person",
+    "name": "Shuangkang Fang",
+    "url": "https://sk-fun.top/"
+  },
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "url": "https://sk-fun.top/Research_Awesome/field-guide/zh.html"
+  },
+  "about": {
+    "@type": "ScholarlyArticle",
+    "url": "https://sk-fun.top/CE3D_Awesome/",
+    "name": "Chat-Edit-3D++: Interactive 3D and 4D Scene Editing via Large Language Models"
+  },
+  "isBasedOn": "https://arxiv.org/html/2608.29137v1#S4.T2",
+  "hasPart": {
+    "@type": "Dataset",
+    "name": "Chat-Edit-3D++ · 表 II",
+    "description": "在 DyCheck 上，Chat-Edit-3D++ 用时 15.9 分钟，峰值显存为 17.4 GB。Dynamic-eDiTor 少用了 0.6 GB，但耗时 51.2 分钟。论文测量峰值显存时只加载了当次编辑需要的工具。",
+    "isBasedOn": "https://arxiv.org/html/2608.29137v1#S4.T2",
+    "distribution": {
+      "@type": "DataDownload",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://sk-fun.top/Research_Awesome/field-guide/scene-editing/scene-editing.csv"
+    }
+  }
+}
+</script>
+</head>
+<body data-field="editing" id="top">
+<a class="skip" href="#main">跳至正文</a>
+<header class="mast"><div class="wrap">
+<a class="identity" href="../../"><span class="monogram" aria-hidden="true">fsk.</span>研究目录</a>
+<nav aria-label="导航">
+<a href="./" lang="en" hreflang="en">English</a>
+<a href="../zh.html">全部专题</a>
+<a href="../../../publications.html">论文列表</a>
+</nav></div></header>
+<main class="wrap" id="main">
+<article>
+<header class="brief">
+<div>
+<p class="kicker">研究导读 · 01 / 04</p>
+<h1>怎样编辑静态和<wbr>动态三维场景？</h1>
+<p class="lead">同样是用手机拍一段视频，绕着静止的房间拍，和跟拍一个运动的人，需要处理的变化不同。先分清哪一部分在动，再选择编辑方法和对应的论文版本。</p>
+<div class="action-row">
+<a class="button primary" href="../../../CE3D_Awesome/">Chat-Edit-3D++ ↗</a>
+<a class="button" href="#evidence">比较实验结果 ↓</a>
+<a class="button" href="../../../CE3D_Awesome/#citation">引用论文</a>
+</div>
+</div>
+<figure class="chart">
+<figcaption><span>DyCheck</span><span>编辑时间 · 分钟 ↓</span></figcaption>
+<div class="series"><span>CTRL-D</span><i aria-hidden="true" style="--value:95.429%"></i><b>66.8</b></div>
+<div class="series"><span>Instruct-4DGS</span><i aria-hidden="true" style="--value:62.143%"></i><b>43.5</b></div>
+<div class="series"><span>Dynamic-eDiTor</span><i aria-hidden="true" style="--value:73.143%"></i><b>51.2</b></div>
+<div class="series"><span>Chat-Edit-3D++</span><i aria-hidden="true" style="--value:22.714%"></i><b>15.9</b></div>
+<a href="https://arxiv.org/html/2608.29137v1#S4.T2">来源 · Chat-Edit-3D++ · 表 II ↗</a>
+</figure>
+</header>
+<section class="routes" aria-label="选择方法">
+<div><p class="eyebrow">情形 01</p><h3>只有相机在动</h3><p>先看 <a href="https://arxiv.org/abs/2303.12789">Instruct-NeRF2NeRF</a> 如何把一次编辑传递到多个视角。如果想先换一把椅子、再改周围环境，<a href="../../../CE3D-ECCV_Awesome/#citation">Chat-Edit-3D · ECCV 2024</a> 把连续操作保留在共享的二维图集上。</p></div>
+<div><p class="eyebrow">情形 02</p><h3>物体也在动</h3><p>要通过对话编辑单目动态视频，<a href="../../../CE3D_Awesome/#citation">Chat-Edit-3D++ · TPAMI 2026</a> 会以一个参考帧为基准跟踪点。可在<a href="https://arxiv.org/html/2608.29137v1#S3.F7">图 7</a>中观察放大物体后，编辑结果是否随运动发生漂移。</p></div>
+<div><p class="eyebrow">情形 03</p><h3>用草图指定形状</h3><p>如果更容易在视频帧上画出想要的轮廓，可从 <a href="https://geometrylearning.com/Sketch3DVE/">Sketch3DVE</a> 入手。换一个相机角度，或等物体再次从遮挡后出现，检查轮廓能否保持。</p></div>
+</section>
+<section class="evidence" id="evidence">
+<div><h2>一次编辑要多久、占多少显存？</h2>
+<p>在 DyCheck 上，Chat-Edit-3D++ 用时 15.9 分钟，峰值显存为 17.4 GB。Dynamic-eDiTor 少用了 0.6 GB，但耗时 51.2 分钟。论文测量峰值显存时只加载了当次编辑需要的工具。</p>
+<p class="small-link">数据摘自作者论文 · <a href="https://arxiv.org/html/2608.29137v1#S4.T2">Chat-Edit-3D++ · 表 II ↗</a></p>
+</div>
+<div>
+<div class="toolbar">
+<div class="filters" role="group" aria-label="筛选 数据集" data-all="全部" data-unit=""></div>
+<a download href="scene-editing.csv">下载完整对照表 · CSV ↓</a>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Chat-Edit-3D++ · 表 II">
+<table id="results">
+<caption>Chat-Edit-3D++ · 表 II · <span aria-live="polite" id="subset">全部</span> · ↑ 越高越好，↓ 越低越好。</caption>
+<thead><tr><th scope="col">数据集</th><th scope="col">方法</th><th scope="col">CLIP ↑</th><th scope="col">方向分 ↑</th><th scope="col">分钟 ↓</th><th scope="col">显存 GB ↓</th></tr></thead>
+<tbody>
+<tr><td>DyCheck</td><th scope="row">CTRL-D</th><td>0.186</td><td>0.135</td><td>66.8</td><td>22.8</td></tr>
+<tr><td>DyCheck</td><th scope="row">Instruct-4DGS</th><td>0.223</td><td>0.157</td><td>43.5</td><td>24.6</td></tr>
+<tr><td>DyCheck</td><th scope="row">Dynamic-eDiTor</th><td>0.236</td><td>0.141</td><td>51.2</td><td>16.8</td></tr>
+<tr><td>DyCheck</td><th scope="row">Chat-Edit-3D++</th><td>0.313</td><td>0.193</td><td>15.9</td><td>17.4</td></tr>
+<tr><td>DynamicNeRF</td><th scope="row">CTRL-D</th><td>0.194</td><td>0.141</td><td>35.4</td><td>20.1</td></tr>
+<tr><td>DynamicNeRF</td><th scope="row">Instruct-4DGS</th><td>0.251</td><td>0.158</td><td>22.6</td><td>22.7</td></tr>
+<tr><td>DynamicNeRF</td><th scope="row">Dynamic-eDiTor</th><td>0.267</td><td>0.174</td><td>25.8</td><td>15.5</td></tr>
+<tr><td>DynamicNeRF</td><th scope="row">Chat-Edit-3D++</th><td>0.320</td><td>0.214</td><td>8.2</td><td>14.2</td></tr>
+<tr><td>LLFF</td><th scope="row">EditSplat</th><td>0.188</td><td>0.121</td><td>16.4</td><td>14.7</td></tr>
+<tr><td>LLFF</td><th scope="row">RoMaP</th><td>0.224</td><td>0.145</td><td>21.5</td><td>16.3</td></tr>
+<tr><td>LLFF</td><th scope="row">DN2N</th><td>0.193</td><td>0.129</td><td>26.5</td><td>8.4</td></tr>
+<tr><td>LLFF</td><th scope="row">Chat-Edit-3D++</th><td>0.304</td><td>0.192</td><td>5.6</td><td>12.6</td></tr>
+</tbody>
+</table></div>
+<p class="check">CLIP 相似度衡量文本匹配程度。要判断时序一致性，还需跨帧检查同一个编辑点。表 V 中，视频长度从 10 帧增加到 120 帧时，图集 PSNR 从 33.64 降至 27.46 dB。</p>
+</div>
+</section>
+<div class="references">
+<a href="../../../CE3D_Awesome/#citation">Chat-Edit-3D++ · 引用信息</a>
+<a href="../../../CE3D_Awesome/chat-edit-3d-plus-tpami.bib" download>BibTeX ↓</a>
+<a href="../../../CE3D_Awesome/chat-edit-3d-plus-tpami.ris" download>RIS ↓</a>
+<a href="https://arxiv.org/html/2608.29137v1#S4.T5">视频长度实验 · 表 V</a>
+<a href="../../../CE3D_Awesome/chat-edit-3d-eccv.bib">静态编辑 · ECCV BibTeX</a>
+</div>
+</article>
+</main>
+<footer class="foot wrap"><a href="../../../">方双康 · 作者导读</a><a href="#top">返回顶部 ↑</a></footer>
+</body>
+</html>

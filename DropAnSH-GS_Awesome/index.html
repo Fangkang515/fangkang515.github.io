@@ -93,6 +93,8 @@
   }
 }
 </script>
+  <link rel="alternate" type="application/x-bibtex" title="DropAnSH-GS · BibTeX" href="dropansh-gs-cvpr.bib">
+  <link rel="alternate" type="application/x-research-info-systems" title="DropAnSH-GS · RIS" href="dropansh-gs-cvpr.ris">
 </head>
 <body id="top" data-field="reconstruction">
 <a class="skip" href="#main">Skip to content</a>
@@ -108,7 +110,7 @@
       <p class="subtitle">Dropping Anchor and Spherical Harmonics for Sparse-view Gaussian Splatting</p>
       <p class="byline"><a class="author" href="../index.html">Shuangkang Fang</a>, I-Chao Shen, Xuanyang Zhang, Zesheng Wang, Yufeng Wang, Wenrui Ding, Gang Yu, Takeo Igarashi</p>
 
-      <div class="action-row"><a class="button primary" href="https://openaccess.thecvf.com/content/CVPR2026/html/Fang_Dropping_Anchor_and_Spherical_Harmonics_for_Sparse-view_Gaussian_Splatting_CVPR_2026_paper.html">Read paper ↗</a> <a class="button" href="reproduce/">Reproduction guide</a> <a class="button" href="https://github.com/Fangkang515/DropAnSH-GS">Repository ↗</a> <a class="button" href="#citation">Cite</a></div>
+      <div class="action-row"><a class="button primary" href="https://openaccess.thecvf.com/content/CVPR2026/html/Fang_Dropping_Anchor_and_Spherical_Harmonics_for_Sparse-view_Gaussian_Splatting_CVPR_2026_paper.html">Read paper ↗</a> <a class="button" href="reproduce/">Reproduction guide</a> <a class="button" href="reproduce/#builder">Build LLFF split</a> <a class="button" href="https://github.com/Fangkang515/DropAnSH-GS">Repository ↗</a> <a class="button" href="../Research_Awesome/field-guide/sparse-view-reconstruction/#evidence">Compare results</a> <a class="button" href="#citation">Cite</a></div>
     </div>
     <figure class="plate">
   <div class="plate-head"><span>Image comparison</span><b>LLFF · Fern</b></div>
@@ -129,7 +131,8 @@
 <a href="#comparison">Method comparison</a>
 <a href="#results">Results &amp; limitations</a>
 <a href="#questions">Research questions</a>
-<a href="../Research_Awesome/field-guide/#sparse">Related reading guide</a>
+<a href="../Research_Awesome/field-guide/#sparse">Reading guide</a>
+<a href="../Research_Awesome/field-guide/sparse-view-reconstruction/">Sparse-view reconstruction</a>
 <a href="#citation">Citation</a></nav></aside>
     <article class="content" aria-label="Dropping Anchor and Spherical Harmonics for Sparse-view Gaussian Splatting">
       <section id="overview">
@@ -157,6 +160,7 @@
       <section id="questions"><h2>Research questions</h2><details class="qa" open><summary>What does an anchor mean in this dropout method?</summary><p>It is a sampled Gaussian that defines a local group for masking. The group includes nearby centers found by spatial nearest-neighbor search.</p></details>
 <details class="qa"><summary>When is dropout applied?</summary><p>The masks regularize training. The trained representation can subsequently be rendered and evaluated at different spherical-harmonic truncation levels.</p></details></section>
       <section id="citation"><h2>Cite this paper</h2>
+        <p class="small-link"><a download href="dropansh-gs-cvpr.bib">Download BibTeX</a> · <a download href="dropansh-gs-cvpr.ris">Download RIS for Zotero or EndNote</a></p>
         <div class="cite-box"><div class="cite-bar"><h3>CVPR 2026</h3><button type="button" aria-live="polite" hidden>Copy BibTeX</button></div>
         <pre><code>@inproceedings{fang2026dropping,
   author = {Fang, Shuangkang and Shen, I-Chao and Zhang, Xuanyang and Wang, Zesheng and Wang, Yufeng and Ding, Wenrui and Yu, Gang and Igarashi, Takeo},

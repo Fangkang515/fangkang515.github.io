@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reconstructing a scene from a few photos | DropAnSH-GS · Research atlas</title>
+<meta name="description" content="Before fitting a scene, check which cameras are registered and decide what to hold out. With known poses, DropAnSH-GS tests how well a model can render a view it never saw.">
+<link rel="canonical" href="https://sk-fun.top/Research_Awesome/field-guide/sparse-view-reconstruction/">
+<link rel="alternate" hreflang="en" href="https://sk-fun.top/Research_Awesome/field-guide/sparse-view-reconstruction/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sk-fun.top/Research_Awesome/field-guide/sparse-view-reconstruction/zh.html">
+<link rel="alternate" hreflang="x-default" href="https://sk-fun.top/Research_Awesome/field-guide/sparse-view-reconstruction/">
+<link rel="alternate" type="text/csv" title="DropAnSH-GS · Table 1" href="sparse-view-reconstruction.csv">
+<meta property="og:title" content="Reconstructing a scene from a few photos · DropAnSH-GS">
+<meta property="og:description" content="Before fitting a scene, check which cameras are registered and decide what to hold out. With known poses, DropAnSH-GS tests how well a model can render a view it never saw.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sk-fun.top/Research_Awesome/field-guide/sparse-view-reconstruction/">
+<meta property="og:image" content="https://sk-fun.top/DropAnSH-GS/static/previews/comparison.webp">
+<link rel="stylesheet" href="../../atlas.css">
+<link rel="stylesheet" href="../compare.css">
+<script defer src="../compare.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Reconstructing a scene from a few photos",
+  "description": "Before fitting a scene, check which cameras are registered and decide what to hold out. With known poses, DropAnSH-GS tests how well a model can render a view it never saw.",
+  "inLanguage": "en",
+  "url": "https://sk-fun.top/Research_Awesome/field-guide/sparse-view-reconstruction/",
+  "datePublished": "2026-12-14",
+  "author": {
+    "@type": "Person",
+    "name": "Shuangkang Fang",
+    "url": "https://sk-fun.top/"
+  },
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "url": "https://sk-fun.top/Research_Awesome/field-guide/"
+  },
+  "about": {
+    "@type": "ScholarlyArticle",
+    "url": "https://sk-fun.top/DropAnSH-GS_Awesome/",
+    "name": "Dropping Anchor and Spherical Harmonics for Sparse-view Gaussian Splatting"
+  },
+  "isBasedOn": "https://arxiv.org/html/2602.20933v1#S3.T1",
+  "hasPart": {
+    "@type": "Dataset",
+    "name": "DropAnSH-GS · Table 1",
+    "description": "On LLFF, DropAnSH-GS gains 0.35, 0.18 and 0.39 dB over DropGaussian at 3, 6 and 9 views. Compare rows within the same split. Adding three views changes the task more than switching between these methods.",
+    "isBasedOn": "https://arxiv.org/html/2602.20933v1#S3.T1",
+    "distribution": {
+      "@type": "DataDownload",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://sk-fun.top/Research_Awesome/field-guide/sparse-view-reconstruction/sparse-view-reconstruction.csv"
+    }
+  }
+}
+</script>
+</head>
+<body data-field="reconstruction" id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap">
+<a class="identity" href="../../"><span class="monogram" aria-hidden="true">fsk.</span>Research atlas</a>
+<nav aria-label="Navigation">
+<a href="zh.html" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+<a href="../">All topics</a>
+<a href="../../../publications.html">Publications</a>
+</nav></div></header>
+<main class="wrap" id="main">
+<article>
+<header class="brief">
+<div>
+<p class="kicker">Reading guide · 02 / 04</p>
+<h1>Reconstructing a scene from a few photos</h1>
+<p class="lead">Before fitting a scene, check which cameras are registered and decide what to hold out. With known poses, DropAnSH-GS tests how well a model can render a view it never saw.</p>
+<div class="action-row">
+<a class="button primary" href="../../../DropAnSH-GS_Awesome/">DropAnSH-GS ↗</a>
+<a class="button" href="#evidence">Compare results ↓</a>
+<a class="button" href="../../../DropAnSH-GS_Awesome/#citation">Cite paper</a>
+</div>
+</div>
+<figure class="chart">
+<figcaption><span>DropAnSH-GS</span><span>LLFF · 3 views · PSNR (dB) ↑</span></figcaption>
+<div class="series"><span>3DGS</span><i aria-hidden="true" style="--value:76.680%"></i><b>19.17</b></div>
+<div class="series"><span>DropGaussian</span><i aria-hidden="true" style="--value:81.320%"></i><b>20.33</b></div>
+<div class="series"><span>DropAnSH-GS</span><i aria-hidden="true" style="--value:82.720%"></i><b>20.68</b></div>
+<a href="https://arxiv.org/html/2602.20933v1#S3.T1">Source · DropAnSH-GS · Table 1 ↗</a>
+</figure>
+</header>
+<section class="routes" aria-label="Choose a method">
+<div><p class="eyebrow">Case 01</p><h3>Unknown camera poses</h3><p>For overlapping photos, use <a href="https://arxiv.org/abs/2312.14132">DUSt3R</a> to study point maps and camera alignment. Check shared image features before interpreting distances. A known length in the scene can help establish scale.</p></div>
+<div><p class="eyebrow">Case 02</p><h3>A held-out view</h3><p>In <a href="https://www.matthewtancik.com/nerf">NeRF</a>, follow a ray from a test camera to see how density and color form a pixel. For sparse Gaussian training, <a href="https://github.com/DCVL-3D/DropGaussian_release">DropGaussian</a> randomly drops splats. DropAnSH-GS also targets neighbors and view-dependent color.</p></div>
+<div><p class="eyebrow">Case 03</p><h3>A mesh for measurement</h3><p>Reserve an independent depth map or a measured object. Evaluate geometry against that reference. A plausible image at an unseen pose can hide a misplaced surface.</p></div>
+</section>
+<section class="evidence" id="evidence">
+<div><h2>How much does the camera count change the result?</h2>
+<p>On LLFF, DropAnSH-GS gains 0.35, 0.18 and 0.39 dB over DropGaussian at 3, 6 and 9 views. Compare rows within the same split. Adding three views changes the task more than switching between these methods.</p>
+<p class="small-link">Selected results reported by the authors · <a href="https://arxiv.org/html/2602.20933v1#S3.T1">DropAnSH-GS · Table 1 ↗</a></p>
+</div>
+<div>
+<div class="toolbar">
+<div class="filters" role="group" aria-label="Filter by Views" data-all="All" data-unit=" views"></div>
+<a download href="sparse-view-reconstruction.csv">Download all rows · CSV ↓</a>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="DropAnSH-GS · Table 1">
+<table id="results">
+<caption>DropAnSH-GS · Table 1 · <span aria-live="polite" id="subset">All</span> · ↑ Higher is better. ↓ Lower is better.</caption>
+<thead><tr><th scope="col">Views</th><th scope="col">Method</th><th scope="col">PSNR (dB) ↑</th><th scope="col">SSIM ↑</th><th scope="col">LPIPS ↓</th></tr></thead>
+<tbody>
+<tr><td>3</td><th scope="row">3DGS</th><td>19.17</td><td>0.646</td><td>0.268</td></tr>
+<tr><td>3</td><th scope="row">DropGaussian</th><td>20.33</td><td>0.709</td><td>0.201</td></tr>
+<tr><td>3</td><th scope="row">DropAnSH-GS</th><td>20.68</td><td>0.724</td><td>0.194</td></tr>
+<tr><td>6</td><th scope="row">3DGS</th><td>23.74</td><td>0.807</td><td>0.162</td></tr>
+<tr><td>6</td><th scope="row">DropGaussian</th><td>24.58</td><td>0.830</td><td>0.125</td></tr>
+<tr><td>6</td><th scope="row">DropAnSH-GS</th><td>24.76</td><td>0.837</td><td>0.116</td></tr>
+<tr><td>9</td><th scope="row">3DGS</th><td>25.44</td><td>0.860</td><td>0.096</td></tr>
+<tr><td>9</td><th scope="row">DropGaussian</th><td>25.85</td><td>0.864</td><td>0.093</td></tr>
+<tr><td>9</td><th scope="row">DropAnSH-GS</th><td>26.24</td><td>0.875</td><td>0.088</td></tr>
+</tbody>
+</table></div>
+<p class="check">For each scene, keep the same cameras, resolution and crop across methods. The browser tool below implements the public DropGaussian split rule. The original per-scene camera IDs and the full DropAnSH-GS trainer remain unavailable in the repository.</p>
+</div>
+</section>
+<div class="references">
+<a href="../../../DropAnSH-GS_Awesome/#citation">DropAnSH-GS · Citation</a>
+<a href="../../../DropAnSH-GS_Awesome/dropansh-gs-cvpr.bib" download>BibTeX ↓</a>
+<a href="../../../DropAnSH-GS_Awesome/dropansh-gs-cvpr.ris" download>RIS ↓</a>
+<a href="../../../DropAnSH-GS_Awesome/reproduce/#builder">Build a split in your browser</a>
+<a href="../../../DropAnSH-GS_Awesome/reproduce/#evaluate">Check your PSNR</a>
+</div>
+</article>
+</main>
+<footer class="foot wrap"><a href="../../../">Shuangkang Fang · Author’s reading guide</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

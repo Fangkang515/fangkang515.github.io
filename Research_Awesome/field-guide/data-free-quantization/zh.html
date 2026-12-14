@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>没有训练图像，怎样压缩分类模型？ | DFFG · 研究导读</title>
+<meta name="description" content="先查设备支持的计算精度。如果预训练卷积网络保留了批归一化统计量，DFFG 可以缩短合成校准数据的时间。手机上的实际推理延迟需要另测。">
+<link rel="canonical" href="https://sk-fun.top/Research_Awesome/field-guide/data-free-quantization/zh.html">
+<link rel="alternate" hreflang="en" href="https://sk-fun.top/Research_Awesome/field-guide/data-free-quantization/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sk-fun.top/Research_Awesome/field-guide/data-free-quantization/zh.html">
+<link rel="alternate" hreflang="x-default" href="https://sk-fun.top/Research_Awesome/field-guide/data-free-quantization/">
+<link rel="alternate" type="text/csv" title="DFFG · 表 2" href="data-free-quantization.csv">
+<meta property="og:title" content="没有训练图像，怎样压缩分类模型？ · DFFG">
+<meta property="og:description" content="先查设备支持的计算精度。如果预训练卷积网络保留了批归一化统计量，DFFG 可以缩短合成校准数据的时间。手机上的实际推理延迟需要另测。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sk-fun.top/Research_Awesome/field-guide/data-free-quantization/zh.html">
+<meta property="og:image" content="https://sk-fun.top/images/BMVC_DFFG.png">
+<link rel="stylesheet" href="../../atlas.css">
+<link rel="stylesheet" href="../compare.css">
+<script defer src="../compare.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "没有训练图像，怎样压缩分类模型？",
+  "description": "先查设备支持的计算精度。如果预训练卷积网络保留了批归一化统计量，DFFG 可以缩短合成校准数据的时间。手机上的实际推理延迟需要另测。",
+  "inLanguage": "zh-Hans",
+  "url": "https://sk-fun.top/Research_Awesome/field-guide/data-free-quantization/zh.html",
+  "datePublished": "2026-12-14",
+  "author": {
+    "@type": "Person",
+    "name": "Shuangkang Fang",
+    "url": "https://sk-fun.top/"
+  },
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "url": "https://sk-fun.top/Research_Awesome/field-guide/zh.html"
+  },
+  "about": {
+    "@type": "ScholarlyArticle",
+    "url": "https://sk-fun.top/DFFG_Awesome/",
+    "name": "DFFG: Fast Gradient Iteration for Data-free Quantization"
+  },
+  "isBasedOn": "https://papers.bmvc2023.cvml.group/0514.pdf#page=9",
+  "hasPart": {
+    "@type": "Dataset",
+    "name": "DFFG · 表 2",
+    "description": "在 ImageNet 上将权重和激活都量化至 4 位时，MobileNetV2 在 4 倍合成速度下达到 65.79%，ZeroQ 为 60.15%。换成 5 位后，差距缩小到 0.50 个百分点。ResNet-18 还提供 8 倍和 10 倍设置。",
+    "isBasedOn": "https://papers.bmvc2023.cvml.group/0514.pdf#page=9",
+    "distribution": {
+      "@type": "DataDownload",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://sk-fun.top/Research_Awesome/field-guide/data-free-quantization/data-free-quantization.csv"
+    }
+  }
+}
+</script>
+</head>
+<body data-field="learning" id="top">
+<a class="skip" href="#main">跳至正文</a>
+<header class="mast"><div class="wrap">
+<a class="identity" href="../../"><span class="monogram" aria-hidden="true">fsk.</span>研究目录</a>
+<nav aria-label="导航">
+<a href="./" lang="en" hreflang="en">English</a>
+<a href="../zh.html">全部专题</a>
+<a href="../../../publications.html">论文列表</a>
+</nav></div></header>
+<main class="wrap" id="main">
+<article>
+<header class="brief">
+<div>
+<p class="kicker">研究导读 · 04 / 04</p>
+<h1>没有训练图像，怎样压缩分类模型？</h1>
+<p class="lead">先查设备支持的计算精度。如果预训练卷积网络保留了批归一化统计量，DFFG 可以缩短合成校准数据的时间。手机上的实际推理延迟需要另测。</p>
+<div class="action-row">
+<a class="button primary" href="../../../DFFG_Awesome/">DFFG ↗</a>
+<a class="button" href="#evidence">比较实验结果 ↓</a>
+<a class="button" href="../../../DFFG_Awesome/#citation">引用论文</a>
+</div>
+</div>
+<figure class="chart">
+<figcaption><span>MobileNetV2</span><span>4 位精度 (%) ↑</span></figcaption>
+<div class="series"><span>ZeroQ · 1×</span><i aria-hidden="true" style="--value:80.200%"></i><b>60.15</b></div>
+<div class="series"><span>DFFG · 2×</span><i aria-hidden="true" style="--value:87.507%"></i><b>65.63</b></div>
+<div class="series"><span>DFFG · 4×</span><i aria-hidden="true" style="--value:87.720%"></i><b>65.79</b></div>
+<a href="https://papers.bmvc2023.cvml.group/0514.pdf#page=9">来源 · DFFG · 表 2 ↗</a>
+</figure>
+</header>
+<section class="routes" aria-label="选择方法">
+<div><p class="eyebrow">情形 01</p><h3>设备支持</h3><p>通过 <a href="https://arxiv.org/abs/1712.05877">Jacob et al.</a> 了解纯整数推理。检查设备支持的算子，按实际部署时的输入分辨率和批量大小记录延迟基线。</p></div>
+<div><p class="eyebrow">情形 02</p><h3>不生成校准图像</h3><p>无法生成输入样本时，可以从 <a href="https://arxiv.org/abs/1906.04721">DFQ</a> 入手，检查卷积网络相邻层的权重均衡和偏差修正如何影响量化。</p></div>
+<div><p class="eyebrow">情形 03</p><h3>合成校准图像</h3><p>有批归一化统计量时，<a href="https://arxiv.org/abs/2001.00281">ZeroQ</a> 可以合成图像。DFFG 保留优化过程中的中间结果，使一次迭代过程提供更多校准样本。比较精度时也要记录保存样本的迭代位置。</p></div>
+</section>
+<section class="evidence" id="evidence">
+<div><h2>加快合成后，分类精度怎样变化？</h2>
+<p>在 ImageNet 上将权重和激活都量化至 4 位时，MobileNetV2 在 4 倍合成速度下达到 65.79%，ZeroQ 为 60.15%。换成 5 位后，差距缩小到 0.50 个百分点。ResNet-18 还提供 8 倍和 10 倍设置。</p>
+<p class="small-link">数据摘自作者论文 · <a href="https://papers.bmvc2023.cvml.group/0514.pdf#page=9">DFFG · 表 2 ↗</a></p>
+</div>
+<div>
+<div class="toolbar">
+<div class="filters" role="group" aria-label="筛选 模型" data-all="全部" data-unit=""></div>
+<a download href="data-free-quantization.csv">下载完整对照表 · CSV ↓</a>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="DFFG · 表 2">
+<table id="results">
+<caption>DFFG · 表 2 · <span aria-live="polite" id="subset">全部</span> · ↑ 越高越好，↓ 越低越好。</caption>
+<thead><tr><th scope="col">模型</th><th scope="col">方法</th><th scope="col">合成倍速</th><th scope="col">保存位置</th><th scope="col">4 位 % ↑</th><th scope="col">5 位 % ↑</th></tr></thead>
+<tbody>
+<tr><td>MobileNetV2</td><th scope="row">ZeroQ</th><td>1×</td><td>—</td><td>60.15</td><td>70.95</td></tr>
+<tr><td>MobileNetV2</td><th scope="row">DFFG</th><td>2×</td><td>10</td><td>65.63</td><td>71.53</td></tr>
+<tr><td>MobileNetV2</td><th scope="row">DFFG</th><td>4×</td><td>6,10</td><td>65.79</td><td>71.45</td></tr>
+<tr><td>ResNet-18</td><th scope="row">ZeroQ</th><td>1×</td><td>—</td><td>63.38</td><td>69.72</td></tr>
+<tr><td>ResNet-18</td><th scope="row">DFFG</th><td>2×</td><td>10</td><td>66.69</td><td>70.03</td></tr>
+<tr><td>ResNet-18</td><th scope="row">DFFG</th><td>4×</td><td>6,10</td><td>66.36</td><td>69.96</td></tr>
+<tr><td>ResNet-18</td><th scope="row">DFFG</th><td>8×</td><td>6,7,9,10</td><td>66.46</td><td>70.09</td></tr>
+<tr><td>ResNet-18</td><th scope="row">DFFG</th><td>10×</td><td>6,7,8,9,10</td><td>66.39</td><td>70.10</td></tr>
+</tbody>
+</table></div>
+<p class="check">速度以 ZeroQ 生成校准数据的耗时为基准。验证部署时，把两个模型导出到同一运行环境，预热设备后记录延迟中位数和峰值内存。表中只评估了 ImageNet 分类器，未测试大语言模型。</p>
+</div>
+</section>
+<div class="references">
+<a href="../../../DFFG_Awesome/#citation">DFFG · 引用信息</a>
+<a href="../../../DFFG_Awesome/dffg-bmvc.bib" download>BibTeX ↓</a>
+<a href="../../../DFFG_Awesome/dffg-bmvc.ris" download>RIS ↓</a>
+<a href="https://proceedings.bmvc2023.cvml.group/514/">BMVC 会议论文集</a>
+</div>
+</article>
+</main>
+<footer class="foot wrap"><a href="../../../">方双康 · 作者导读</a><a href="#top">返回顶部 ↑</a></footer>
+</body>
+</html>

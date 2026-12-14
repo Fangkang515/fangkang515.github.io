@@ -51,7 +51,8 @@ nav a[aria-current] { color: var(--ink); text-decoration: underline; text-underl
 .gallery .meta { margin: 1rem 0 .26rem; }
 .gallery h3 { font-size: clamp(1.75rem, 2.8vw, 2.45rem); letter-spacing: -.035em; line-height: 1.15; margin-bottom: .44rem; }
 .gallery .links { margin-top: 1rem; }
-.project-actions { display: flex; align-items: center; gap: 1.2rem; }
+.project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.2rem; }
+.pub-intro .links { margin-top:1rem; }
 .project-actions button { font: inherit; font-size: .92rem; color: var(--accent); background: transparent; border: 1px solid #a6b7a7; border-radius: 4px; padding: .32rem .7rem; cursor: pointer; }
 .project-actions button:hover { background: #ecf1e9; }
 .project-film { width: 100%; height: auto; aspect-ratio: 1.8; object-fit: contain; background: white; }
@@ -104,7 +105,7 @@ footer [lang] { margin-left: .4rem; }
   .feature-copy { padding: 1.35rem; }
   .gallery { margin-top: 1.4rem; gap: 1.75rem; }
   .about-grid { gap: 1.75rem; }
-  .paper { grid-template-columns: 1fr; }
+  .paper { grid-template-columns: minmax(0, 1fr); }
   .paper img { width: 100%; max-height: 10.5rem; }
   .pub-intro { padding: 2.5rem 0 1.8rem; }
 }

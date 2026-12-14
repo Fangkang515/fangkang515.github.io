@@ -33,3 +33,15 @@
 [ZeroQ](https://arxiv.org/abs/2001.00281) 展示了如何利用已有网络合成校准样本。[SQuant](https://arxiv.org/abs/2202.07471) 适合研究不生成校准样本的权重量化。[DFFG](https://proceedings.bmvc2023.cvml.group/514/) 适合保留了批归一化统计量、且合成图像本身成为瓶颈的情况。
 
 在 ImageNet、ResNet-18、四比特权重和激活上，ZeroQ 的分类准确率为 63.38%。DFFG 在两倍生成速度配置下为 66.69%，在十倍配置下为 66.39%。见 [BMVC 正式论文表 2，第 9 页](https://papers.bmvc2023.cvml.group/0514.pdf#page=9)。十倍对应校准样本的生成速度。目标设备上的推理延迟仍需要单独实测。
+
+## 按实验条件查看数据
+
+[三维与动态场景编辑对照表](https://sk-fun.top/Research_Awesome/field-guide/scene-editing/zh.html) · [3D and 4D editing](https://sk-fun.top/Research_Awesome/field-guide/scene-editing/) · [CSV](../../Research_Awesome/field-guide/scene-editing/scene-editing.csv)
+
+[少视角重建对照表](https://sk-fun.top/Research_Awesome/field-guide/sparse-view-reconstruction/zh.html) · [Sparse-view reconstruction](https://sk-fun.top/Research_Awesome/field-guide/sparse-view-reconstruction/) · [CSV](../../Research_Awesome/field-guide/sparse-view-reconstruction/sparse-view-reconstruction.csv)
+
+[水下成像对照表](https://sk-fun.top/Research_Awesome/field-guide/underwater-3d/zh.html) · [Underwater imaging](https://sk-fun.top/Research_Awesome/field-guide/underwater-3d/) · [CSV](../../Research_Awesome/field-guide/underwater-3d/underwater-3d.csv)
+
+[无数据量化对照表](https://sk-fun.top/Research_Awesome/field-guide/data-free-quantization/zh.html) · [Data-free quantization](https://sk-fun.top/Research_Awesome/field-guide/data-free-quantization/) · [CSV](../../Research_Awesome/field-guide/data-free-quantization/data-free-quantization.csv)
+
+[全部论文和预印本的 BibTeX](../../Research_Awesome/papers.bib) · [LLFF 相机划分工具](https://sk-fun.top/DropAnSH-GS_Awesome/reproduce/#builder)

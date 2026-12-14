@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Underwater 3D reconstruction and color recovery | WaterClear-GS · Research atlas</title>
+<meta name="description" content="A survey robot can need a map, a view from a new position, or the color of an object in clear water. Each output calls for a different reference measurement.">
+<link rel="canonical" href="https://sk-fun.top/Research_Awesome/field-guide/underwater-3d/">
+<link rel="alternate" hreflang="en" href="https://sk-fun.top/Research_Awesome/field-guide/underwater-3d/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sk-fun.top/Research_Awesome/field-guide/underwater-3d/zh.html">
+<link rel="alternate" hreflang="x-default" href="https://sk-fun.top/Research_Awesome/field-guide/underwater-3d/">
+<link rel="alternate" type="text/csv" title="WaterClear-GS · Table 1" href="underwater-3d.csv">
+<meta property="og:title" content="Underwater 3D reconstruction and color recovery · WaterClear-GS">
+<meta property="og:description" content="A survey robot can need a map, a view from a new position, or the color of an object in clear water. Each output calls for a different reference measurement.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sk-fun.top/Research_Awesome/field-guide/underwater-3d/">
+<meta property="og:image" content="https://sk-fun.top/images/portfolio/thumbnails/waterclear-gs.webp">
+<link rel="stylesheet" href="../../atlas.css">
+<link rel="stylesheet" href="../compare.css">
+<script defer src="../compare.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Underwater 3D reconstruction and color recovery",
+  "description": "A survey robot can need a map, a view from a new position, or the color of an object in clear water. Each output calls for a different reference measurement.",
+  "inLanguage": "en",
+  "url": "https://sk-fun.top/Research_Awesome/field-guide/underwater-3d/",
+  "datePublished": "2026-12-14",
+  "author": {
+    "@type": "Person",
+    "name": "Shuangkang Fang",
+    "url": "https://sk-fun.top/"
+  },
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "url": "https://sk-fun.top/Research_Awesome/field-guide/"
+  },
+  "about": {
+    "@type": "ScholarlyArticle",
+    "url": "https://sk-fun.top/WaterClear-GS_Awesome/",
+    "name": "WaterClear-GS: Optical-Aware Gaussian Splatting for Underwater Reconstruction and Restoration"
+  },
+  "isBasedOn": "https://arxiv.org/html/2601.19753v2#S4.T1",
+  "hasPart": {
+    "@type": "Dataset",
+    "name": "WaterClear-GS · Table 1",
+    "description": "The table measures held-out underwater views. On SeaThru-NeRF, WaterClear-GS scores 29.93 dB and WaterSplatting 29.57 dB. For playback, the paper reports 175.23 and 75.10 FPS respectively, averaged over all scenes across datasets.",
+    "isBasedOn": "https://arxiv.org/html/2601.19753v2#S4.T1",
+    "distribution": {
+      "@type": "DataDownload",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://sk-fun.top/Research_Awesome/field-guide/underwater-3d/underwater-3d.csv"
+    }
+  }
+}
+</script>
+</head>
+<body data-field="reconstruction" id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap">
+<a class="identity" href="../../"><span class="monogram" aria-hidden="true">fsk.</span>Research atlas</a>
+<nav aria-label="Navigation">
+<a href="zh.html" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+<a href="../">All topics</a>
+<a href="../../../publications.html">Publications</a>
+</nav></div></header>
+<main class="wrap" id="main">
+<article>
+<header class="brief">
+<div>
+<p class="kicker">Reading guide · 03 / 04</p>
+<h1>Underwater 3D reconstruction and color recovery</h1>
+<p class="lead">A survey robot can need a map, a view from a new position, or the color of an object in clear water. Each output calls for a different reference measurement.</p>
+<div class="action-row">
+<a class="button primary" href="../../../WaterClear-GS_Awesome/">WaterClear-GS ↗</a>
+<a class="button" href="#evidence">Compare results ↓</a>
+<a class="button" href="../../../WaterClear-GS_Awesome/#citation">Cite paper</a>
+</div>
+</div>
+<figure class="chart">
+<figcaption><span>SeaThru-NeRF</span><span>PSNR (dB) ↑</span></figcaption>
+<div class="series"><span>SeaThru-NeRF</span><i aria-hidden="true" style="--value:82.719%"></i><b>26.47</b></div>
+<div class="series"><span>3DGS</span><i aria-hidden="true" style="--value:83.469%"></i><b>26.71</b></div>
+<div class="series"><span>SeaSplat</span><i aria-hidden="true" style="--value:87.000%"></i><b>27.84</b></div>
+<div class="series"><span>WaterSplatting</span><i aria-hidden="true" style="--value:92.406%"></i><b>29.57</b></div>
+<div class="series"><span>WaterClear-GS</span><i aria-hidden="true" style="--value:93.531%"></i><b>29.93</b></div>
+<a href="https://arxiv.org/html/2601.19753v2#S4.T1">Source · WaterClear-GS · Table 1 ↗</a>
+</figure>
+</header>
+<section class="routes" aria-label="Choose a method">
+<div><p class="eyebrow">Case 01</p><h3>Camera geometry</h3><p>If straight features fail to align between overlapping images, start with <a href="https://arxiv.org/abs/2403.08640">Refractive COLMAP</a>. Check the camera housing and calibration. Color correction alone cannot fix a refracted ray.</p></div>
+<div><p class="eyebrow">Case 02</p><h3>Color from range</h3><p>Read <a href="https://openaccess.thecvf.com/content_CVPR_2019/papers/Akkaynak_Sea-Thru_A_Method_for_Removing_Water_From_Underwater_Images_CVPR_2019_paper.pdf">Sea-Thru</a> to see how range helps estimate backscatter and signal loss. If you have only one RGB frame, check whether the method requires range information before trying it.</p></div>
+<div><p class="eyebrow">Case 03</p><h3>Multiple views</h3><p>With overlapping views of a stable scene, compare <a href="https://arxiv.org/abs/2409.17345">SeaSplat</a> with WaterClear-GS. The latter models wavelength-dependent attenuation per Gaussian and estimates both the observed and restored appearance.</p></div>
+</section>
+<section class="evidence" id="evidence">
+<div><h2>Which result should I measure?</h2>
+<p>The table measures held-out underwater views. On SeaThru-NeRF, WaterClear-GS scores 29.93 dB and WaterSplatting 29.57 dB. For playback, the paper reports 175.23 and 75.10 FPS respectively, averaged over all scenes across datasets.</p>
+<p class="small-link">Selected results reported by the authors · <a href="https://arxiv.org/html/2601.19753v2#S4.T1">WaterClear-GS · Table 1 ↗</a></p>
+</div>
+<div>
+<div class="toolbar">
+<div class="filters" role="group" aria-label="Filter by Dataset" data-all="All" data-unit=""></div>
+<a download href="underwater-3d.csv">Download all rows · CSV ↓</a>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="WaterClear-GS · Table 1">
+<table id="results">
+<caption>WaterClear-GS · Table 1 · <span aria-live="polite" id="subset">All</span> · ↑ Higher is better. ↓ Lower is better.</caption>
+<thead><tr><th scope="col">Dataset</th><th scope="col">Method</th><th scope="col">PSNR (dB) ↑</th><th scope="col">SSIM ↑</th><th scope="col">LPIPS ↓</th></tr></thead>
+<tbody>
+<tr><td>SeaThru-NeRF</td><th scope="row">SeaThru-NeRF</th><td>26.47</td><td>0.819</td><td>0.282</td></tr>
+<tr><td>SeaThru-NeRF</td><th scope="row">3DGS</th><td>26.71</td><td>0.901</td><td>0.204</td></tr>
+<tr><td>SeaThru-NeRF</td><th scope="row">SeaSplat</th><td>27.84</td><td>0.909</td><td>0.178</td></tr>
+<tr><td>SeaThru-NeRF</td><th scope="row">WaterSplatting</th><td>29.57</td><td>0.925</td><td>0.150</td></tr>
+<tr><td>SeaThru-NeRF</td><th scope="row">WaterClear-GS</th><td>29.93</td><td>0.931</td><td>0.149</td></tr>
+<tr><td>Submerged3D</td><th scope="row">SeaThru-NeRF</th><td>17.22</td><td>0.492</td><td>0.598</td></tr>
+<tr><td>Submerged3D</td><th scope="row">3DGS</th><td>22.71</td><td>0.767</td><td>0.315</td></tr>
+<tr><td>Submerged3D</td><th scope="row">SeaSplat</th><td>23.14</td><td>0.769</td><td>0.319</td></tr>
+<tr><td>Submerged3D</td><th scope="row">WaterSplatting</th><td>24.55</td><td>0.768</td><td>0.297</td></tr>
+<tr><td>Submerged3D</td><th scope="row">WaterClear-GS</th><td>25.40</td><td>0.812</td><td>0.270</td></tr>
+<tr><td>Water3D</td><th scope="row">SeaThru-NeRF</th><td>24.37</td><td>0.722</td><td>0.460</td></tr>
+<tr><td>Water3D</td><th scope="row">3DGS</th><td>29.19</td><td>0.858</td><td>0.307</td></tr>
+<tr><td>Water3D</td><th scope="row">SeaSplat</th><td>28.86</td><td>0.861</td><td>0.293</td></tr>
+<tr><td>Water3D</td><th scope="row">WaterSplatting</th><td>29.14</td><td>0.853</td><td>0.303</td></tr>
+<tr><td>Water3D</td><th scope="row">WaterClear-GS</th><td>29.62</td><td>0.869</td><td>0.283</td></tr>
+</tbody>
+</table></div>
+<p class="check">For restoration, compare the recovered patches with a reference chart. In Table 2, WaterClear-GS and UW-GS have mean ΔE₀₀ values of 19.09 and 19.13. The small gap alone cannot establish a visible difference. For mapping, validate depths independently.</p>
+</div>
+</section>
+<div class="references">
+<a href="../../../WaterClear-GS_Awesome/#citation">WaterClear-GS · Citation</a>
+<a href="../../../WaterClear-GS_Awesome/waterclear-gs.bib" download>BibTeX ↓</a>
+<a href="../../../WaterClear-GS_Awesome/waterclear-gs.ris" download>RIS ↓</a>
+<a href="https://arxiv.org/html/2601.19753v2#S4.T2">Color recovery · Table 2</a>
+<a href="https://arxiv.org/html/2601.19753v2#S4.F5">Restored images · Fig. 5</a>
+</div>
+</article>
+</main>
+<footer class="foot wrap"><a href="../../../">Shuangkang Fang · Author’s reading guide</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

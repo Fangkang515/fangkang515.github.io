@@ -1,0 +1,13 @@
+dataset,method,clip_similarity,clip_directional_score,edit_minutes,peak_vram_gb,source
+DyCheck,CTRL-D,0.186,0.135,66.8,22.8,https://arxiv.org/html/2608.29137v1#S4.T2
+DyCheck,Instruct-4DGS,0.223,0.157,43.5,24.6,https://arxiv.org/html/2608.29137v1#S4.T2
+DyCheck,Dynamic-eDiTor,0.236,0.141,51.2,16.8,https://arxiv.org/html/2608.29137v1#S4.T2
+DyCheck,Chat-Edit-3D++,0.313,0.193,15.9,17.4,https://arxiv.org/html/2608.29137v1#S4.T2
+DynamicNeRF,CTRL-D,0.194,0.141,35.4,20.1,https://arxiv.org/html/2608.29137v1#S4.T2
+DynamicNeRF,Instruct-4DGS,0.251,0.158,22.6,22.7,https://arxiv.org/html/2608.29137v1#S4.T2
+DynamicNeRF,Dynamic-eDiTor,0.267,0.174,25.8,15.5,https://arxiv.org/html/2608.29137v1#S4.T2
+DynamicNeRF,Chat-Edit-3D++,0.320,0.214,8.2,14.2,https://arxiv.org/html/2608.29137v1#S4.T2
+LLFF,EditSplat,0.188,0.121,16.4,14.7,https://arxiv.org/html/2608.29137v1#S4.T2
+LLFF,RoMaP,0.224,0.145,21.5,16.3,https://arxiv.org/html/2608.29137v1#S4.T2
+LLFF,DN2N,0.193,0.129,26.5,8.4,https://arxiv.org/html/2608.29137v1#S4.T2
+LLFF,Chat-Edit-3D++,0.304,0.192,5.6,12.6,https://arxiv.org/html/2608.29137v1#S4.T2

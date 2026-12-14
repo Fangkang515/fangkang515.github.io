@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>只有几张照片，怎样重建场景？ | DropAnSH-GS · 研究导读</title>
+<meta name="description" content="先确认哪些照片有可靠的相机位姿，再留出测试视角。给定相机位姿，DropAnSH-GS 研究的是怎样用很少的训练图像渲染未见过的视角。">
+<link rel="canonical" href="https://sk-fun.top/Research_Awesome/field-guide/sparse-view-reconstruction/zh.html">
+<link rel="alternate" hreflang="en" href="https://sk-fun.top/Research_Awesome/field-guide/sparse-view-reconstruction/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sk-fun.top/Research_Awesome/field-guide/sparse-view-reconstruction/zh.html">
+<link rel="alternate" hreflang="x-default" href="https://sk-fun.top/Research_Awesome/field-guide/sparse-view-reconstruction/">
+<link rel="alternate" type="text/csv" title="DropAnSH-GS · 表 1" href="sparse-view-reconstruction.csv">
+<meta property="og:title" content="只有几张照片，怎样重建场景？ · DropAnSH-GS">
+<meta property="og:description" content="先确认哪些照片有可靠的相机位姿，再留出测试视角。给定相机位姿，DropAnSH-GS 研究的是怎样用很少的训练图像渲染未见过的视角。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sk-fun.top/Research_Awesome/field-guide/sparse-view-reconstruction/zh.html">
+<meta property="og:image" content="https://sk-fun.top/DropAnSH-GS/static/previews/comparison.webp">
+<link rel="stylesheet" href="../../atlas.css">
+<link rel="stylesheet" href="../compare.css">
+<script defer src="../compare.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "只有几张照片，怎样重建场景？",
+  "description": "先确认哪些照片有可靠的相机位姿，再留出测试视角。给定相机位姿，DropAnSH-GS 研究的是怎样用很少的训练图像渲染未见过的视角。",
+  "inLanguage": "zh-Hans",
+  "url": "https://sk-fun.top/Research_Awesome/field-guide/sparse-view-reconstruction/zh.html",
+  "datePublished": "2026-12-14",
+  "author": {
+    "@type": "Person",
+    "name": "Shuangkang Fang",
+    "url": "https://sk-fun.top/"
+  },
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "url": "https://sk-fun.top/Research_Awesome/field-guide/zh.html"
+  },
+  "about": {
+    "@type": "ScholarlyArticle",
+    "url": "https://sk-fun.top/DropAnSH-GS_Awesome/",
+    "name": "Dropping Anchor and Spherical Harmonics for Sparse-view Gaussian Splatting"
+  },
+  "isBasedOn": "https://arxiv.org/html/2602.20933v1#S3.T1",
+  "hasPart": {
+    "@type": "Dataset",
+    "name": "DropAnSH-GS · 表 1",
+    "description": "在 LLFF 的 3、6、9 视角设置下，DropAnSH-GS 相对 DropGaussian 的 PSNR 分别提升 0.35、0.18 和 0.39 dB。在这些实验里，多给三张训练图像带来的变化更大，因此应固定划分再比较方法。",
+    "isBasedOn": "https://arxiv.org/html/2602.20933v1#S3.T1",
+    "distribution": {
+      "@type": "DataDownload",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://sk-fun.top/Research_Awesome/field-guide/sparse-view-reconstruction/sparse-view-reconstruction.csv"
+    }
+  }
+}
+</script>
+</head>
+<body data-field="reconstruction" id="top">
+<a class="skip" href="#main">跳至正文</a>
+<header class="mast"><div class="wrap">
+<a class="identity" href="../../"><span class="monogram" aria-hidden="true">fsk.</span>研究目录</a>
+<nav aria-label="导航">
+<a href="./" lang="en" hreflang="en">English</a>
+<a href="../zh.html">全部专题</a>
+<a href="../../../publications.html">论文列表</a>
+</nav></div></header>
+<main class="wrap" id="main">
+<article>
+<header class="brief">
+<div>
+<p class="kicker">研究导读 · 02 / 04</p>
+<h1>只有几张照片，怎样重建场景？</h1>
+<p class="lead">先确认哪些照片有可靠的相机位姿，再留出测试视角。给定相机位姿，DropAnSH-GS 研究的是怎样用很少的训练图像渲染未见过的视角。</p>
+<div class="action-row">
+<a class="button primary" href="../../../DropAnSH-GS_Awesome/">DropAnSH-GS ↗</a>
+<a class="button" href="#evidence">比较实验结果 ↓</a>
+<a class="button" href="../../../DropAnSH-GS_Awesome/#citation">引用论文</a>
+</div>
+</div>
+<figure class="chart">
+<figcaption><span>DropAnSH-GS</span><span>LLFF · 3 视角 · PSNR (dB) ↑</span></figcaption>
+<div class="series"><span>3DGS</span><i aria-hidden="true" style="--value:76.680%"></i><b>19.17</b></div>
+<div class="series"><span>DropGaussian</span><i aria-hidden="true" style="--value:81.320%"></i><b>20.33</b></div>
+<div class="series"><span>DropAnSH-GS</span><i aria-hidden="true" style="--value:82.720%"></i><b>20.68</b></div>
+<a href="https://arxiv.org/html/2602.20933v1#S3.T1">来源 · DropAnSH-GS · 表 1 ↗</a>
+</figure>
+</header>
+<section class="routes" aria-label="选择方法">
+<div><p class="eyebrow">情形 01</p><h3>相机位置未知</h3><p>对于有重叠区域的照片，可以从 <a href="https://arxiv.org/abs/2312.14132">DUSt3R</a> 了解点图和相机对齐。先检查共享特征是否对齐，若需要真实尺度，再找一个已知长度作为参照。</p></div>
+<div><p class="eyebrow">情形 02</p><h3>需要渲染新视角</h3><p>阅读 <a href="https://www.matthewtancik.com/nerf">NeRF</a> 时，沿着测试相机的一条射线看密度和颜色怎样合成一个像素。少视角训练时，<a href="https://github.com/DCVL-3D/DropGaussian_release">DropGaussian</a> 随机丢弃单个高斯，DropAnSH-GS 还处理相邻高斯和视角相关的颜色。</p></div>
+<div><p class="eyebrow">情形 03</p><h3>需要可测量的网格</h3><p>另留一张独立的深度图或一件已测量尺寸的物体，用它核验几何精度。新视角图像看起来合理，也可能掩盖表面位置的偏差。</p></div>
+</section>
+<section class="evidence" id="evidence">
+<div><h2>训练视角数量怎样影响结果？</h2>
+<p>在 LLFF 的 3、6、9 视角设置下，DropAnSH-GS 相对 DropGaussian 的 PSNR 分别提升 0.35、0.18 和 0.39 dB。在这些实验里，多给三张训练图像带来的变化更大，因此应固定划分再比较方法。</p>
+<p class="small-link">数据摘自作者论文 · <a href="https://arxiv.org/html/2602.20933v1#S3.T1">DropAnSH-GS · 表 1 ↗</a></p>
+</div>
+<div>
+<div class="toolbar">
+<div class="filters" role="group" aria-label="筛选 视角数" data-all="全部" data-unit=" 视角"></div>
+<a download href="sparse-view-reconstruction.csv">下载完整对照表 · CSV ↓</a>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="DropAnSH-GS · 表 1">
+<table id="results">
+<caption>DropAnSH-GS · 表 1 · <span aria-live="polite" id="subset">全部</span> · ↑ 越高越好，↓ 越低越好。</caption>
+<thead><tr><th scope="col">视角数</th><th scope="col">方法</th><th scope="col">PSNR (dB) ↑</th><th scope="col">SSIM ↑</th><th scope="col">LPIPS ↓</th></tr></thead>
+<tbody>
+<tr><td>3</td><th scope="row">3DGS</th><td>19.17</td><td>0.646</td><td>0.268</td></tr>
+<tr><td>3</td><th scope="row">DropGaussian</th><td>20.33</td><td>0.709</td><td>0.201</td></tr>
+<tr><td>3</td><th scope="row">DropAnSH-GS</th><td>20.68</td><td>0.724</td><td>0.194</td></tr>
+<tr><td>6</td><th scope="row">3DGS</th><td>23.74</td><td>0.807</td><td>0.162</td></tr>
+<tr><td>6</td><th scope="row">DropGaussian</th><td>24.58</td><td>0.830</td><td>0.125</td></tr>
+<tr><td>6</td><th scope="row">DropAnSH-GS</th><td>24.76</td><td>0.837</td><td>0.116</td></tr>
+<tr><td>9</td><th scope="row">3DGS</th><td>25.44</td><td>0.860</td><td>0.096</td></tr>
+<tr><td>9</td><th scope="row">DropGaussian</th><td>25.85</td><td>0.864</td><td>0.093</td></tr>
+<tr><td>9</td><th scope="row">DropAnSH-GS</th><td>26.24</td><td>0.875</td><td>0.088</td></tr>
+</tbody>
+</table></div>
+<p class="check">逐场景固定相机、分辨率和裁剪方式。下方工具采用 DropGaussian 公开的划分规则。仓库尚未提供 DropAnSH-GS 原实验逐场景的相机编号或完整训练代码。</p>
+</div>
+</section>
+<div class="references">
+<a href="../../../DropAnSH-GS_Awesome/#citation">DropAnSH-GS · 引用信息</a>
+<a href="../../../DropAnSH-GS_Awesome/dropansh-gs-cvpr.bib" download>BibTeX ↓</a>
+<a href="../../../DropAnSH-GS_Awesome/dropansh-gs-cvpr.ris" download>RIS ↓</a>
+<a href="../../../DropAnSH-GS_Awesome/reproduce/#builder">在线生成相机划分</a>
+<a href="../../../DropAnSH-GS_Awesome/reproduce/#evaluate">校验 PSNR</a>
+</div>
+</article>
+</main>
+<footer class="foot wrap"><a href="../../../">方双康 · 作者导读</a><a href="#top">返回顶部 ↑</a></footer>
+</body>
+</html>

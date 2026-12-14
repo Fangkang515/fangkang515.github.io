@@ -1,0 +1,9 @@
+imagenet_model,method,generation_speedup,save_points,w4a4_accuracy_pct,w5a5_accuracy_pct,source
+MobileNetV2,ZeroQ,1,,60.15,70.95,https://papers.bmvc2023.cvml.group/0514.pdf#page=9
+MobileNetV2,DFFG,2,10,65.63,71.53,https://papers.bmvc2023.cvml.group/0514.pdf#page=9
+MobileNetV2,DFFG,4,"6,10",65.79,71.45,https://papers.bmvc2023.cvml.group/0514.pdf#page=9
+ResNet-18,ZeroQ,1,,63.38,69.72,https://papers.bmvc2023.cvml.group/0514.pdf#page=9
+ResNet-18,DFFG,2,10,66.69,70.03,https://papers.bmvc2023.cvml.group/0514.pdf#page=9
+ResNet-18,DFFG,4,"6,10",66.36,69.96,https://papers.bmvc2023.cvml.group/0514.pdf#page=9
+ResNet-18,DFFG,8,"6,7,9,10",66.46,70.09,https://papers.bmvc2023.cvml.group/0514.pdf#page=9
+ResNet-18,DFFG,10,"6,7,8,9,10",66.39,70.10,https://papers.bmvc2023.cvml.group/0514.pdf#page=9

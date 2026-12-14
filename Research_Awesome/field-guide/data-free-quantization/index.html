@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compressing a classifier without training images | DFFG · Research atlas</title>
+<meta name="description" content="Start with the precision your device supports. For a pretrained CNN with batch normalization, DFFG cuts the time needed to synthesize calibration data. Measure phone latency in a separate test.">
+<link rel="canonical" href="https://sk-fun.top/Research_Awesome/field-guide/data-free-quantization/">
+<link rel="alternate" hreflang="en" href="https://sk-fun.top/Research_Awesome/field-guide/data-free-quantization/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sk-fun.top/Research_Awesome/field-guide/data-free-quantization/zh.html">
+<link rel="alternate" hreflang="x-default" href="https://sk-fun.top/Research_Awesome/field-guide/data-free-quantization/">
+<link rel="alternate" type="text/csv" title="DFFG · Table 2" href="data-free-quantization.csv">
+<meta property="og:title" content="Compressing a classifier without training images · DFFG">
+<meta property="og:description" content="Start with the precision your device supports. For a pretrained CNN with batch normalization, DFFG cuts the time needed to synthesize calibration data. Measure phone latency in a separate test.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sk-fun.top/Research_Awesome/field-guide/data-free-quantization/">
+<meta property="og:image" content="https://sk-fun.top/images/BMVC_DFFG.png">
+<link rel="stylesheet" href="../../atlas.css">
+<link rel="stylesheet" href="../compare.css">
+<script defer src="../compare.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Compressing a classifier without training images",
+  "description": "Start with the precision your device supports. For a pretrained CNN with batch normalization, DFFG cuts the time needed to synthesize calibration data. Measure phone latency in a separate test.",
+  "inLanguage": "en",
+  "url": "https://sk-fun.top/Research_Awesome/field-guide/data-free-quantization/",
+  "datePublished": "2026-12-14",
+  "author": {
+    "@type": "Person",
+    "name": "Shuangkang Fang",
+    "url": "https://sk-fun.top/"
+  },
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "url": "https://sk-fun.top/Research_Awesome/field-guide/"
+  },
+  "about": {
+    "@type": "ScholarlyArticle",
+    "url": "https://sk-fun.top/DFFG_Awesome/",
+    "name": "DFFG: Fast Gradient Iteration for Data-free Quantization"
+  },
+  "isBasedOn": "https://papers.bmvc2023.cvml.group/0514.pdf#page=9",
+  "hasPart": {
+    "@type": "Dataset",
+    "name": "DFFG · Table 2",
+    "description": "On ImageNet with 4-bit weights and activations, MobileNetV2 reaches 65.79% at 4× generation speed versus 60.15% for ZeroQ. At 5 bits the gap narrows to 0.50 percentage points. ResNet-18 also has an 8× and a 10× setting.",
+    "isBasedOn": "https://papers.bmvc2023.cvml.group/0514.pdf#page=9",
+    "distribution": {
+      "@type": "DataDownload",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://sk-fun.top/Research_Awesome/field-guide/data-free-quantization/data-free-quantization.csv"
+    }
+  }
+}
+</script>
+</head>
+<body data-field="learning" id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap">
+<a class="identity" href="../../"><span class="monogram" aria-hidden="true">fsk.</span>Research atlas</a>
+<nav aria-label="Navigation">
+<a href="zh.html" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+<a href="../">All topics</a>
+<a href="../../../publications.html">Publications</a>
+</nav></div></header>
+<main class="wrap" id="main">
+<article>
+<header class="brief">
+<div>
+<p class="kicker">Reading guide · 04 / 04</p>
+<h1>Compressing a classifier without training images</h1>
+<p class="lead">Start with the precision your device supports. For a pretrained CNN with batch normalization, DFFG cuts the time needed to synthesize calibration data. Measure phone latency in a separate test.</p>
+<div class="action-row">
+<a class="button primary" href="../../../DFFG_Awesome/">DFFG ↗</a>
+<a class="button" href="#evidence">Compare results ↓</a>
+<a class="button" href="../../../DFFG_Awesome/#citation">Cite paper</a>
+</div>
+</div>
+<figure class="chart">
+<figcaption><span>MobileNetV2</span><span>4-bit accuracy (%) ↑</span></figcaption>
+<div class="series"><span>ZeroQ · 1×</span><i aria-hidden="true" style="--value:80.200%"></i><b>60.15</b></div>
+<div class="series"><span>DFFG · 2×</span><i aria-hidden="true" style="--value:87.507%"></i><b>65.63</b></div>
+<div class="series"><span>DFFG · 4×</span><i aria-hidden="true" style="--value:87.720%"></i><b>65.79</b></div>
+<a href="https://papers.bmvc2023.cvml.group/0514.pdf#page=9">Source · DFFG · Table 2 ↗</a>
+</figure>
+</header>
+<section class="routes" aria-label="Choose a method">
+<div><p class="eyebrow">Case 01</p><h3>Device support</h3><p>Use <a href="https://arxiv.org/abs/1712.05877">Jacob et al.</a> to understand integer-only inference. Check supported operators and record a latency baseline at the same resolution and batch size you plan to ship.</p></div>
+<div><p class="eyebrow">Case 02</p><h3>No synthetic images</h3><p>If you cannot generate inputs, start with <a href="https://arxiv.org/abs/1906.04721">DFQ</a>. Examine how equalizing adjacent layers and correcting bias affects the range of weights in a convolutional network.</p></div>
+<div><p class="eyebrow">Case 03</p><h3>A calibration budget</h3><p>With batch statistics, <a href="https://arxiv.org/abs/2001.00281">ZeroQ</a> can synthesize images. DFFG saves intermediate optimization states so one run yields more calibration samples. Compare the saved iteration numbers as well as accuracy.</p></div>
+</section>
+<section class="evidence" id="evidence">
+<div><h2>What happens to accuracy as synthesis gets faster?</h2>
+<p>On ImageNet with 4-bit weights and activations, MobileNetV2 reaches 65.79% at 4× generation speed versus 60.15% for ZeroQ. At 5 bits the gap narrows to 0.50 percentage points. ResNet-18 also has an 8× and a 10× setting.</p>
+<p class="small-link">Selected results reported by the authors · <a href="https://papers.bmvc2023.cvml.group/0514.pdf#page=9">DFFG · Table 2 ↗</a></p>
+</div>
+<div>
+<div class="toolbar">
+<div class="filters" role="group" aria-label="Filter by Model" data-all="All" data-unit=""></div>
+<a download href="data-free-quantization.csv">Download all rows · CSV ↓</a>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="DFFG · Table 2">
+<table id="results">
+<caption>DFFG · Table 2 · <span aria-live="polite" id="subset">All</span> · ↑ Higher is better. ↓ Lower is better.</caption>
+<thead><tr><th scope="col">Model</th><th scope="col">Method</th><th scope="col">Synthesis</th><th scope="col">Save points</th><th scope="col">4-bit % ↑</th><th scope="col">5-bit % ↑</th></tr></thead>
+<tbody>
+<tr><td>MobileNetV2</td><th scope="row">ZeroQ</th><td>1×</td><td>—</td><td>60.15</td><td>70.95</td></tr>
+<tr><td>MobileNetV2</td><th scope="row">DFFG</th><td>2×</td><td>10</td><td>65.63</td><td>71.53</td></tr>
+<tr><td>MobileNetV2</td><th scope="row">DFFG</th><td>4×</td><td>6,10</td><td>65.79</td><td>71.45</td></tr>
+<tr><td>ResNet-18</td><th scope="row">ZeroQ</th><td>1×</td><td>—</td><td>63.38</td><td>69.72</td></tr>
+<tr><td>ResNet-18</td><th scope="row">DFFG</th><td>2×</td><td>10</td><td>66.69</td><td>70.03</td></tr>
+<tr><td>ResNet-18</td><th scope="row">DFFG</th><td>4×</td><td>6,10</td><td>66.36</td><td>69.96</td></tr>
+<tr><td>ResNet-18</td><th scope="row">DFFG</th><td>8×</td><td>6,7,9,10</td><td>66.46</td><td>70.09</td></tr>
+<tr><td>ResNet-18</td><th scope="row">DFFG</th><td>10×</td><td>6,7,8,9,10</td><td>66.39</td><td>70.10</td></tr>
+</tbody>
+</table></div>
+<p class="check">Speed is relative to ZeroQ during data generation. To test deployment, export both models to the same runtime, warm up the device, and record median latency and peak memory. These results cover ImageNet classifiers. They do not evaluate language models.</p>
+</div>
+</section>
+<div class="references">
+<a href="../../../DFFG_Awesome/#citation">DFFG · Citation</a>
+<a href="../../../DFFG_Awesome/dffg-bmvc.bib" download>BibTeX ↓</a>
+<a href="../../../DFFG_Awesome/dffg-bmvc.ris" download>RIS ↓</a>
+<a href="https://proceedings.bmvc2023.cvml.group/514/">BMVC proceedings</a>
+</div>
+</article>
+</main>
+<footer class="foot wrap"><a href="../../../">Shuangkang Fang · Author’s reading guide</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
