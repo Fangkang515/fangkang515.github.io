@@ -94,7 +94,7 @@
 <section class="evidence" id="evidence">
 <div><h2>How much does the camera count change the result?</h2>
 <p>On LLFF, DropAnSH-GS gains 0.35, 0.18 and 0.39 dB over DropGaussian at 3, 6 and 9 views. Compare rows within the same split. Adding three views changes the task more than switching between these methods.</p>
-<p class="small-link">Selected results reported by the authors · <a href="https://arxiv.org/html/2602.20933v1#S3.T1">DropAnSH-GS · Table 1 ↗</a></p>
+<p class="small-link">All seven Gaussian methods from the authors’ LLFF comparison · <a href="https://arxiv.org/html/2602.20933v1#S3.T1">DropAnSH-GS · Table 1 ↗</a></p>
 </div>
 <div>
 <div class="toolbar">
@@ -107,16 +107,29 @@
 <thead><tr><th scope="col">Views</th><th scope="col">Method</th><th scope="col">PSNR (dB) ↑</th><th scope="col">SSIM ↑</th><th scope="col">LPIPS ↓</th></tr></thead>
 <tbody>
 <tr><td>3</td><th scope="row">3DGS</th><td>19.17</td><td>0.646</td><td>0.268</td></tr>
+<tr><td>3</td><th scope="row">DNGaussian</th><td>19.12</td><td>0.591</td><td>0.294</td></tr>
+<tr><td>3</td><th scope="row">FSGS</th><td>20.43</td><td>0.682</td><td>0.248</td></tr>
+<tr><td>3</td><th scope="row">CoR-GS</th><td>20.36</td><td>0.710</td><td>0.202</td></tr>
+<tr><td>3</td><th scope="row">DropoutGS</th><td>19.39</td><td>0.632</td><td>0.279</td></tr>
 <tr><td>3</td><th scope="row">DropGaussian</th><td>20.33</td><td>0.709</td><td>0.201</td></tr>
 <tr><td>3</td><th scope="row">DropAnSH-GS</th><td>20.68</td><td>0.724</td><td>0.194</td></tr>
 <tr><td>6</td><th scope="row">3DGS</th><td>23.74</td><td>0.807</td><td>0.162</td></tr>
+<tr><td>6</td><th scope="row">DNGaussian</th><td>22.18</td><td>0.755</td><td>0.198</td></tr>
+<tr><td>6</td><th scope="row">FSGS</th><td>24.09</td><td>0.823</td><td>0.145</td></tr>
+<tr><td>6</td><th scope="row">CoR-GS</th><td>24.34</td><td>0.831</td><td>0.122</td></tr>
+<tr><td>6</td><th scope="row">DropoutGS</th><td>24.02</td><td>0.816</td><td>0.144</td></tr>
 <tr><td>6</td><th scope="row">DropGaussian</th><td>24.58</td><td>0.830</td><td>0.125</td></tr>
 <tr><td>6</td><th scope="row">DropAnSH-GS</th><td>24.76</td><td>0.837</td><td>0.116</td></tr>
 <tr><td>9</td><th scope="row">3DGS</th><td>25.44</td><td>0.860</td><td>0.096</td></tr>
+<tr><td>9</td><th scope="row">DNGaussian</th><td>23.17</td><td>0.788</td><td>0.180</td></tr>
+<tr><td>9</td><th scope="row">FSGS</th><td>25.31</td><td>0.860</td><td>0.122</td></tr>
+<tr><td>9</td><th scope="row">CoR-GS</th><td>25.94</td><td>0.872</td><td>0.088</td></tr>
+<tr><td>9</td><th scope="row">DropoutGS</th><td>25.13</td><td>0.869</td><td>0.099</td></tr>
 <tr><td>9</td><th scope="row">DropGaussian</th><td>25.85</td><td>0.864</td><td>0.093</td></tr>
 <tr><td>9</td><th scope="row">DropAnSH-GS</th><td>26.24</td><td>0.875</td><td>0.088</td></tr>
 </tbody>
 </table></div>
+<p class="check"><strong>Choosing a baseline.</strong> At three views, FSGS has the highest baseline PSNR (20.43 dB), while DropGaussian has the lowest baseline LPIPS (0.201). At nine views, CoR-GS and DropAnSH-GS tie on LPIPS (0.088) at the reported precision. Compare all three metrics at the same view count.</p>
 <p class="check">For each scene, keep the same cameras, resolution and crop across methods. The browser tool below implements the public DropGaussian split rule. The original per-scene camera IDs and the full DropAnSH-GS trainer remain unavailable in the repository.</p>
 </div>
 </section>

@@ -94,7 +94,7 @@
 <section class="evidence" id="evidence">
 <div><h2>训练视角数量怎样影响结果？</h2>
 <p>在 LLFF 的 3、6、9 视角设置下，DropAnSH-GS 相对 DropGaussian 的 PSNR 分别提升 0.35、0.18 和 0.39 dB。在这些实验里，多给三张训练图像带来的变化更大，因此应固定划分再比较方法。</p>
-<p class="small-link">数据摘自作者论文 · <a href="https://arxiv.org/html/2602.20933v1#S3.T1">DropAnSH-GS · 表 1 ↗</a></p>
+<p class="small-link">作者在 LLFF 表中报告的全部七种高斯方法 · <a href="https://arxiv.org/html/2602.20933v1#S3.T1">DropAnSH-GS · 表 1 ↗</a></p>
 </div>
 <div>
 <div class="toolbar">
@@ -107,16 +107,29 @@
 <thead><tr><th scope="col">视角数</th><th scope="col">方法</th><th scope="col">PSNR (dB) ↑</th><th scope="col">SSIM ↑</th><th scope="col">LPIPS ↓</th></tr></thead>
 <tbody>
 <tr><td>3</td><th scope="row">3DGS</th><td>19.17</td><td>0.646</td><td>0.268</td></tr>
+<tr><td>3</td><th scope="row">DNGaussian</th><td>19.12</td><td>0.591</td><td>0.294</td></tr>
+<tr><td>3</td><th scope="row">FSGS</th><td>20.43</td><td>0.682</td><td>0.248</td></tr>
+<tr><td>3</td><th scope="row">CoR-GS</th><td>20.36</td><td>0.710</td><td>0.202</td></tr>
+<tr><td>3</td><th scope="row">DropoutGS</th><td>19.39</td><td>0.632</td><td>0.279</td></tr>
 <tr><td>3</td><th scope="row">DropGaussian</th><td>20.33</td><td>0.709</td><td>0.201</td></tr>
 <tr><td>3</td><th scope="row">DropAnSH-GS</th><td>20.68</td><td>0.724</td><td>0.194</td></tr>
 <tr><td>6</td><th scope="row">3DGS</th><td>23.74</td><td>0.807</td><td>0.162</td></tr>
+<tr><td>6</td><th scope="row">DNGaussian</th><td>22.18</td><td>0.755</td><td>0.198</td></tr>
+<tr><td>6</td><th scope="row">FSGS</th><td>24.09</td><td>0.823</td><td>0.145</td></tr>
+<tr><td>6</td><th scope="row">CoR-GS</th><td>24.34</td><td>0.831</td><td>0.122</td></tr>
+<tr><td>6</td><th scope="row">DropoutGS</th><td>24.02</td><td>0.816</td><td>0.144</td></tr>
 <tr><td>6</td><th scope="row">DropGaussian</th><td>24.58</td><td>0.830</td><td>0.125</td></tr>
 <tr><td>6</td><th scope="row">DropAnSH-GS</th><td>24.76</td><td>0.837</td><td>0.116</td></tr>
 <tr><td>9</td><th scope="row">3DGS</th><td>25.44</td><td>0.860</td><td>0.096</td></tr>
+<tr><td>9</td><th scope="row">DNGaussian</th><td>23.17</td><td>0.788</td><td>0.180</td></tr>
+<tr><td>9</td><th scope="row">FSGS</th><td>25.31</td><td>0.860</td><td>0.122</td></tr>
+<tr><td>9</td><th scope="row">CoR-GS</th><td>25.94</td><td>0.872</td><td>0.088</td></tr>
+<tr><td>9</td><th scope="row">DropoutGS</th><td>25.13</td><td>0.869</td><td>0.099</td></tr>
 <tr><td>9</td><th scope="row">DropGaussian</th><td>25.85</td><td>0.864</td><td>0.093</td></tr>
 <tr><td>9</td><th scope="row">DropAnSH-GS</th><td>26.24</td><td>0.875</td><td>0.088</td></tr>
 </tbody>
 </table></div>
+<p class="check"><strong>如何选择对照方法？</strong> 三视角下，在六种对照方法中，FSGS 的 PSNR 最高（20.43 dB），DropGaussian 的 LPIPS 最低（0.201）。九视角下，CoR-GS 和 DropAnSH-GS 的 LPIPS 按论文报告精度均为 0.088。比较时应固定视角数，同时查看三项指标。</p>
 <p class="check">逐场景固定相机、分辨率和裁剪方式。下方工具采用 DropGaussian 公开的划分规则。仓库尚未提供 DropAnSH-GS 原实验逐场景的相机编号或完整训练代码。</p>
 </div>
 </section>
