@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Research preprints by Shuangkang Fang, including the 3D Coding survey and SE-JEPA on latent world models.">
+  <meta name="description" content="Research preprints by Shuangkang Fang on robot planning with ECP, video generation and 4D reconstruction with PixWorld4D, 3D coding and SE-JEPA.">
   <meta name="author" content="Shuangkang Fang">
   <title>PrePrint · Shuangkang Fang</title>
   <link rel="canonical" href="https://sk-fun.top/preprint.html">
@@ -27,6 +27,36 @@
     </header>
     <section class="year" aria-labelledby="year-2026">
       <h2 id="year-2026">2026</h2>
+      <article class="paper" itemprop="itemListElement" itemscope itemtype="https://schema.org/ScholarlyArticle" itemid="https://arxiv.org/abs/2612.37206" id="ecp-jepa">
+        <img itemprop="image" src="images/portfolio/thumbnails/ecp-jepa.webp" width="3840" height="1980" alt="A planner stalls near an obstacle while ECP finds a way around it. Paired runs show object pushing, maze navigation and rope manipulation.">
+        <div>
+          <h3 itemprop="name"><a itemprop="sameAs" href="https://arxiv.org/abs/2612.37206">When World Models Stall: Execution-Conditioned Planning in Latent Space</a></h3>
+          <p class="authors">Chen Lin, Hongwei Wang, Yiyang Tu, Jiacheng Zhou, <strong>Shuangkang Fang</strong><sup>†</sup>, Bin Li<sup>†</sup>.<br><small>† Corresponding authors</small></p>
+          <meta itemprop="datePublished" content="2026-12-22">
+          <p class="meta">arXiv 2612.37206</p>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2612.37206">Paper</a>
+            <a itemprop="url" href="https://ecp-jepa.github.io/">Project</a>
+            <a href="https://github.com/Celveen/ECP-JEPA">Code</a>
+          </div>
+          <p class="paper-summary" itemprop="description">A robot can keep repeating the same failed push when its world model predicts that the action will work. Execution-Conditioned Planning (ECP) detects when progress stalls and steers the planner away from states where it got stuck. On PushObj with a frozen ResNet, success rose from 43.7% to 72.3%.</p>
+        </div>
+      </article>
+      <article class="paper" itemprop="itemListElement" itemscope itemtype="https://schema.org/ScholarlyArticle" itemid="https://arxiv.org/abs/2612.34562" id="pixworld4d">
+        <img itemprop="image" src="images/portfolio/thumbnails/pixworld4d.jpg" width="1600" height="900" alt="A rollerblader jumps in front of a mural. The adjacent optical flow map shows the predicted motion between frames.">
+        <div>
+          <h3 itemprop="name"><a itemprop="sameAs" href="https://arxiv.org/abs/2612.34562">PixWorld4D: Unified Video Generation and 4D Reconstruction through Gaussian Transport</a></h3>
+          <p class="authors">Minchao Jiang<sup>*</sup>, Yuechuan Pu<sup>*</sup>, Hao Li, <strong>Shuangkang Fang</strong>, Teng Chen, Cheng Chi, Qizeng Jia, Bing Wang<sup>‡</sup>, Guang Chen, Hangjun Ye, Xiaoxuan Ma, Wentao Zhu<sup>†</sup>.<br><small>* Equal contribution · ‡ Project lead · † Corresponding author</small></p>
+          <meta itemprop="datePublished" content="2026-12-21">
+          <p class="meta">arXiv 2612.34562</p>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2612.34562">Paper</a>
+            <a itemprop="url" href="https://jamchaos.github.io/PixWorld4D/">Project</a>
+            <a href="https://github.com/JamChaos/PixWorld4D">Repository</a>
+          </div>
+          <p class="paper-summary" itemprop="description">PixWorld4D reconstructs a moving scene from a few frames of a single video. It combines optical flow with depth to move 3D Gaussians between frames. Rendering the scene guides video generation and lets viewers see the motion from new angles and at times the camera missed.</p>
+        </div>
+      </article>
       <article class="paper" itemprop="itemListElement" itemscope itemtype="https://schema.org/ScholarlyArticle" id="survey-3d-coding">
         <img src="images/portfolio/thumbnails/3d-coding.webp" width="800" height="315" alt="Workshop illustration showing a CAD sketch, two versions of a flange with different hole diameters, and a simulated robot arm.">
         <div>
