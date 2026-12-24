@@ -57,6 +57,7 @@
     },
     {
       "@type": "Person",
+      "@id": "https://sk-fun.top/#person",
       "name": "Shuangkang Fang"
     }
   ],
@@ -87,8 +88,8 @@
 <body id="top" data-field="reconstruction">
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="wrap">
-  <a class="identity" href="../Research_Awesome/index.html"><span class="monogram" aria-hidden="true">fsk.</span>Research atlas</a>
-  <nav aria-label="Website"><a href="../index.html">Author homepage</a><a href="../publications.html">Publications</a></nav>
+  <a class="identity" href="../Research_Awesome/"><span class="monogram" aria-hidden="true">fsk.</span>Research atlas</a>
+  <nav aria-label="Website"><a href="../">Author homepage</a><a href="../publications.html">Publications</a></nav>
 </div></header>
 <main id="main" class="wrap">
   <div class="hero">
@@ -96,7 +97,7 @@
       <p class="kicker">3DV 2027 · Accepted</p>
       <h1>WaterClear-GS</h1>
       <p class="subtitle">Optical-Aware Gaussian Splatting for Underwater Reconstruction and Restoration</p>
-      <p class="byline">Xinrui Zhang, Yufeng Wang, Zesheng Wang, Dacheng Qi, Wenrui Ding, <a class="author" href="../index.html">Shuangkang Fang</a></p>
+      <p class="byline">Xinrui Zhang, Yufeng Wang, Zesheng Wang, Dacheng Qi, Wenrui Ding, <a class="author" href="../">Shuangkang Fang</a></p>
 
       <div class="action-row"><a class="button primary" href="https://arxiv.org/abs/2601.19753">Read paper ↗</a> <a class="button" href="../Research_Awesome/field-guide/underwater-3d/#evidence">Compare results</a> <a class="button" href="#citation">Cite</a></div>
     </div>
@@ -131,7 +132,7 @@
       <section id="comparison"><h2>Comparison with related methods</h2>
         <div class="table-wrap"><table aria-label="Methods, inputs and approach"><thead><tr><th scope="col">Method</th><th scope="col">Input or representation</th><th scope="col">Approach</th></tr></thead><tbody><tr><th scope="row">Vanilla 3DGS</th><td>Underwater RGB views</td><td>Fits the appearance recorded by the camera without explicit water parameters.</td></tr>
 <tr><th scope="row">WaterClear-GS</th><td>Underwater views and geometry cues</td><td>Per-Gaussian optics support both observed-view synthesis and latent clean rendering.</td></tr></tbody></table></div>
-        <p class="sources small-link">Related reading · <a href="../NeRF-GS_Awesome/index.html">NeRF-GS</a> · <a href="../DropAnSH-GS_Awesome/index.html">DropAnSH-GS</a></p>
+        <p class="sources small-link">Related reading · <a href="../NeRF-GS_Awesome/">NeRF-GS</a> · <a href="../DropAnSH-GS_Awesome/">DropAnSH-GS</a></p>
       </section>
       <section id="benchmark"><p class="eyebrow">Water optics and rendering</p><h2>How do speed, view quality and restored color compare?</h2><p>PSNR here is for held-out underwater views on the SeaThru-NeRF dataset. Training time and FPS are averages across all scenes in the three evaluated datasets. Color error is measured where reference charts are present. The paper describes a single RTX 4090 for its implementation.</p><div class="table-wrap"><table><caption>Selected methods from Tables 1 and 2.</caption><thead><tr><th scope="col">Method</th><th scope="col">SeaThru-NeRF dataset PSNR (dB) ↑</th><th scope="col">Training time (min) ↓</th><th scope="col">Rendering (FPS) ↑</th><th scope="col">Chart ΔE₀₀ ↓</th></tr></thead><tbody><tr><th scope="row">SeaSplat</th><td>27.84</td><td>29.38</td><td>60.28</td><td>20.55</td></tr><tr><th scope="row">WaterSplatting</th><td>29.57</td><td>10.11</td><td>75.10</td><td>24.45</td></tr><tr><th scope="row">WaterClear-GS</th><td>29.93</td><td>14.25</td><td>175.23</td><td>19.09</td></tr></tbody></table></div><p>WaterSplatting trains faster in this table. WaterClear-GS renders more frames per second and has lower average chart error. These measurements have different denominators. <a href="https://arxiv.org/html/2601.19753v2">Read the protocol and full tables</a>.</p></section>
       <section id="results"><h2>Experimental results</h2>
@@ -158,6 +159,6 @@
     </article>
   </div>
 </main>
-<footer class="foot wrap"><a href="../index.html">Shuangkang Fang · 方双康</a><a href="#top">Back to top ↑</a></footer>
+<footer class="foot wrap"><a href="../">Shuangkang Fang · 方双康</a><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>
